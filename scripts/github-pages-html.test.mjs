@@ -1,7 +1,21 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { buildNotFoundHtml, buildRedirectHtml } from "./github-pages-html.mjs";
+import { buildNotFoundHtml, buildRedirectHtml, validatedPageBody } from "./github-pages-html.mjs";
+
+test("static capture preserves complete documents and rejects empty or partial output", () => {
+  const route = "/tr/blog";
+  const page = Buffer.from('<!doctype html><html lang="tr"><body>İçerik</body></html>\n');
+  const map = Buffer.from("<urlset><url><loc>https://example.org/</loc></url></urlset>\n");
+  assert.deepEqual(validatedPageBody(route, page), page);
+  assert.deepEqual(validatedPageBody("/sitemap.xml", map), map);
+  for (const bad of [Buffer.alloc(0), page.subarray(0, -10), map]) {
+    assert.throws(() => validatedPageBody(route, bad), /Incomplete static response for \/tr\/blog/);
+  }
+  for (const bad of [Buffer.alloc(0), map.subarray(0, -5), page, Buffer.from("<urlset></urlset>")]) {
+    assert.throws(() => validatedPageBody("/sitemap.xml", bad), /Incomplete static response/);
+  }
+});
 
 test("marks the GitHub Pages fallback noindex and removes the homepage canonical", () => {
   const homepageHtml = `<!doctype html><html><head>
@@ -38,6 +52,7 @@ test("static legacy aliases signal a permanent redirect without noindex or hydra
 
 test("static redirects reject external targets and safely encode HTML attributes", () => {
   assert.throws(() => buildRedirectHtml("//evil.example/path"), /canonical site/);
+  assert.throws(() => buildRedirectHtml("/old/..//example.org/path"), /canonical site/);
   assert.throws(() => buildRedirectHtml("https://evil.example/path"), /canonical site/);
   assert.throws(() => buildRedirectHtml("javascript:alert(1)"), /canonical site/);
   const html = buildRedirectHtml('/en/blog/archive/a&b<test>"', "en");

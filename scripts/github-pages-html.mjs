@@ -2,6 +2,18 @@ const ROBOTS_META = /<meta name="robots" content="[^"]*"\s*\/?>/i;
 const HOME_CANONICAL =
   /\s*<link rel="canonical" href="https:\/\/www\.clinigaeducation\.com\/"\s*\/?>/i;
 
+/** Refuse empty or incomplete worker output even when the HTTP status is 200. */
+export function validatedPageBody(route, bytes) {
+  const body = Buffer.from(bytes);
+  const text = body.toString("utf8").trimEnd();
+  const complete =
+    route === "/sitemap.xml"
+      ? /<urlset\b/.test(text) && text.includes("<loc>") && text.endsWith("</urlset>")
+      : /<html\b/i.test(text) && /<body\b/i.test(text) && /<\/body>\s*<\/html>$/i.test(text);
+  if (!complete) throw new Error("Incomplete static response for " + route);
+  return body;
+}
+
 /**
  * GitHub Pages serves aliases as HTML. Let crawlers process the immediate
  * refresh as a permanent move by omitting a conflicting noindex directive.
@@ -9,7 +21,13 @@ const HOME_CANONICAL =
 export function buildRedirectHtml(path, language = "tr") {
   const origin = "https://www.clinigaeducation.com";
   const target = new URL(path, origin);
-  if (target.origin !== origin || target.username || target.password || !path.startsWith("/"))
+  if (
+    target.origin !== origin ||
+    target.username ||
+    target.password ||
+    !path.startsWith("/") ||
+    target.pathname.startsWith("//")
+  )
     throw new Error("Static redirects must stay on the canonical site.");
   const labels = {
     tr: "Yazıya yönlendiriliyorsunuz",
