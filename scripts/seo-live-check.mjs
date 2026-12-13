@@ -1,3 +1,4 @@
+import { createAuditFetch } from "./seo-fetch.mjs";
 const ORIGIN = new URL(process.env.SEO_ORIGIN || "https://www.clinigaeducation.com").origin;
 const REDIRECT_ORIGIN = new URL(process.env.SEO_REDIRECT_ORIGIN || "https://clinigaeducation.com")
   .origin;
@@ -24,37 +25,19 @@ function normalizeUrl(value) {
   return url.href;
 }
 
-async function fetchWithTimeout(url, init = {}) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
-  try {
-    return await fetch(url, {
-      ...init,
-      headers: { "User-Agent": USER_AGENT, Accept: "*/*", ...init.headers },
-      signal: controller.signal,
-    });
-  } finally {
-    clearTimeout(timer);
-  }
-}
+// At most ten starts per second across all workers, including retries.
+const auditFetch = createAuditFetch({ timeoutMs: TIMEOUT_MS, spacingMs: 100 });
 
-async function fetchWithRetry(url, init = {}) {
-  let lastError;
-  for (let attempt = 0; attempt < 2; attempt += 1) {
-    try {
-      const response = await fetchWithTimeout(url, init);
-      if (response.status < 500 || attempt === 1) return response;
-      lastError = new Error(`HTTP ${response.status}`);
-    } catch (error) {
-      lastError = error;
-    }
-  }
-  throw lastError;
+function fetchWithRetry(url, init = {}) {
+  return auditFetch(url, {
+    ...init,
+    headers: { "User-Agent": USER_AGENT, Accept: "*/*", ...init.headers },
+  });
 }
 
 async function checkRedirect() {
   try {
-    const response = await fetchWithRetry(`${REDIRECT_ORIGIN}/`, { redirect: "manual" });
+    const { response } = await fetchWithRetry(`${REDIRECT_ORIGIN}/`, { redirect: "manual" });
     const location = response.headers.get("location");
     if (![301, 308].includes(response.status)) {
       errors.push(
@@ -72,7 +55,7 @@ async function checkRedirect() {
 
 async function readText(url, label, expectedType) {
   try {
-    const response = await fetchWithRetry(url);
+    const { response, body } = await fetchWithRetry(url);
     if (response.status !== 200) {
       errors.push(`${label}: expected 200, received ${response.status}`);
       return "";
@@ -81,7 +64,7 @@ async function readText(url, label, expectedType) {
     if (expectedType && !contentType.toLowerCase().includes(expectedType)) {
       errors.push(`${label}: unexpected content type ${contentType || "missing"}`);
     }
-    return await response.text();
+    return body;
   } catch (error) {
     errors.push(`${label}: request failed (${error.message})`);
     return "";
@@ -134,7 +117,7 @@ function inspectHtml(url, html) {
 
 async function inspectUrl(url) {
   try {
-    const response = await fetchWithRetry(url);
+    const { response, body } = await fetchWithRetry(url);
     if (response.status !== 200) {
       errors.push(`${url}: expected 200, received ${response.status}`);
       return;
@@ -152,7 +135,7 @@ async function inspectUrl(url) {
     if (xRobotsTag.includes("noindex")) {
       errors.push(`${url}: X-Robots-Tag contains noindex`);
     }
-    inspectHtml(url, await response.text());
+    inspectHtml(url, body);
   } catch (error) {
     errors.push(`${url}: request failed (${error.message})`);
   }
@@ -221,6 +204,7 @@ const summary = {
 console.log(`[seo-live] ${JSON.stringify(summary)}`);
 
 if (errors.length) {
-  for (const error of errors) console.error(`  ✗ ${error}`);
+  for (const error of errors.slice(0, 100)) console.error(`  ✗ ${error}`);
+  if (errors.length > 100) console.error(`  … ${errors.length - 100} more errors`);
   process.exit(1);
 }
