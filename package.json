@@ -112,7 +112,7 @@
       "postcss-selector-parser": "6.1.5"
     },
     "@typescript-eslint/typescript-estree": {
-      "minimatch": "11.0.5"
+      "minimatch": "11.0.13"
     }
   }
 }

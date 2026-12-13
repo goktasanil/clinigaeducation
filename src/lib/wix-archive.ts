@@ -17,6 +17,7 @@ import {
 } from "./europe-blog";
 import { sanitizeArchiveHtml } from "./wix-archive-content";
 import { canonicalPageUrl } from "./site-url";
+import { blogCspMeta } from "./csp";
 
 export { sanitizeArchiveHtml } from "./wix-archive-content";
 export const isWixArchiveLocale = (value: string): value is WixArchiveLocale =>
@@ -127,9 +128,10 @@ export function wixArchiveHead(
   const title = post.seoTitle || post.title;
   const description = post.seoDescription || post.excerpt;
   const url = canonicalPageUrl(wixArchivePath(post.language, post.slug));
-  const image = post.coverImage || `${EUROPE_BLOG_ORIGIN}/og-cover.png`;
+  const image = new URL(post.coverImage || "/og-cover.png", EUROPE_BLOG_ORIGIN).href;
   return {
     meta: [
+      blogCspMeta(),
       { title: `${title} | CliniGA Education` },
       { name: "description", content: description },
       { name: "robots", content: "index, follow, max-image-preview:large" },
