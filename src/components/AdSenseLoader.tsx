@@ -2,10 +2,11 @@ import { useEffect } from "react";
 import { useRouterState } from "@tanstack/react-router";
 
 import { CONSENT_CHANGED_EVENT, hasMarketingConsent } from "@/lib/consent";
+import { isBlogPath } from "@/lib/csp";
 
 const ADSENSE_SCRIPT_ID = "cliniga-education-adsense";
 const ADSENSE_CLIENT = "ca-pub-3896490322101711";
-const PRIVATE_ROUTE = /^\/(?:admin|auth|portal)(?:\/|$)/;
+const PRIVATE_ROUTE = /^\/(?:admin|auth|portal|iletisim|quiz)(?:\/|$)/i;
 
 function adSenseScripts() {
   return Array.from(
@@ -21,7 +22,12 @@ function removeAdSense() {
 }
 
 function loadAdSense(pathname: string) {
-  if (typeof document === "undefined" || PRIVATE_ROUTE.test(pathname) || !hasMarketingConsent()) {
+  if (
+    typeof document === "undefined" ||
+    PRIVATE_ROUTE.test(pathname) ||
+    isBlogPath(pathname) ||
+    !hasMarketingConsent()
+  ) {
     return;
   }
   if (document.getElementById(ADSENSE_SCRIPT_ID)) return;
@@ -40,7 +46,7 @@ export function AdSenseLoader() {
   });
 
   useEffect(() => {
-    if (PRIVATE_ROUTE.test(pathname)) {
+    if (PRIVATE_ROUTE.test(pathname) || isBlogPath(pathname)) {
       if (removeAdSense()) {
         window.location.reload();
       }

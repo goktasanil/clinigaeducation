@@ -232,6 +232,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <AccountCacheBoundary />
+      <AdSenseLoader />
       {isNativeBlog ? (
         <main id="main-content">
           <RouteExperience pathname={pathname}>
@@ -249,7 +250,6 @@ function RootComponent() {
             </main>
             <Footer />
 
-            <AdSenseLoader />
             <CookieConsent />
             <Toaster position="top-right" richColors />
             {!isPortal && <MobileConversionBar />}

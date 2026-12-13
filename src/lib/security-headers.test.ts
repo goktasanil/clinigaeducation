@@ -1,9 +1,29 @@
 import { describe, expect, it } from "vitest";
-import { BASELINE_CSP, baselineCspMeta, buildBlogCsp } from "./csp";
+import { BASELINE_CSP, baselineCspMeta, buildBlogCsp, isBlogPath } from "./csp";
+import { EUROPE_BLOG_LOCALES } from "../data/europe-blog/types";
+import { europeBlogHead } from "./europe-blog";
 import { withBaselineSecurityHeaders } from "./security-headers";
 import { renderErrorPage } from "./error-page";
 
 describe("response security boundaries", () => {
+  it.each(EUROPE_BLOG_LOCALES)("protects the %s journal on static and server hosts", (locale) => {
+    for (const suffix of ["", "/", "/guide", "/archive/example/"]) {
+      expect(isBlogPath(`/${locale}/blog${suffix}`)).toBe(true);
+    }
+    const policy = europeBlogHead(locale).meta.find((tag) => "httpEquiv" in tag);
+    expect(policy?.content).toContain("form-action 'self'");
+    expect(policy?.content).toContain("https://upload.wikimedia.org");
+    expect(policy?.content).toContain("https://thumb.wikimedia.org");
+    expect(policy?.content).not.toContain("googlesyndication");
+  });
+
+  it("preserves the legacy blog boundary without including other routes", () => {
+    expect(isBlogPath("/blog/article")).toBe(true);
+    for (const path of ["/tr/blogger", "/portal/blog", "/auth", "/blogging", "/"]) {
+      expect(isBlogPath(path)).toBe(false);
+    }
+  });
+
   it("preserves an error response while preventing framing and object embedding", async () => {
     const secured = withBaselineSecurityHeaders(
       new Response("missing", { status: 404, headers: { "x-audit-id": "example" } }),

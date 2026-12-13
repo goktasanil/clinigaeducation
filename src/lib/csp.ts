@@ -1,3 +1,5 @@
+import { EUROPE_BLOG_LOCALES } from "../data/europe-blog/types";
+
 // Strict Content-Security-Policy for blog pages.
 //
 // Blog article bodies come from Wix and may be machine-translated. The HTML is
@@ -9,6 +11,11 @@ const IMAGE_ORIGINS = [
   "https://static.wixstatic.com",
   "https://*.wixmp.com",
   "https://*.wixstatic.com",
+  "https://upload.wikimedia.org",
+  "https://thumb.wikimedia.org",
+  "https://i.ytimg.com",
+  "https://media0.giphy.com",
+  "https://media4.giphy.com",
 ];
 
 const FRAME_ORIGINS = ["https://www.youtube-nocookie.com", "https://player.vimeo.com"];
@@ -24,7 +31,10 @@ export function baselineCspMeta(): { httpEquiv: string; content: string } {
 }
 
 export function isBlogPath(pathname: string): boolean {
-  return pathname === "/blog" || pathname.startsWith("/blog/");
+  const [, first, second] = pathname.split("/");
+  return (
+    first === "blog" || (second === "blog" && EUROPE_BLOG_LOCALES.some((lang) => lang === first))
+  );
 }
 
 export function buildBlogCsp(supabaseUrlInput?: string): string {
@@ -55,9 +65,10 @@ export function buildBlogCsp(supabaseUrlInput?: string): string {
     "form-action": ["'self'"],
     "worker-src": ["'self'", "blob:"],
     "manifest-src": ["'self'"],
+    "upgrade-insecure-requests": [],
   };
   return Object.entries(directives)
-    .map(([key, values]) => `${key} ${values.join(" ")}`)
+    .map(([key, values]) => [key, ...values].join(" "))
     .join("; ");
 }
 

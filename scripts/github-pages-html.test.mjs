@@ -44,3 +44,11 @@ test("static redirects reject external targets and safely encode HTML attributes
   assert.ok(html.includes("a&amp;b%3Ctest%3E%22"));
   assert.doesNotMatch(html, /<test>/);
 });
+
+test("archive redirects retain the article language and reading direction", () => {
+  for (const locale of ["tr", "en", "de", "fr", "es", "it", "hi", "ar", "ru", "zh"]) {
+    const html = buildRedirectHtml(`/${locale}/blog/archive/example`, locale);
+    assert.ok(html.includes(`<html lang="${locale}"`));
+    assert.equal(html.includes('dir="rtl"'), locale === "ar");
+  }
+});

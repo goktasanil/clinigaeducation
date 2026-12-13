@@ -9,6 +9,7 @@ import {
 } from "@/data/europe-blog/types";
 
 import { canonicalPageUrl, SITE_ORIGIN } from "./site-url";
+import { blogCspMeta } from "./csp";
 
 export const EUROPE_BLOG_ORIGIN = SITE_ORIGIN;
 export type EuropeGuide = {
@@ -96,6 +97,7 @@ export function europeBlogHead(language: EuropeBlogLocale, guide?: EuropeGuide) 
   ).href;
   return {
     meta: [
+      blogCspMeta(),
       { title: `${title} | CliniGA Education` },
       { name: "description", content: description },
       { name: "robots", content: "index, follow, max-image-preview:large" },
