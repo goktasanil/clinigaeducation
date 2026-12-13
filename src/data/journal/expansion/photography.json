@@ -8720,5 +8720,61 @@
     "subject": "library",
     "reviewedAt": "2026-10-28",
     "selectionReason": "A real academic or public library setting in Kosovo provides local editorial context for student housing and settling-in decisions. Source identity, creator attribution and licence are retained with the photograph."
+  },
+  "solution-it-erasmus-zero-grant-sponsor": {
+    "title": "Archiginnasio, Bologna (26078118143).jpg",
+    "author": "Dimitris Kamaras from Athens, Greece",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Archiginnasio%2C_Bologna_%2826078118143%29.jpg/1280px-Archiginnasio%2C_Bologna_%2826078118143%29.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Archiginnasio,_Bologna_(26078118143).jpg",
+    "width": 1280,
+    "height": 960,
+    "subject": "university-campus",
+    "countryCode": "IT",
+    "selectionReason": "The courtyard of the historic university building in Bologna introduces the costs of an exchange semester in Italy. No affiliation is implied.",
+    "reviewedAt": "2026-12-13"
+  },
+  "solution-cz-student-mode-appointment": {
+    "title": "Brno - Masaryk University Campus IV.jpg",
+    "author": "Millenium187",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Brno_-_Masaryk_University_Campus_IV.jpg/1280px-Brno_-_Masaryk_University_Campus_IV.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brno_-_Masaryk_University_Campus_IV.jpg",
+    "width": 1280,
+    "height": 723,
+    "subject": "university-campus",
+    "countryCode": "CZ",
+    "selectionReason": "The Masaryk University campus in Brno illustrates the university side of Czech student applications, without claiming eligibility or endorsement.",
+    "reviewedAt": "2026-12-13"
+  },
+  "solution-cz-dorm-proof-paper-or-electronic": {
+    "title": "Koleje Strahov.jpg",
+    "author": "ŠJů (cs:ŠJů)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Koleje_Strahov.jpg/1280px-Koleje_Strahov.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koleje_Strahov.jpg",
+    "width": 1280,
+    "height": 706,
+    "subject": "university-campus",
+    "countryCode": "CZ",
+    "selectionReason": "Strahov student residences in Prague show the kind of university accommodation for which an applicant may need paper evidence.",
+    "reviewedAt": "2026-12-13"
+  },
+  "solution-pt-student-return-ticket-insurance-dates": {
+    "title": "Ponte 25 de Abril seen from a plane on the final approach to the Lisbon airport, Lisbon, Portugal julesvernex2.jpg",
+    "author": "Jules Verne Times Two",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Ponte_25_de_Abril_seen_from_a_plane_on_the_final_approach_to_the_Lisbon_airport%2C_Lisbon%2C_Portugal_julesvernex2.jpg/1280px-Ponte_25_de_Abril_seen_from_a_plane_on_the_final_approach_to_the_Lisbon_airport%2C_Lisbon%2C_Portugal_julesvernex2.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ponte_25_de_Abril_seen_from_a_plane_on_the_final_approach_to_the_Lisbon_airport,_Lisbon,_Portugal_julesvernex2.jpg",
+    "width": 1280,
+    "height": 1012,
+    "subject": "destination-cityscape",
+    "countryCode": "PT",
+    "selectionReason": "A view of Lisbon and the 25 de Abril Bridge on approach to the airport puts the exchange student itinerary and travel dates in context.",
+    "reviewedAt": "2026-12-13"
   }
 }

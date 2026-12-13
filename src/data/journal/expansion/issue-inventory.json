@@ -313,5 +313,33 @@
     "domain": "housing",
     "secondaryDomain": "immigration",
     "problemTR": "Yurt bekleme listesi sürerken güvenli yedek konaklama planı"
+  },
+  {
+    "key": "erasmus-zero-grant-sponsor",
+    "evidenceThemeKey": "erasmus_zero_grant_sponsor",
+    "domain": "funding",
+    "secondaryDomain": "immigration",
+    "problemTR": "İtalya’da hibesiz Erasmus için sponsor ve hesap dökümü nasıl hazırlanır?"
+  },
+  {
+    "key": "student-mode-appointment",
+    "evidenceThemeKey": "student_mode_appointment",
+    "domain": "immigration",
+    "secondaryDomain": "admission",
+    "problemTR": "Çekya Student Mode randevusu derslere yetişmiyorsa ne yapmalı?"
+  },
+  {
+    "key": "dorm-proof-paper-or-electronic",
+    "evidenceThemeKey": "dorm_proof_paper_or_electronic",
+    "domain": "housing",
+    "secondaryDomain": "immigration",
+    "problemTR": "Çekya Erasmus vizesinde yurt belgesi PDF olarak yeterli mi?"
+  },
+  {
+    "key": "student-return-ticket-insurance-dates",
+    "evidenceThemeKey": "student_return_ticket_insurance_dates",
+    "domain": "insurance",
+    "secondaryDomain": "immigration",
+    "problemTR": "Portekiz öğrenci vizesinde tek yön bilet yeterli mi? Sigorta tarihlerini nasıl seçmeli?"
   }
 ]

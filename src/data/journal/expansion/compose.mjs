@@ -168,7 +168,11 @@ export async function composeExpansionArticles(root, { allowPartial = false } = 
     const secondary = profile.domains[allocation.secondaryDomain];
     assert.ok(primary && secondary, "Missing local procedure domain: " + allocation.topicKey);
     const sources = new Map();
-    for (const id of new Set([...primary.sourceIds, ...secondary.sourceIds])) {
+    for (const source of issue.sources || []) sources.set(source.url, source);
+    const sourceIds = issue.caseGuide
+      ? primary.sourceIds
+      : [...primary.sourceIds, ...secondary.sourceIds];
+    for (const id of new Set(sourceIds)) {
       const source = profile.sources.find((item) => item.id === id);
       assert.ok(source, "Unresolved official source " + profile.code + "/" + id);
       sources.set(source.url, {
@@ -204,6 +208,30 @@ export async function composeExpansionArticles(root, { allowPartial = false } = 
         return value;
       });
       const [route, plan, related, faq] = HEADINGS[language];
+      if (issue.caseGuide) {
+        for (const field of ["question", "answer", "exampleTitle", "example", "contextTitle"])
+          assert.ok(native[field]?.trim(), `Missing ${field} for ${issue.key}/${language}`);
+        const checklist = native.checklist || steps;
+        assert.ok(
+          checklist.length === steps.length && checklist.every((step) => step.trim()),
+          `Incomplete checklist for ${issue.key}/${language}`,
+        );
+        localWorkflow[language] = clean(native.answer);
+        locales[language] = {
+          title: clean(native.title),
+          excerpt: clean(native.intro),
+          html: [
+            `<p>${escape(clean(native.intro))}</p>`,
+            `<h2>${escape(native.question)}</h2><p>${escape(localWorkflow[language])}</p>`,
+            `<h2>${escape(native.exampleTitle)}</h2><p>${escape(clean(native.example))}</p>`,
+            `<h2>${escape(native.planTitle || plan)}</h2>`,
+            list(checklist, "ol"),
+            `<h2>${escape(native.contextTitle)}</h2><p>${escape(clean(native.context || local.context))}</p>`,
+            `<p>${escape(EUROPE_BLOG_COPY[language].sourcesNote)}</p>`,
+          ].join("\n"),
+        };
+        continue;
+      }
       const workflow = clean(native.question + " " + local.context);
       localWorkflow[language] = workflow;
       const html = [
@@ -239,7 +267,7 @@ export async function composeExpansionArticles(root, { allowPartial = false } = 
           : TOPICS[allocation.domain],
       issueKey: issue.key,
       evidence: allocation.evidence,
-      checkedAt: profile.checkedAt,
+      checkedAt: issue.checkedAt || profile.checkedAt,
       photoKey: allocation.topicKey,
       sources: [...sources.values()],
       localWorkflow,
