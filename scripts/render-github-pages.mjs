@@ -1,7 +1,7 @@
 import { mkdir, writeFile, readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 
-import { buildNotFoundHtml, buildRedirectHtml } from "./github-pages-html.mjs";
+import { buildNotFoundHtml, buildRedirectHtml, validatedPageBody } from "./github-pages-html.mjs";
 
 const workerModule = await import("../.output/server/index.mjs");
 const worker = workerModule.default ?? workerModule;
@@ -187,7 +187,7 @@ for (const [index, route] of routes.entries()) {
     await writeFile(target, buildRedirectHtml(redirect.path, redirect.language));
   } else {
     const response = await render(route);
-    await writeFile(target, Buffer.from(await response.arrayBuffer()));
+    await writeFile(target, validatedPageBody(route, await response.arrayBuffer()));
   }
   if (
     index === 0 ||
