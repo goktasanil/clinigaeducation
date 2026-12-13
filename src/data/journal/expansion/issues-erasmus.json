@@ -1,0 +1,533 @@
+[
+  {
+    "key": "erasmus-zero-grant-sponsor",
+    "domain": "funding",
+    "secondaryDomain": "immigration",
+    "caseGuide": true,
+    "checkedAt": "2026-12-13",
+    "sources": [
+      {
+        "label": "Erasmus+ · Mobility with a zero grant",
+        "url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/higher-education-mobility-projects",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "label": "Ministero degli Affari Esteri · Study in Italy",
+        "url": "https://www.esteri.it/en/ministero/sportello_info/domandefrequenti/studiare-in-italia/",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "label": "Ambasciata d’Italia ad Ankara · Vize başvurusu nereye yapılır?",
+        "url": "https://ambankara.esteri.it/tr/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/dove-chiedere-un-visto/",
+        "checkedAt": "2026-12-13"
+      }
+    ],
+    "actions": [
+      "bank-evidence",
+      "funding-pending",
+      "document-route",
+      "written-deadline",
+      "housing-terms",
+      "secure-record"
+    ],
+    "locales": {
+      "tr": {
+        "title": "İtalya’da hibesiz Erasmus için sponsor ve hesap dökümü nasıl hazırlanır?",
+        "intro": "Hibesiz değişime seçildin. Vize dosyanda hangi gideri kimin karşılayacağını, paranın ne zaman kullanılabileceğini ve bunu hangi belgenin gösterdiğini nasıl anlatırsın?",
+        "question": "Hangi tutarı esas almalısın?",
+        "answer": "Önce gönderen üniversiteden değişim tarihlerini ve hangi aylar için hibe almadığını gösteren bir yazı iste. Avrupa Komisyonu, hibesiz hareketlilikte de programın katılım koşullarını arıyor. İtalya Dışişleri Bakanlığı üniversiteye kayıt vizesi için yıllık bir tutar, diğer öğrenim vizeleri içinse kalış süresine bağlı Tablo A yöntemini açıklıyor. Bir dönemlik değişim için yıllık rakamı ikiye bölmek yanıltıcı olabilir. Yetkili temsilciliğe programının tam adını ve tarihlerini yazarak hangi hesabın geçerli olduğunu sor.",
+        "exampleTitle": "İki aile üyesi farklı giderleri karşılıyorsa",
+        "example": "Diyelim ki kiranı annen ödeyecek, günlük giderlerini kendi hesabından karşılayacaksın. Bir sayfaya gideri, ödeyeni, ödeme tarihini ve ilgili belgeyi yaz. Annenin sana gönderdiği parayı iki hesapta birden kaynak olarak sayma. İkinci ebeveynin veya kardeşin de katkı sağlayacaksa şu soruyu ilet. “Hibesiz değişim dönemim için birden çok aile üyesinin desteğini birlikte sunabilir miyim? Her biri için hangi gelir ve yakınlık belgelerini, kaç aylık hesap hareketini ve hangi dilde sunmam gerekiyor?” Yanıt gelmeden yalnızca banka bakiyesine dayanarak dosyanın yeterli olduğuna karar verme.",
+        "contextTitle": "Bölgesel burs başvurun da varsa",
+        "planTitle": "Sponsor dosyanı altı adımda kontrol et",
+        "checklist": [
+          "Üniversite yazısındaki hibe durumunu kontrol et. Sonuç bekliyorsan bunu kesinleşmiş hibesiz katılımdan ayrı belirt.",
+          "Bir aylık kira, ulaşım ve yemek bütçesi çıkar. Depozito ve ilk yolculuk gibi tek seferlik giderleri ayrıca yaz.",
+          "Hesap sahibinin adını destek beyanıyla eşleştir. Temsilciliğin kabul ettiği yakınlık kanıtını, gelir belgesini ve hesap dökümünü ayrı ayrı işaretle.",
+          "Dökümün düzenlenme tarihi ile kapsadığı ayları ayır. Randevun ertelenirse aynı dökümün hâlâ geçerli olup olmadığını sor.",
+          "Birden fazla katkı varsa kimin neyi üstlendiğini açıkça yaz. Bir defalık transferi sürekli aylık gelir gibi gösterme.",
+          "Banka belgelerini yalnızca yetkili başvuru kanalına ilet. Örnek istemek için öğrenci gruplarında hesap dökümü paylaşma."
+        ],
+        "context": "Bir bölgesel yardım programına da başvurduysan önce çağrının değişim öğrencisi olarak seni kapsayıp kapsamadığını kontrol et. Örneğin DSU Toscana’da sonuç, ödeme ve yurt tahsisi farklı tarihlerde gerçekleşebilir. Henüz çıkmamış bursu kesin kaynak olarak yazarsan ilk kira gününde bütçende açık oluşabilir. Burs kararın ve ödeme takvimin belli olduğunda bunların vize dosyasında nasıl değerlendirileceğini ilgili temsilciliğe sor."
+      },
+      "en": {
+        "title": "Erasmus in Italy without a grant – documenting family support",
+        "intro": "Selected for an exchange with no grant? Show who will cover each expense, when the money will be available and which record supports it.",
+        "question": "Which financial test applies?",
+        "answer": "Ask the sending university to confirm your exchange dates and any months without funding. Zero-grant participants still have to meet Erasmus mobility criteria. Italy’s foreign ministry distinguishes the annual figure for university enrolment visas from the duration-based Table A for other study visas. Halving the annual figure for a semester can give a misleading result. Ask the competent mission which calculation applies to your exact programme and dates.",
+        "exampleTitle": "When more than one person contributes",
+        "example": "Suppose your mother pays rent while you cover food. List each expense, payer, due date and supporting document. Count a transfer from her account to yours only once. Before including a sibling or another parent, ask the mission whether it accepts several contributors and which relationship records, income documents, statement periods and languages it requires for each person.",
+        "contextTitle": "If you have also applied for regional aid"
+      },
+      "de": {
+        "title": "Erasmus in Italien ohne Stipendium – wie belege ich die Finanzierung?",
+        "intro": "Auch ohne Zuschuss kannst du für einen Austausch ausgewählt sein. Zeige, wer welche Kosten trägt und wann das Geld verfügbar ist.",
+        "question": "Welche Berechnung gilt für meinen Aufenthalt?",
+        "answer": "Lass dir Zeitraum und Monate ohne Förderung von der Heimathochschule bestätigen. Auch ohne Zuschuss gelten die Erasmus-Kriterien. Italiens Außenministerium unterscheidet den Jahresbetrag für Visa zur Einschreibung an einer Universität von der zeitabhängigen Berechnung nach Tabelle A für andere Studienvisa. Halbiere den Jahresbetrag für ein Semester also nicht einfach. Frage die zuständige Auslandsvertretung unter Angabe von Programm und Reisedaten nach der zutreffenden Berechnung.",
+        "exampleTitle": "Wenn mehrere Personen zahlen",
+        "example": "Deine Mutter übernimmt beispielsweise die Miete, du bezahlst die Lebensmittel. Ordne jeder Ausgabe die zahlende Person, Fälligkeit und den Nachweis zu. Zähle eine Überweisung zwischen euren Konten nur einmal. Kläre vorab, ob mehrere Angehörige beitragen dürfen und welche Verwandtschaftsbelege, Einkommensnachweise, Auszugszeiträume und Sprachen jeweils verlangt werden.",
+        "contextTitle": "Falls du auch regionale Förderung beantragt hast"
+      },
+      "fr": {
+        "title": "Erasmus en Italie sans bourse – justifier l’aide de sa famille",
+        "intro": "Une place en échange sans allocation exige un budget clair. Indique qui paiera chaque dépense, à quelle date et avec quel justificatif.",
+        "question": "Quel barème appliquer au séjour ?",
+        "answer": "Demande à ton université d’origine de confirmer les dates et les mois sans financement. Les critères Erasmus restent applicables. Le ministère italien des Affaires étrangères distingue le montant annuel du visa pour inscription universitaire du calcul selon la durée prévu au tableau A pour les autres visas d’études. Diviser le montant annuel par deux pour un semestre peut induire en erreur. Indique au consulat le programme exact et les dates pour faire confirmer le barème.",
+        "exampleTitle": "Si plusieurs personnes participent",
+        "example": "Ta mère paie le loyer et tu règles tes repas. Associe à chaque dépense un payeur, une échéance et une pièce. Ne compte qu’une fois un virement entre vos comptes. Avant de joindre le dossier d’un autre parent, vérifie si plusieurs soutiens sont admis et demande les justificatifs de parenté et de revenus, la période des relevés et la langue exigée pour chacun.",
+        "contextTitle": "Si tu as également demandé une aide régionale"
+      },
+      "es": {
+        "title": "Erasmus en Italia sin beca – cómo acreditar el apoyo familiar",
+        "intro": "Si tienes plaza de intercambio sin ayuda económica, indica quién pagará cada gasto, cuándo dispondrás del dinero y cómo lo demostrarás.",
+        "question": "¿Qué cálculo corresponde a tu estancia?",
+        "answer": "Pide a tu universidad de origen una carta con las fechas y los meses sin financiación. Siguen vigentes los criterios de movilidad Erasmus. El Ministerio de Exteriores italiano distingue entre la cifra anual del visado de matrícula universitaria y el cálculo por duración de la tabla A para otros visados de estudios. Dividir la cifra anual entre dos para un semestre puede inducir a error. Consulta al consulado con el nombre exacto del programa y las fechas.",
+        "exampleTitle": "Cuando contribuyen varios familiares",
+        "example": "Imagina que tu madre paga el alquiler y tú cubres la comida. Anota gasto, pagador, vencimiento y justificante. Una transferencia entre ambas cuentas se cuenta una sola vez. Averigua si se admiten varios familiares, qué pruebas de parentesco e ingresos se exigen a cada uno y qué periodo e idioma deben tener los extractos.",
+        "contextTitle": "Si también solicitaste una ayuda regional"
+      },
+      "it": {
+        "title": "Erasmus in Italia senza borsa – come documentare il sostegno familiare",
+        "intro": "Hai ottenuto un posto in scambio senza contributo economico? Indica chi coprirà ogni spesa, quando sarà disponibile il denaro e con quale prova.",
+        "question": "Quale criterio si applica al soggiorno?",
+        "answer": "Chiedi all’ateneo di provenienza di confermare le date dello scambio e i mesi senza contributo. Restano validi i requisiti Erasmus. Il Ministero degli Affari Esteri distingue l’importo annuo per il visto per immatricolazione universitaria dal calcolo della tabella A legato alla durata per gli altri visti per studio. Per un semestre non basta dividere a metà la cifra annua. Comunica al consolato il programma preciso e le date per verificare il criterio.",
+        "exampleTitle": "Se contribuiscono più familiari",
+        "example": "Tua madre paga l’affitto e tu provvedi ai pasti. Abbina a ogni spesa chi la sostiene, la scadenza e il documento. Conta una sola volta un bonifico tra i due conti. Verifica se sono ammessi più familiari, come documentare parentela e reddito di ciascuno e quali mesi e lingue devono coprire gli estratti conto.",
+        "contextTitle": "Se hai richiesto anche un beneficio regionale"
+      },
+      "hi": {
+        "title": "इटली में बिना अनुदान के इरास्मस के लिए परिवार की मदद कैसे दिखाएँ?",
+        "intro": "अगर विनिमय कार्यक्रम में जगह मिल गई है पर अनुदान नहीं मिला, तो दिखाएँ कि कौन किस खर्च का भुगतान करेगा, पैसा कब मिलेगा और उसका प्रमाण क्या है।",
+        "question": "किस आधार पर राशि तय होगी?",
+        "answer": "अपने मूल विश्वविद्यालय से विनिमय की तारीखें और बिना अनुदान वाले महीनों की लिखित पुष्टि लें। इरास्मस की पात्रता शर्तें फिर भी लागू होती हैं। इटली का विदेश मंत्रालय विश्वविद्यालय में नामांकन के वीज़ा के लिए सालाना राशि और अन्य अध्ययन वीज़ा के लिए अवधि पर आधारित तालिका ए का उल्लेख करता है। एक सेमेस्टर के लिए सालाना राशि आधी करने से गलत नतीजा निकल सकता है। संबंधित वाणिज्य दूतावास को कार्यक्रम का पूरा नाम और तारीखें बताकर सही आधार पूछें।",
+        "exampleTitle": "जब एक से अधिक लोग खर्च उठाएँ",
+        "example": "मान लें कि माँ किराया देंगी और भोजन का खर्च आप उठाएँगे। हर खर्च के साथ भुगतानकर्ता, तारीख और प्रमाण लिखें। माँ के खाते से अपने खाते में आए पैसे को दो बार न गिनें। दूसरे रिश्तेदार को जोड़ने से पहले पूछें कि कई लोगों की सहायता मान्य है या नहीं और प्रत्येक के लिए रिश्ते, आय, बैंक विवरण की अवधि और भाषा के क्या नियम हैं।",
+        "contextTitle": "अगर आपने क्षेत्रीय छात्रवृत्ति भी माँगी है"
+      },
+      "ar": {
+        "title": "إيراسموس في إيطاليا بلا منحة وكيفية إثبات دعم الأسرة",
+        "intro": "إذا قُبلت في التبادل بلا منحة فوضّح من سيتحمل كل نفقة ومتى سيتاح المبلغ وما المستند الذي يثبته.",
+        "question": "كيف تحدد المبلغ المطلوب؟",
+        "answer": "اطلب من جامعتك الأم تأكيد تواريخ التبادل والأشهر التي لن تحصل فيها على تمويل. تبقى شروط المشاركة في إيراسموس سارية. تميز وزارة الخارجية الإيطالية بين المبلغ السنوي لتأشيرة التسجيل الجامعي والحساب المرتبط بالمدة وفق الجدول A لتأشيرات الدراسة الأخرى. قد يعطي تقسيم المبلغ السنوي على اثنين لفصل واحد نتيجة خاطئة. أرسل إلى القنصلية المختصة اسم البرنامج الدقيق وتواريخه واسأل عن طريقة الحساب المنطبقة عليك.",
+        "exampleTitle": "عندما يساهم أكثر من شخص",
+        "example": "لنفترض أن والدتك تدفع الإيجار وأنك تدفع ثمن الطعام. دوّن أمام كل بند اسم الدافع وموعد الدفع والمستند المقابل. لا تحسب الحوالة من حساب والدتك إلى حسابك مرتين. قبل إضافة قريب آخر اسأل إن كان تعدد الداعمين مقبولاً وما إثباتات القرابة والدخل المطلوبة لكل منهم وما الفترة واللغة المطلوبتان لكشوف الحساب.",
+        "contextTitle": "إذا تقدمت أيضاً بطلب مساعدة إقليمية"
+      },
+      "ru": {
+        "title": "Erasmus в Италии без гранта — как подтвердить помощь семьи",
+        "intro": "Если вас отобрали на обмен без выплаты гранта, покажите, кто оплатит каждую статью расходов, когда будут доступны средства и чем это подтверждается.",
+        "question": "Как определить нужную сумму?",
+        "answer": "Попросите свой университет подтвердить даты обмена и месяцы без финансирования. Условия участия в Erasmus сохраняются. МИД Италии различает годовую сумму для визы с целью зачисления в университет и расчёт по таблице A в зависимости от срока для других учебных виз. Делить годовую сумму пополам для семестра рискованно. Уточните у компетентного консульства способ расчёта, указав название программы и даты.",
+        "exampleTitle": "Если расходы делят несколько человек",
+        "example": "Например, мама платит за жильё, а вы за питание. Запишите для каждой статьи плательщика, срок и подтверждение. Перевод с её счёта на ваш учитывайте один раз. Прежде чем добавить другого родственника, спросите, допускается ли несколько спонсоров, какие документы нужны для подтверждения родства и дохода каждого, за какой срок и на каком языке предоставить выписки.",
+        "contextTitle": "Если вы также подали заявление на региональную стипендию"
+      },
+      "zh": {
+        "title": "去意大利参加无资助的 Erasmus 交换，如何证明家庭支持？",
+        "intro": "收到了交换录取信却没有获得项目津贴，签证材料里该怎样说明谁承担每笔费用、资金何时可以使用，以及有哪些文件可以证明？",
+        "question": "应该按哪种标准核算资金？",
+        "answer": "请派出学校出具书面说明，列明交换起止日期和没有资助的月份。无资助学生仍须满足 Erasmus 流动项目的参加条件。意大利外交部对大学注册入学签证列出年度金额，对其他学习签证则说明应根据停留时间查阅表 A。一个学期的交换不能简单地把全年金额除以二。把项目全称、入学身份、实际抵达日和计划离境日发给有管辖权的领事机构，先核实适用的类别和计算方法，再准备对应材料。",
+        "exampleTitle": "家人分别承担不同费用怎么办？",
+        "example": "假设母亲支付房租，你用自己的存款承担餐费。按支出项目列出付款人、到期日和证明文件。如果母亲已经把钱转到你的账户，这笔钱只能计算一次。准备加入另一位家长或兄弟姐妹的资金证明前，先询问是否允许多位亲属共同资助、每个人要怎样证明亲属关系和收入、需要几个月的银行流水，以及文件应使用哪种语言。尚未到账的承诺应与现在可以支取的存款分开记录。",
+        "contextTitle": "如果还申请了地区助学金"
+      }
+    }
+  },
+  {
+    "key": "student-mode-appointment",
+    "domain": "immigration",
+    "secondaryDomain": "admission",
+    "caseGuide": true,
+    "checkedAt": "2026-12-13",
+    "sources": [
+      {
+        "label": "Ministerstvo zahraničních věcí ČR · Student Mode",
+        "url": "https://mzv.gov.cz/jnp/en/information_for_aliens/projects/student_mode.html",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "label": "Czech Embassy in Ankara · Long-term visas and residence permits",
+        "url": "https://mzv.gov.cz/ankara/en/visa_and_consular_information/visas/schedule_appointment/test.html",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "label": "Czech Consulate in Istanbul · Schedule appointment",
+        "url": "https://mzv.gov.cz/istanbul/en/visa_and_consular_information/visas_1/appointment/index.html",
+        "checkedAt": "2026-12-13"
+      }
+    ],
+    "actions": [
+      "identify-route",
+      "appointment-record",
+      "passport-identity",
+      "amended-offer",
+      "status-escalation",
+      "secure-record"
+    ],
+    "locales": {
+      "tr": {
+        "title": "Çekya Student Mode randevusu derslere yetişmiyorsa ne yapmalı?",
+        "intro": "Üniversiteye kabul edildin, ama elindeki vize randevusu oryantasyondan sonra. İlk iş, okulun seni hangi randevu sürecine dâhil ettiğini öğrenmek.",
+        "question": "Student Mode kaydın kesinleşti mi?",
+        "answer": "Çekya Dışişleri Bakanlığı, üniversiteye kabul ile Režim Student programına dâhil edilmeyi ayrı koşullar olarak açıklıyor. Programa alınma kararını Çekya Eğitim Bakanlığı veriyor. Erasmus kabul mektubu tek başına bu kanaldan randevu alacağını göstermiyor. Ev sahibi üniversiteye adaylığının iletilip iletilmediğini ve hangi temsilciliğin seninle iletişime geçeceğini sor. Ankara Büyükelçiliği standart uzun süreli başvurularda e-postaları geliş sırasına göre işlediğini ve tarih değişikliği taleplerini yanıtlamadığını belirtiyor. İstanbul’dan başvuracaksan oradaki güncel talimatı kontrol et.",
+        "exampleTitle": "Randevun 12 Şubat, oryantasyon 5 Şubat ise",
+        "example": "Örnek takvimde arada yedi gün var. Üstelik 12 Şubat yalnızca dosyayı teslim edeceğin gün. Üniversiteye şöyle yazabilirsin. “İlk vize randevum 12 Şubat’ta. Oryantasyonu çevrim içi tamamlayabilir miyim? Ders kaydımı koruyacağım son fiziksel varış günü hangisi? Geç varışa izin verirseniz bunu güncel bir yazıyla teyit eder misiniz?” Yeni tarihin kesinleşmeden mevcut randevunu iptal etme. Kendi okulundan da hibe dönemine ve ders eşleştirmesine etkisini öğren.",
+        "contextTitle": "Gecikme sırasında hangi kurum neyi belirler?",
+        "planTitle": "Okul ile randevu takvimini birlikte yönet",
+        "checklist": [
+          "Kabul belgesinde yazan eğitim türünü ve tarih aralığını kontrol et. Okulun verdiği adaylık bilgisini varsa konsolosluk randevu teyidiyle karşılaştır.",
+          "Yetkili temsilciliği resmî ikamet adresine göre doğrula. Başka şehirde yer gördüğün için başvuru merkezini değiştirmeden önce yetki alanını kontrol et.",
+          "Standart süreçteysen ilgili temsilciliğin güncel konu satırını, zorunlu eklerini ve dosya biçimini oku. Başka bir öğrencinin eski e-postasını kopyalama.",
+          "Özel süreçten bildirim aldıysan talimattaki yanıt süresini ve randevu yerini işaretle. Mevcut rezervasyonla çakışmayı koordinatöre bildir.",
+          "Varış için izin verilen son tarihten önce sonuç çıkmazsa geç katılım, dönem erteleme ve ders değişikliği seçeneklerini yazılı sor.",
+          "Kabul mektubunu, randevu teyidini ve değişen tarihleri ayrı dosyalarda tut. Randevuyu hızlandırma vaadiyle şifre isteyen kişilere bilgi verme."
+        ],
+        "context": "Ev sahibi üniversite geç katılımın akademik olarak mümkün olup olmadığını söyleyebilir. Randevu ve başvuru işlemlerini yetkili temsilcilikten, dosya durumunu ise işlem aşamasına göre temsilcilik veya Çekya İçişleri Bakanlığından takip et. Okulun verdiği ek süre giriş hakkı sağlamaz. Bilet ve yurt için değişiklik veya iptal masrafı doğacak son günü ayrıca takvimine ekle."
+      },
+      "en": {
+        "title": "Czech Student Mode appointment after orientation – what can you change?",
+        "intro": "Your first visa appointment falls after orientation. Check which appointment process the host university has actually arranged before changing a booking.",
+        "question": "Has your inclusion been confirmed?",
+        "answer": "The Czech foreign ministry distinguishes admission to a university from inclusion in Režim Student. The education ministry decides inclusion. An Erasmus acceptance letter alone does not secure this route. Ask the host university if it nominated you and which mission will contact you. For ordinary long-stay applications, the embassy in Ankara processes emails in arrival order and says it will not answer date-change requests. Istanbul has its own instructions.",
+        "exampleTitle": "Orientation on 5 February, appointment on 12 February",
+        "example": "The seven-day gap is only the beginning. The appointment is for filing. Ask the host whether you can complete orientation online, which final arrival date preserves registration and whether it can issue written approval. Keep your current slot until a replacement is confirmed. Ask your home coordinator how revised dates affect funding and the study plan.",
+        "contextTitle": "Which office handles the delay?"
+      },
+      "de": {
+        "title": "Tschechien – wenn der Termin im Student Mode nach der Einführung liegt",
+        "intro": "Der erste Visumtermin liegt nach der Einführungswoche. Kläre vor einer Umbuchung, welches Verfahren die Gasthochschule für dich eingeleitet hat.",
+        "question": "Ist die Aufnahme bestätigt?",
+        "answer": "Das tschechische Außenministerium unterscheidet Hochschulzulassung und Aufnahme in Režim Student. Über die Aufnahme entscheidet das Bildungsministerium. Die Erasmus-Zusage allein sichert diesen Weg nicht. Frage die Gasthochschule, ob sie dich vorgeschlagen hat und welche Vertretung sich meldet. Bei regulären Langzeitanträgen bearbeitet die Botschaft in Ankara E-Mails nach Eingang und beantwortet laut eigener Auskunft keine Verlegungswünsche. Prüfe für Istanbul die dortigen Regeln.",
+        "exampleTitle": "Einführung am 5. Februar, Termin am 12. Februar",
+        "example": "Zu den sieben Tagen kommt die Bearbeitungszeit hinzu. Frage nach einer digitalen Einführung, dem letzten zulässigen Anreisetag für die Einschreibung und einer schriftlichen Bestätigung. Behalte den Termin bis zur verbindlichen Alternative. Kläre mit der Heimathochschule die Folgen für Förderung und Kurswahl.",
+        "contextTitle": "Wer entscheidet bei Verzögerungen?"
+      },
+      "fr": {
+        "title": "Tchéquie – le rendez-vous Student Mode tombe après la rentrée",
+        "intro": "Le premier rendez-vous de visa est postérieur à la journée d’accueil. Vérifie la procédure engagée par ton université avant de modifier ta réservation.",
+        "question": "Ton inscription au dispositif est-elle confirmée ?",
+        "answer": "Le ministère tchèque des Affaires étrangères distingue l’admission universitaire et l’intégration au dispositif Režim Student, décidée par le ministère de l’Éducation. La lettre Erasmus seule ne suffit pas. Demande à l’université si elle a proposé ton dossier et quel poste te contactera. Pour les demandes ordinaires de long séjour, l’ambassade à Ankara traite les courriels par ordre d’arrivée et précise qu’elle ne répond pas aux demandes de changement de date. Istanbul publie ses propres consignes.",
+        "exampleTitle": "Accueil le 5 février, rendez-vous le 12",
+        "example": "À ces sept jours s’ajoute le traitement du dossier. Demande si tu peux suivre l’accueil à distance, quelle date limite préserve ton inscription et comment obtenir une autorisation écrite. Garde ton créneau tant qu’aucun autre n’est confirmé. Vérifie les conséquences sur la bourse et les cours avec ton université d’origine.",
+        "contextTitle": "Qui intervient en cas de retard ?"
+      },
+      "es": {
+        "title": "Chequia – si la cita de Student Mode es después de la bienvenida",
+        "intro": "Tu primera cita de visado cae después de la jornada de orientación. Antes de cambiarla, comprueba qué vía ha iniciado la universidad de destino.",
+        "question": "¿Está confirmada tu inclusión?",
+        "answer": "El Ministerio de Exteriores checo distingue la admisión universitaria de la inclusión en Režim Student, que decide el Ministerio de Educación. La carta Erasmus por sí sola no asegura esta vía. Pregunta si la universidad te ha propuesto y qué consulado te contactará. Para el procedimiento ordinario de larga estancia, la embajada en Ankara ordena los correos por llegada y avisa que no responde a solicitudes de cambio de fecha. Estambul publica instrucciones propias.",
+        "exampleTitle": "Bienvenida el 5 de febrero y cita el día 12",
+        "example": "A los siete días se añade la tramitación. Pregunta si puedes asistir en línea, cuál es la última fecha de llegada compatible con la matrícula y si pueden confirmarla por escrito. Conserva tu cita hasta confirmar otra. Consulta las consecuencias para la beca y las asignaturas con tu universidad de origen.",
+        "contextTitle": "Quién decide ante un retraso"
+      },
+      "it": {
+        "title": "Cechia – se l’appuntamento Student Mode è dopo l’accoglienza",
+        "intro": "Il primo appuntamento per il visto cade dopo la giornata di orientamento. Prima di cambiarlo verifica quale procedura ha avviato l’ateneo ospitante.",
+        "question": "Hai conferma dell’inserimento nel programma?",
+        "answer": "Il ministero degli Esteri ceco distingue l’ammissione all’università dall’inclusione in Režim Student, decisa dal ministero dell’Istruzione. La lettera Erasmus da sola non garantisce questo percorso. Chiedi se l’ateneo ti ha candidato e quale sede ti contatterà. Per la procedura ordinaria di lungo soggiorno l’ambasciata ad Ankara ordina le email per arrivo e precisa che non risponde alle richieste di spostamento. Istanbul pubblica istruzioni proprie.",
+        "exampleTitle": "Orientamento il 5 febbraio e appuntamento il 12",
+        "example": "Ai sette giorni si aggiunge il tempo di valutazione. Chiedi se puoi partecipare online, entro quale data devi arrivare per mantenere l’iscrizione e se puoi ottenere conferma scritta. Mantieni il posto finché non ne hai un altro confermato. Verifica con l’ateneo di origine le conseguenze su borsa e corsi.",
+        "contextTitle": "Chi interviene in caso di ritardo?"
+      },
+      "hi": {
+        "title": "चेकिया में Student Mode की तारीख परिचय सत्र के बाद मिले तो क्या करें?",
+        "intro": "वीज़ा का पहला समय परिचय सत्र के बाद है। उसे बदलने से पहले पता करें कि मेज़बान विश्वविद्यालय ने आपके लिए कौन सी प्रक्रिया शुरू की है।",
+        "question": "क्या कार्यक्रम में आपका नाम पक्का है?",
+        "answer": "चेक विदेश मंत्रालय विश्वविद्यालय में प्रवेश और Režim Student में शामिल होने को अलग मानता है। कार्यक्रम में शामिल करने का निर्णय शिक्षा मंत्रालय लेता है। केवल इरास्मस प्रवेश पत्र से यह सुविधा तय नहीं होती। मेज़बान संस्थान से पूछें कि आपका नाम भेजा गया है या नहीं और कौन सा दूतावास संपर्क करेगा। अंकारा दूतावास लंबी अवधि के सामान्य आवेदनों के ईमेल प्राप्ति क्रम में लेता है और तारीख बदलने के अनुरोधों का उत्तर नहीं देता। इस्तांबुल के निर्देश अलग से देखें।",
+        "exampleTitle": "परिचय सत्र 5 फरवरी को और समय 12 फरवरी को",
+        "example": "सात दिनों के अलावा आवेदन पर निर्णय का समय भी जोड़ें। ऑनलाइन परिचय, नामांकन बचाने के लिए पहुँचने की अंतिम तारीख और लिखित अनुमति माँगें। नया समय पक्का होने तक पुराना न छोड़ें। अपने विश्वविद्यालय से अनुदान और पाठ्यक्रम पर असर पूछें।",
+        "contextTitle": "देरी में कौन सा कार्यालय क्या तय करता है?"
+      },
+      "ar": {
+        "title": "التشيك عندما يأتي موعد Student Mode بعد اللقاء التعريفي",
+        "intro": "إذا جاء أول موعد للتأشيرة بعد اللقاء التعريفي فتأكد من المسار الذي بدأته الجامعة المضيفة قبل تعديل الحجز.",
+        "question": "هل تأكد إدراجك في البرنامج؟",
+        "answer": "تميز وزارة الخارجية التشيكية بين القبول الجامعي والإدراج في برنامج Režim Student الذي تقرره وزارة التعليم. لا يضمن خطاب إيراسموس وحده هذا المسار. اسأل الجامعة هل رشحتك وأي بعثة ستتواصل معك. في المسار العادي للإقامة الطويلة ترتب سفارة أنقرة الرسائل حسب وصولها وتوضح أنها لن ترد على طلبات تغيير التاريخ. راجع تعليمات إسطنبول الخاصة إذا كنت تتقدم هناك.",
+        "exampleTitle": "اللقاء في 5 فبراير والموعد في 12 فبراير",
+        "example": "أضف إلى فرق الأيام السبعة وقت دراسة الطلب. اسأل إن أمكن حضور اللقاء عن بعد، وما آخر يوم للوصول مع الحفاظ على التسجيل، وهل يمكن الحصول على موافقة خطية. احتفظ بموعدك حتى يتأكد البديل وراجع أثر التغيير في المنحة والمقررات مع جامعتك الأم.",
+        "contextTitle": "من يتولى متابعة التأخير؟"
+      },
+      "ru": {
+        "title": "Чехия — если встреча по Student Mode назначена после начала занятий",
+        "intro": "Ближайшая дата подачи документов на визу позже вводной встречи. Прежде чем менять запись, уточните, какой порядок выбрал принимающий вуз.",
+        "question": "Включение в программу подтверждено?",
+        "answer": "МИД Чехии различает зачисление в вуз и включение в Režim Student, которое определяет министерство образования. Одного письма Erasmus недостаточно. Узнайте, выдвинул ли вуз вашу кандидатуру и какое представительство свяжется с вами. При обычной записи на долгосрочную визу посольство в Анкаре обрабатывает письма по очереди и предупреждает, что не отвечает на просьбы перенести дату. У Стамбула отдельные инструкции.",
+        "exampleTitle": "Встреча 5 февраля, подача 12 февраля",
+        "example": "К семи дням добавьте время рассмотрения заявления. Уточните возможность онлайн-участия, крайний срок приезда для сохранения места и письменного согласования. Сохраните запись до подтверждения замены. Спросите в своём вузе, как новые даты повлияют на финансирование и выбор дисциплин.",
+        "contextTitle": "Кто отвечает за разные этапы при задержке?"
+      },
+      "zh": {
+        "title": "捷克 Student Mode 预约排在迎新日之后，能改什么日期？",
+        "intro": "最早的签证递交日期已经晚于迎新日。取消现有预约之前，先向接收大学确认学校为你办理的是哪一种预约程序。",
+        "question": "学校是否已经确认你被纳入项目？",
+        "answer": "捷克外交部将大学录取和纳入 Režim Student 计划列为两个条件，最终纳入决定由教育部门作出。仅凭 Erasmus 录取信无法认定自己已经获得这个渠道的预约。请接收大学说明是否已经提交提名、结果是否确定、由哪个使领馆通知你。如果走普通长期签证程序，捷克驻安卡拉大使馆说明会按邮件到达次序安排时间，并且不会答复要求改变日期的请求。在伊斯坦布尔递交则应另查当地领事馆的说明。",
+        "exampleTitle": "迎新在二月五日，预约在二月十二日",
+        "example": "这七天只反映迎新与递交文件之间的间隔，之后还要等待审理。请询问能否线上参加迎新、最晚何时必须到校才能保留注册，以及学校能否出具同意晚到的书面文件。替代时间未获确认前先保留现有预约。另请派出学校明确日期变化对资助天数和选课安排的影响，把书面回复与原始录取信放在一起。",
+        "contextTitle": "延误时各机构负责哪些环节？"
+      }
+    }
+  },
+  {
+    "key": "dorm-proof-paper-or-electronic",
+    "domain": "housing",
+    "secondaryDomain": "immigration",
+    "caseGuide": true,
+    "checkedAt": "2026-12-13",
+    "sources": [
+      {
+        "label": "Ministerstvo zahraničních věcí ČR · Accommodation",
+        "url": "https://mzv.gov.cz/jnp/en/information_for_aliens/supporting_documents_overview/accommodation.html",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "label": "Ministerstvo vnitra ČR · Electronic proof of accommodation",
+        "url": "https://ipc.gov.cz/en/educational-institutions/electronic-proof-of-accommodation/",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "label": "Ministerstvo vnitra ČR · Proof of accommodation",
+        "url": "https://ipc.gov.cz/en/forms-and-documents/documents/proof-of-accommodation/",
+        "checkedAt": "2026-12-13"
+      }
+    ],
+    "actions": [
+      "document-route",
+      "passport-identity",
+      "written-deadline",
+      "housing-verify",
+      "housing-backup",
+      "secure-record"
+    ],
+    "locales": {
+      "tr": {
+        "title": "Çekya Erasmus vizesinde yurt belgesi PDF olarak yeterli mi?",
+        "intro": "Yurt odan onaylandı ve e-postana imzalı bir PDF geldi. Konsolosluğa götüreceğin belgeyi belirlemek için önce dosyanın hangi tür konaklama kanıtı olduğunu öğren.",
+        "question": "Sözleşme ile konaklama teyidi nasıl ayrılır?",
+        "answer": "Çekya Dışişleri Bakanlığı, uzun süreli vize ve ikamet başvurularında kira veya konaklama sözleşmesi ile konaklama sağlayıcısının tek taraflı teyidini ayrı ele alıyor. Sözleşmede imzanın noter onayı genel olarak aranmazken ayrı teyit formunda sağlayıcının imzasının resmen doğrulanması gerekebilir. Yurt yazısını hangi türde düzenlediklerini ofise sor. Temsilcilikte asıl belge veya resmen onaylı kopya kuralını dikkate al. İçişleri Bakanlığının elektronik gönderim yolu Çekya içinde yapılan başvurular içindir. Taranmış dosyanın çıktısını kendiliğinden asıl belge sayma.",
+        "exampleTitle": "Yurt ofisine gönderilebilecek kısa talep",
+        "example": "“Uzun süreli eğitim başvurumu Çekya dışındaki temsilciliğe yapacağım. Gönderdiğiniz dosya karşılıklı imzalanmış bir sözleşme mi, konaklama teyit formu mu? Bu işlem için uygun kâğıt nüshayı hangi tarihte ve nasıl gönderebilirsiniz?” Yanıt geldiğinde blok, bina numarası, tam ad, giriş ve çıkış günlerini kontrol et. Örneğin 1 Eylül’de geleceksen ve sözleşme 4 Eylül’de başlıyorsa ilk üç gece için kalacağın yeri ve kabul edilen ek kanıtı ayrıca netleştir.",
+        "contextTitle": "Yurt kaydı ve eve giriş için diğer kontroller",
+        "planTitle": "Kargoya verilmeden önce altı kontrol",
+        "checklist": [
+          "Belgenin başlığını ve imzalayan tarafları oku. Yurt başvurusunun alındığını bildiren bir e-postayla konaklama taahhüdünü ayırt et.",
+          "Pasaporttaki adını ve soyadını belgeyle karşılaştır. Hata varsa düzeltmeyi belgeyi düzenleyen ofisten iste.",
+          "Konaklama yerinin açık adresini kontrol et. Üniversitenin merkez adresi ile yurt binasının adresi farklı olabilir.",
+          "Belgenin temsilciliğe mi, Çekya içindeki bir makama mı verileceğini yaz. İmza, dil ve kopya koşullarını o kurumun listesinden doğrula.",
+          "Kâğıt nüsha gerekiyorsa gönderim adresini, takip numarasını ve tahmini teslim gününü kaydet. Gecikme riski varsa izin verilen alternatifleri temsilciliğe sor.",
+          "Yurt değiştirirsen yeni belge düzenlenip düzenlenmeyeceğini ve adres değişikliğini kimin bildireceğini öğren."
+        ],
+        "context": "Yazının vize için uygun olması, odanın her saatte teslim edileceği anlamına gelmez. Resepsiyonun kapanış saati, geç girişte anahtar teslimi, depozito ve iptal koşulları için yurt ofisinden yazılı bilgi al. Uçuşun geceyse ilk gece için gerekiyorsa alternatif bir yer ayarla. Girişte yaptığın ödemenin makbuzunu sakla ve varış bildiriminin kim tarafından tamamlanacağını sor."
+      },
+      "en": {
+        "title": "Czech Erasmus visa – is a dormitory PDF enough?",
+        "intro": "Your room is confirmed and the dorm sent a signed PDF. Identify the document and the place of filing before you pay for certification or postage.",
+        "question": "Agreement or provider’s confirmation?",
+        "answer": "Czech foreign ministry guidance distinguishes a lease or accommodation agreement, generally without notarised signatures, from a separate provider confirmation that may need a verified signature. Ask how the dorm classifies its letter. At a diplomatic mission, plan for an original or officially certified copy. The Interior Ministry’s electronic submission channel for providers concerns applications filed inside Czechia. Printing an emailed scan does not turn it into an original.",
+        "exampleTitle": "What to ask the residence office",
+        "example": "“I am applying at a Czech mission abroad. Is this a signed agreement or a confirmation form? When can you send the appropriate paper document?” Check your name, building number and dates. If you arrive on 1 September but the contract starts on the 4th, arrange the first three nights and confirm what proof is acceptable.",
+        "contextTitle": "Other checks before moving in"
+      },
+      "de": {
+        "title": "Erasmus-Visum für Tschechien – reicht das PDF vom Wohnheim?",
+        "intro": "Das Zimmer ist zugesagt und ein unterschriebenes PDF liegt vor. Kläre vor der Beglaubigung, welche Art von Nachweis du wo vorlegen musst.",
+        "question": "Vertrag oder Bestätigung des Wohnheims?",
+        "answer": "Das tschechische Außenministerium unterscheidet Miet- und Unterkunftsverträge, deren Unterschriften in der Regel keine notarielle Beglaubigung brauchen, von einer gesonderten Bestätigung, bei der eine beglaubigte Unterschrift erforderlich sein kann. Frage nach der Dokumentart. Plane bei einer Auslandsvertretung mit dem Original oder einer amtlich beglaubigten Kopie. Der elektronische Versand durch den Unterkunftsgeber betrifft Anträge im Inland. Ein ausgedruckter Scan ist kein Original.",
+        "exampleTitle": "Anfrage an das Wohnheim",
+        "example": "„Ich beantrage das Visum bei einer tschechischen Auslandsvertretung. Ist dies ein Vertrag oder eine Bestätigung? Wann können Sie die passende Papierfassung senden?“ Prüfe Namen, Hausnummer und Daten. Bei Anreise am 1. September und Vertragsbeginn am 4. kläre Unterkunft und Nachweis für drei Nächte.",
+        "contextTitle": "Weitere Punkte vor dem Einzug"
+      },
+      "fr": {
+        "title": "Visa Erasmus en Tchéquie – le PDF de la résidence suffit-il ?",
+        "intro": "La résidence a confirmé ta chambre et envoyé un PDF signé. Identifie le type de document et le lieu du dépôt avant de payer une certification.",
+        "question": "Contrat ou attestation d’hébergement ?",
+        "answer": "Le ministère tchèque des Affaires étrangères distingue les contrats de location ou d’hébergement, généralement sans signature notariée, de l’attestation distincte du logeur dont la signature peut nécessiter une certification. Demande à la résidence de préciser la nature du document. Au consulat, prévois un original ou une copie officiellement certifiée. La transmission électronique par le logeur concerne les demandes déposées en Tchéquie. Imprimer un document scanné ne le transforme pas en original.",
+        "exampleTitle": "Un message pour la résidence",
+        "example": "« Je dépose mon dossier auprès d’un consulat tchèque à l’étranger. S’agit-il d’un contrat signé ou d’une attestation ? Quand pourrez-vous envoyer la version papier adaptée ? » Vérifie nom, numéro et dates. Si tu arrives le 1er septembre et que le contrat commence le 4, organise les trois premières nuits et leur justificatif.",
+        "contextTitle": "Autres vérifications avant l’installation"
+      },
+      "es": {
+        "title": "Visado Erasmus en Chequia – ¿basta el PDF de la residencia?",
+        "intro": "La residencia ha confirmado tu plaza con un PDF firmado. Averigua qué tipo de documento tienes y dónde lo presentarás antes de pagar por certificaciones.",
+        "question": "¿Contrato o certificado de alojamiento?",
+        "answer": "El Ministerio de Exteriores checo distingue el contrato de alquiler o alojamiento, cuyas firmas generalmente no requieren notario, del certificado separado del proveedor, que puede exigir firma autenticada. Pregunta cómo clasifica la residencia tu documento. Para el consulado prepara el original o una copia certificada oficialmente. El envío electrónico del proveedor se refiere a solicitudes presentadas dentro de Chequia. Imprimir un escaneo no lo convierte en original.",
+        "exampleTitle": "Mensaje para la residencia",
+        "example": "«Presentaré la solicitud en un consulado checo en el extranjero. ¿Es un contrato firmado o una declaración de alojamiento? ¿Cuándo pueden enviar la versión en papel adecuada?» Comprueba nombre, número del edificio y fechas. Si llegas el 1 de septiembre y el contrato empieza el 4, organiza y documenta las tres primeras noches.",
+        "contextTitle": "Otras comprobaciones antes de mudarte"
+      },
+      "it": {
+        "title": "Visto Erasmus per la Cechia – basta il PDF dello studentato?",
+        "intro": "Lo studentato ha confermato la stanza inviando un PDF firmato. Identifica il tipo di documento e la sede di presentazione prima di pagare un’autentica.",
+        "question": "Contratto o dichiarazione di alloggio?",
+        "answer": "Il ministero degli Esteri ceco distingue i contratti di locazione o alloggio, per cui di norma non occorre autenticare le firme, dalla dichiarazione separata del gestore, che può richiedere una firma autenticata. Chiedi come viene classificato il documento. Per il consolato prepara l’originale o una copia ufficialmente autenticata. L’invio elettronico del gestore riguarda le domande presentate in Cechia. Stampare una scansione non la rende originale.",
+        "exampleTitle": "Come scrivere allo studentato",
+        "example": "«Presenterò la domanda presso un consolato ceco all’estero. Si tratta di un contratto firmato o di una dichiarazione? Quando potete inviare la versione cartacea corretta?» Controlla nome, numero civico e date. Se arrivi il primo settembre e il contratto inizia il 4, organizza e documenta le prime tre notti.",
+        "contextTitle": "Ulteriori controlli prima del trasloco"
+      },
+      "hi": {
+        "title": "चेकिया के इरास्मस वीज़ा के लिए क्या छात्रावास का पीडीएफ पर्याप्त है?",
+        "intro": "कमरा पक्का है और हस्ताक्षर किया हुआ पीडीएफ मिल गया है। प्रमाणीकरण पर पैसा खर्च करने से पहले दस्तावेज़ का प्रकार और आवेदन की जगह जाँचें।",
+        "question": "अनुबंध है या आवास की पुष्टि?",
+        "answer": "चेक विदेश मंत्रालय के अनुसार किराये या आवास के अनुबंध पर आम तौर पर हस्ताक्षर का नोटरी सत्यापन नहीं चाहिए। अलग से दिए गए आवास पुष्टि पत्र पर प्रदाता के हस्ताक्षर का सत्यापन आवश्यक हो सकता है। छात्रावास से पत्र की श्रेणी पूछें। विदेश में दूतावास के लिए मूल दस्तावेज़ या आधिकारिक रूप से प्रमाणित प्रति तैयार रखें। प्रदाता की इलेक्ट्रॉनिक सुविधा चेकिया के भीतर दिए गए आवेदनों के लिए है। स्कैन का प्रिंट मूल दस्तावेज़ नहीं बन जाता।",
+        "exampleTitle": "छात्रावास को क्या लिखें?",
+        "example": "“मैं विदेश में चेक वाणिज्य दूतावास में आवेदन कर रहा हूँ। यह अनुबंध है या पुष्टि पत्र? उचित कागज़ी प्रति कब भेज सकते हैं?” नाम, भवन संख्या और तारीखें जाँचें। अगर आप 1 सितंबर को पहुँचते हैं और अनुबंध 4 से है तो पहली तीन रातों के ठहरने और प्रमाण की व्यवस्था करें।",
+        "contextTitle": "कमरे में जाने से पहले अन्य जाँच"
+      },
+      "ar": {
+        "title": "تأشيرة إيراسموس للتشيك وهل يكفي ملف السكن الجامعي بصيغة PDF؟",
+        "intro": "أكد السكن الجامعي غرفتك وأرسل ملفاً موقعاً. حدد نوع الوثيقة ومكان تقديم الطلب قبل دفع تكاليف التصديق أو البريد.",
+        "question": "هل هو عقد أم إقرار من مقدم السكن؟",
+        "answer": "تفرق وزارة الخارجية التشيكية بين عقد الإيجار أو السكن الذي لا يحتاج عادةً إلى توثيق التوقيعات وإقرار السكن المنفصل الذي قد يتطلب تصديق توقيع مقدمه. اسأل إدارة السكن عن فئة وثيقتك. عند التقديم في بعثة بالخارج جهز الأصل أو نسخة مصدقة رسمياً. يخص الإرسال الإلكتروني المتاح لمقدم السكن الطلبات المقدمة داخل التشيك. طباعة النسخة الممسوحة لا تحولها إلى أصل.",
+        "exampleTitle": "رسالة لإدارة السكن",
+        "example": "«سأقدم طلبي لدى قنصلية تشيكية بالخارج. هل هذه الوثيقة عقد موقع أم إقرار سكن؟ متى يمكنكم إرسال النسخة الورقية المناسبة؟» تحقق من الاسم ورقم المبنى والتواريخ. إذا وصلت في الأول من سبتمبر وبدأ العقد في الرابع فرتب الإقامة والإثبات لليالي الثلاث الأولى.",
+        "contextTitle": "فحوص أخرى قبل الانتقال"
+      },
+      "ru": {
+        "title": "Виза Erasmus в Чехию — достаточно ли PDF из общежития?",
+        "intro": "Место подтверждено, и общежитие прислало подписанный PDF. До оплаты заверения уточните вид документа и место подачи.",
+        "question": "Договор или подтверждение от общежития?",
+        "answer": "МИД Чехии различает договор аренды или проживания, подписи на котором обычно не требуют нотариального заверения, и отдельное подтверждение предоставления жилья, где подпись может потребоваться заверить. Спросите, к какой категории относится письмо. Для подачи в консульство подготовьте оригинал или официально заверенную копию. Электронная отправка от поставщика жилья предусмотрена для заявлений внутри Чехии. Распечатка скана не становится оригиналом.",
+        "exampleTitle": "Что написать в общежитие",
+        "example": "«Я подаю документы в консульство Чехии за границей. Это подписанный договор или подтверждение проживания? Когда вы сможете отправить нужный бумажный экземпляр?» Проверьте имя, номер здания и даты. Если вы приезжаете 1 сентября, а договор действует с 4-го, уточните проживание и документы на первые три ночи.",
+        "contextTitle": "Что ещё проверить до заселения"
+      },
+      "zh": {
+        "title": "捷克 Erasmus 签证申请只交宿舍发来的 PDF 够吗？",
+        "intro": "宿舍已经确认床位，并通过邮件发来一份签过字的 PDF。支付公证费或快递费之前，先弄清这是什么文件，以及你将在哪里递交申请。",
+        "question": "是住宿合同还是住宿提供方出具的证明？",
+        "answer": "捷克外交部把租赁合同、住宿合同与住宿提供方另行出具的确认表分开说明。前两种合同的签名通常无须公证，单独的住宿确认表则可能需要对提供方的签名进行认证。请宿舍办公室明确你的文件属于哪一类。向驻外使领馆递交时，应准备原件或经官方认证的副本。内政部允许住宿方通过电子方式发送证明的途径针对在捷克境内递交的申请。把邮件里的扫描件打印出来并不能使它变成原件。",
+        "exampleTitle": "可以这样给宿舍写信",
+        "example": "“我将在境外的捷克领事馆递交申请。请问这份文件是双方签署的合同，还是单独的住宿确认表？适合递交的纸质文件何时可以寄出？”收到答复后，对照护照核对姓名、楼号、地址和住宿日期。如果九月一日到达，合同从九月四日开始，就要先安排前三晚的住处，并询问该阶段可接受何种补充证明。",
+        "contextTitle": "入住前还要核实什么？"
+      }
+    }
+  },
+  {
+    "key": "student-return-ticket-insurance-dates",
+    "domain": "insurance",
+    "secondaryDomain": "immigration",
+    "caseGuide": true,
+    "checkedAt": "2026-12-13",
+    "sources": [
+      {
+        "label": "gov.pt · Visto de residência para estudo e intercâmbio",
+        "url": "https://www.gov.pt/servicos/pedir-um-visto-de-residencia-para-estudo-intercambio-de-estudantes-estagio-profissional-ou-voluntariado",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "label": "AIMA · Mobilidade de estudantes do ensino superior, art. 91.º-A",
+        "url": "https://aima.gov.pt/pt/estudar/mobilidade-de-estudantes-do-ensino-superior-art-91-o-a",
+        "checkedAt": "2026-12-13"
+      }
+    ],
+    "actions": [
+      "identify-route",
+      "coverage-dates",
+      "travel-scope",
+      "refund-terms",
+      "written-deadline",
+      "secure-record"
+    ],
+    "locales": {
+      "tr": {
+        "title": "Portekiz öğrenci vizesinde tek yön bilet yeterli mi? Sigorta tarihlerini nasıl seçmeli?",
+        "intro": "Kabul mektubundaki son ders günü, ülkeden ayrılacağın günle aynı olmayabilir. Dönüş kanıtını ve poliçeyi kontrol ederken gerçek yolculuk tarihlerini de hesaba kat.",
+        "question": "Hangi başvuru için dönüş kanıtı isteniyor?",
+        "answer": "Portekiz’in öğrenim ve öğrenci değişimi amaçlı ikamet vizesi sayfası, dönüşü sağlayan ulaşım belgesini ve acil tıbbi yardım ile gerektiğinde ülkeye geri nakli kapsayan seyahat sigortasını listeliyor. Tek yön gidiş bileti dönüşü tek başına göstermiyor. Bir dönemlik değişim için geçici kalış, ikamet vizesi veya başka bir hareketlilik yolu söz konusu olabilir. Önce kendi kategorini doğrula. Bilet satın almadan önce yetkili temsilciliğe tarihli rezervasyonu kabul edip etmediğini ve belgenin hangi dönemi kapsaması gerektiğini sor.",
+        "exampleTitle": "Sınav 20 Haziran’da biterse ve dönüş 24 Haziran’daysa",
+        "example": "Poliçen 20 Haziran gecesi bitiyorsa 21–24 Haziran arasındaki dört günü ayrıca kontrol et. Başlangıçta da uçuşun bir önceki akşam olması benzer bir boşluk yaratabilir. Kabul mektubu, sınav takvimi, uçuş saatleri ve poliçeyi yan yana koy. “Dönüşüm 24 Haziran’da, aktarma sonrası varışım 25 Haziran’da. Teminatım hangi yerel saatte bitiyor ve aktarma ülkesinde geçerli mi?” sorusunu sigortacıya yaz. Tarih değiştiğinde güncel poliçe belgesini iste.",
+        "contextTitle": "Portekiz’de öğrenci oturumu aşamasına geçersen",
+        "planTitle": "Uçuşu satın almadan önce altı kontrol",
+        "checklist": [
+          "Takvime oryantasyon, ders başlangıcı, son sınav ve varsa bütünleme günlerini ekle. Okulun zorunlu tuttuğu son günü teyit et.",
+          "Gidiş ve dönüşte uçuşların yerel tarihlerini yaz. Gece yarısından sonraya kalan bir aktarmanın tarihi değiştirebileceğini unutma.",
+          "Kendi başvuru türünün resmî listesinde istenen ulaşım kanıtını bul. Bilet, rezervasyon veya başka bir kanıt konusunda tereddüdün varsa yazılı yanıt iste.",
+          "Poliçenin başlangıç ve bitiş saatlerini, geçerli ülkeleri, acil yardım ve geri nakil hükümlerini belge üzerinde işaretle.",
+          "Uçuş değişikliği, iptal ve sigorta uzatma koşullarını ayrı ayrı oku. Birinde tarih değiştirdiğinde diğerini de yeniden kontrol et.",
+          "Yeni bir tarih kesinleştiğinde güncel belgeleri tek klasörde topla. Başvuru yapıldıysa değişikliği nasıl ileteceğini temsilciliğe sor."
+        ],
+        "context": "Yükseköğretim öğrencileri için AIMA’nın 91. madde kapsamındaki oturum aşamasında sağlık sigortası veya ulusal sağlık sisteminin kapsamına girildiğini gösteren belge gündeme gelir. Yalnızca bir sağlık numarası edinmiş olmak kapsamın başladığını göstermez. Farklı bir AB ülkesinde öğrenci oturumun varsa 91-A kapsamındaki hareketlilik koşullarının sana uyup uymadığını ayrıca incele. Mevcut poliçeni sonlandırmadan önce yeni teminatın başladığını gösteren belgeyi al."
+      },
+      "en": {
+        "title": "Portugal student visas – are one-way flights enough and when should insurance end?",
+        "intro": "Your last class and your departure can fall on different dates. Check return evidence and insurance against the actual itinerary, including transfers.",
+        "question": "Which application asks for proof of return?",
+        "answer": "Portugal’s residence visa page for study and exchanges lists transport ensuring return and travel insurance covering urgent medical assistance and possible repatriation. An outbound ticket alone does not show the return. A semester abroad may involve a temporary stay, residence visa or another mobility procedure. Confirm your route first. Before buying, ask the responsible mission if a dated reservation is accepted and which period the evidence must cover.",
+        "exampleTitle": "Exams end on 20 June and you fly home on 24 June",
+        "example": "If cover expires on the evening of the 20th, check all four additional days. Compare your admission letter, exams, flight times and policy. If a connection means arriving on the 25th, ask the insurer which local time ends cover and whether transit is included. Request an updated certificate if dates change.",
+        "contextTitle": "If you later apply for student residence"
+      },
+      "de": {
+        "title": "Studienvisum für Portugal – reichen Hinflug und Versicherung bis Semesterende?",
+        "intro": "Der letzte Kurstag und die Abreise können auseinanderliegen. Vergleiche Rückreisenachweis und Versicherung mit der tatsächlichen Reise einschließlich der Umstiege.",
+        "question": "Welches Verfahren verlangt einen Rückreisenachweis?",
+        "answer": "Portugals Seite zum Aufenthaltsvisum für Studium und Austausch nennt einen Beförderungsnachweis für die Rückreise sowie eine Reiseversicherung für medizinische Notfälle und gegebenenfalls Rücktransport. Ein Hinflug allein belegt die Rückreise nicht. Kläre zuerst, ob für dein Semester ein vorübergehender Aufenthalt, ein Aufenthaltsvisum oder ein anderes Mobilitätsverfahren gilt. Frage vor dem Kauf die Auslandsvertretung, ob eine datierte Reservierung genügt und welchen Zeitraum du nachweisen musst.",
+        "exampleTitle": "Prüfungsende am 20. Juni, Rückflug am 24. Juni",
+        "example": "Endet der Schutz am Abend des 20., prüfe die vier weiteren Tage. Vergleiche Zulassung, Prüfungstermine, Flüge und Police. Bei Ankunft am 25. frage nach Ortszeit und Schutz beim Umsteigen. Lass dir Änderungen schriftlich bescheinigen.",
+        "contextTitle": "Falls du danach einen Aufenthaltstitel zum Studium beantragst"
+      },
+      "fr": {
+        "title": "Visa étudiant au Portugal – un aller simple suffit-il et jusqu’à quand s’assurer ?",
+        "intro": "La fin des cours peut précéder le départ. Vérifie la preuve du retour et les dates d’assurance en tenant compte des correspondances.",
+        "question": "Quelle procédure demande une preuve du retour ?",
+        "answer": "La fiche portugaise du visa de résidence pour études et échanges indique un titre de transport assurant le retour et une assurance voyage couvrant les urgences médicales et un éventuel rapatriement. L’aller simple seul ne prouve pas le retour. Vérifie si ton semestre relève du séjour temporaire, du visa de résidence ou d’une autre procédure de mobilité. Avant de payer, demande au consulat si une réservation datée suffit et quelle période justifier.",
+        "exampleTitle": "Examens le 20 juin, vol retour le 24",
+        "example": "Si la couverture finit le soir du 20, vérifie les quatre jours supplémentaires. Compare admission, examens, vols et contrat. Si une escale reporte l’arrivée au 25, demande à l’assureur l’heure locale de fin et la couverture en transit. Fais actualiser l’attestation si les dates changent.",
+        "contextTitle": "En cas de demande ultérieure de titre de séjour étudiant"
+      },
+      "es": {
+        "title": "Visado de estudiante en Portugal – ¿basta la ida y hasta cuándo debe cubrir el seguro?",
+        "intro": "El último día de clase puede ser anterior al viaje de vuelta. Contrasta el justificante de regreso y el seguro con el itinerario real, incluidas las escalas.",
+        "question": "¿Qué trámite exige acreditar la vuelta?",
+        "answer": "La página portuguesa del visado de residencia para estudios e intercambios incluye un título de transporte que asegure el regreso y un seguro de viaje con asistencia médica urgente y posible repatriación. Un billete de ida por sí solo no demuestra la vuelta. Comprueba si tu semestre corresponde a estancia temporal, residencia u otro procedimiento de movilidad. Antes de pagar pregunta al consulado si admite una reserva fechada y qué periodo debes justificar.",
+        "exampleTitle": "Exámenes el 20 de junio y vuelo el 24",
+        "example": "Si el seguro termina la noche del 20, revisa los cuatro días adicionales. Compara admisión, exámenes, vuelos y póliza. Si llegas el 25 por una escala, pregunta por la hora local de vencimiento y la cobertura en tránsito. Pide un certificado actualizado si cambian las fechas.",
+        "contextTitle": "Si después tramitas la residencia de estudiante"
+      },
+      "it": {
+        "title": "Visto di studio in Portogallo – basta la sola andata e quando deve scadere la polizza?",
+        "intro": "Le lezioni possono finire prima della partenza. Verifica la prova del rientro e le date della copertura rispetto al viaggio effettivo, scali compresi.",
+        "question": "Quale procedura richiede la prova del ritorno?",
+        "answer": "La pagina portoghese sul visto di residenza per studio e scambio elenca un titolo di viaggio che garantisca il ritorno e un’assicurazione di viaggio per assistenza medica urgente ed eventuale rimpatrio. Il solo biglietto di andata non documenta il rientro. Verifica se il semestre rientra nel soggiorno temporaneo, nel visto di residenza o in un’altra procedura di mobilità. Prima di pagare chiedi al consolato se accetta una prenotazione datata e quale periodo documentare.",
+        "exampleTitle": "Esami il 20 giugno, ritorno il 24",
+        "example": "Se la copertura scade la sera del 20, verifica i quattro giorni aggiuntivi. Confronta ammissione, esami, voli e polizza. Se arrivi il 25 dopo uno scalo, chiedi l’ora locale di scadenza e la copertura in transito. Richiedi un certificato aggiornato per eventuali cambi.",
+        "contextTitle": "Se poi chiedi il permesso di soggiorno per studio"
+      },
+      "hi": {
+        "title": "पुर्तगाल के छात्र वीज़ा में क्या एकतरफ़ा टिकट काफ़ी है और बीमा कब तक हो?",
+        "intro": "कक्षाएँ खत्म होने और वापस जाने की तारीख अलग हो सकती है। वापसी के प्रमाण और बीमा को वास्तविक यात्रा और बीच के पड़ावों से मिलाएँ।",
+        "question": "किस आवेदन में वापसी का प्रमाण चाहिए?",
+        "answer": "पुर्तगाल के अध्ययन और विनिमय के निवास वीज़ा पृष्ठ पर वापसी सुनिश्चित करने वाला यात्रा दस्तावेज़ और आपात चिकित्सा तथा ज़रूरत पर स्वदेश वापसी को शामिल करने वाला यात्रा बीमा दर्ज है। सिर्फ़ जाने का टिकट वापसी का प्रमाण नहीं है। अपने सेमेस्टर के लिए अस्थायी प्रवास, निवास वीज़ा या अन्य गतिशीलता प्रक्रिया की पुष्टि करें। भुगतान से पहले वाणिज्य दूतावास से पूछें कि तारीख वाली बुकिंग मान्य है या नहीं और किस अवधि का प्रमाण चाहिए।",
+        "exampleTitle": "परीक्षा 20 जून और वापसी 24 जून को",
+        "example": "अगर बीमा 20 की शाम खत्म होता है तो अगले चार दिन जाँचें। प्रवेश पत्र, परीक्षा, उड़ान और पॉलिसी की तारीखें मिलाएँ। अगर बीच में रुकने के कारण 25 को पहुँचेंगे तो बीमा कंपनी से स्थानीय समाप्ति समय और रास्ते के देश में सुरक्षा के बारे में पूछें। तारीख बदलने पर नया प्रमाण लें।",
+        "contextTitle": "बाद में छात्र निवास अनुमति लेते समय"
+      },
+      "ar": {
+        "title": "تأشيرة الدراسة في البرتغال وهل تكفي تذكرة الذهاب ومتى ينتهي التأمين؟",
+        "intro": "قد تنتهي الدروس قبل موعد العودة. قارن إثبات رحلة العودة ومدة التأمين بخط السير الفعلي بما فيه محطات العبور.",
+        "question": "أي طلب يحتاج إلى إثبات العودة؟",
+        "answer": "تدرج صفحة تأشيرة الإقامة البرتغالية للدراسة والتبادل وثيقة نقل تضمن العودة وتأمين سفر يغطي المساعدة الطبية العاجلة والإعادة إلى الوطن عند الحاجة. تذكرة الذهاب وحدها لا تثبت العودة. تحقق أولاً مما إذا كان فصلك يندرج ضمن الإقامة المؤقتة أو تأشيرة الإقامة أو مسار تنقل آخر. قبل الدفع اسأل القنصلية عن قبول حجز مؤرخ والفترة التي يجب توثيقها.",
+        "exampleTitle": "انتهاء الامتحانات في 20 يونيو والعودة في 24 يونيو",
+        "example": "إذا انتهت التغطية مساء يوم 20 فتحقق من الأيام الأربعة التالية. قارن مواعيد القبول والامتحانات والرحلات بالوثيقة. إذا أدى التوقف إلى وصولك يوم 25 فاسأل شركة التأمين عن ساعة انتهاء التغطية بالتوقيت المحلي وشمول بلد العبور. اطلب شهادة محدثة عند تغير المواعيد.",
+        "contextTitle": "إذا طلبت لاحقاً إقامة طالب"
+      },
+      "ru": {
+        "title": "Учебная виза в Португалию — нужен ли обратный билет и до какой даты оформить страховку?",
+        "intro": "Занятия могут закончиться раньше отъезда. Сопоставьте подтверждение обратного пути и период страхования с реальной поездкой, включая пересадки.",
+        "question": "Когда требуется подтверждение возвращения?",
+        "answer": "На португальской странице о резидентской визе для учёбы и обмена указаны проездной документ, обеспечивающий возвращение, и туристическая страховка с экстренной медицинской помощью и возможной репатриацией. Билет только туда не подтверждает возвращение. Выясните, какая процедура подходит для семестра — временное пребывание, резидентская виза или иной порядок мобильности. До оплаты спросите консульство, примут ли бронь с датой и какой срок нужно подтвердить.",
+        "exampleTitle": "Экзамены заканчиваются 20 июня, вылет 24 июня",
+        "example": "Если страхование заканчивается вечером 20-го, проверьте следующие четыре дня. Сравните даты приёма, экзаменов, рейсов и полиса. Если из-за пересадки прибытие приходится на 25-е, уточните местное время окончания страховки и действие в стране транзита. При изменениях запросите обновлённый документ.",
+        "contextTitle": "Если затем оформляете студенческий вид на жительство"
+      },
+      "zh": {
+        "title": "葡萄牙留学签证只买单程票够吗？旅行保险应该保到哪一天？",
+        "intro": "课程结束的日期可能早于实际离境日。准备返程证明和安排保险时，应对照整个行程核实出发时间、回程日期以及中途转机的时间。",
+        "question": "哪一类申请要求提供返程证明？",
+        "answer": "葡萄牙政府关于学习和学生交换居留签证的页面列出了能够确保返程的交通凭证，以及涵盖紧急医疗救助和必要时送返本国费用的旅行保险。只有去程票无法说明如何返程。一个学期的交换可能适用临时停留签证、居留签证或其他流动程序。先确认自己适用的程序，再请负责受理的使领馆说明能否提交注明日期的预订单、需要证明哪一段时间的行程。不要在没有得到答复时就购买不可退改的机票。",
+        "exampleTitle": "六月二十日结束考试，二十四日返程",
+        "example": "如果保险在二十日晚上到期，就要另行核实二十一日至二十四日这四天的保障。将录取信、考试安排、实际航班时刻和保单放在一起核对。若因转机而在二十五日才抵达，请保险公司说明保险按哪个地方的时间终止、是否覆盖转机国家。出发时若需提前一晚启程，也要检查起保时间。行程变化后，请索取反映新日期的凭证。",
+        "contextTitle": "之后申请学生居留许可时还应核实什么？"
+      }
+    }
+  }
+]

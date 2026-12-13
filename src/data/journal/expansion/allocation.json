@@ -7474,5 +7474,53 @@
       "kind": "country-research",
       "themeKey": "dorm_waitlist_backup"
     }
+  },
+  {
+    "topicKey": "solution-it-erasmus-zero-grant-sponsor",
+    "countryCode": "IT",
+    "issueKey": "erasmus-zero-grant-sponsor",
+    "domain": "funding",
+    "secondaryDomain": "immigration",
+    "slug": "it-erasmus-zero-grant-sponsor",
+    "evidence": {
+      "kind": "anonymized-chat-theme",
+      "themeKey": "erasmus_zero_grant_sponsor"
+    }
+  },
+  {
+    "topicKey": "solution-cz-student-mode-appointment",
+    "countryCode": "CZ",
+    "issueKey": "student-mode-appointment",
+    "domain": "immigration",
+    "secondaryDomain": "admission",
+    "slug": "cz-student-mode-appointment",
+    "evidence": {
+      "kind": "anonymized-chat-theme",
+      "themeKey": "student_mode_appointment"
+    }
+  },
+  {
+    "topicKey": "solution-cz-dorm-proof-paper-or-electronic",
+    "countryCode": "CZ",
+    "issueKey": "dorm-proof-paper-or-electronic",
+    "domain": "housing",
+    "secondaryDomain": "immigration",
+    "slug": "cz-dorm-proof-paper-or-electronic",
+    "evidence": {
+      "kind": "anonymized-chat-theme",
+      "themeKey": "dorm_proof_paper_or_electronic"
+    }
+  },
+  {
+    "topicKey": "solution-pt-student-return-ticket-insurance-dates",
+    "countryCode": "PT",
+    "issueKey": "student-return-ticket-insurance-dates",
+    "domain": "insurance",
+    "secondaryDomain": "immigration",
+    "slug": "pt-student-return-ticket-insurance-dates",
+    "evidence": {
+      "kind": "anonymized-chat-theme",
+      "themeKey": "student_return_ticket_insurance_dates"
+    }
   }
 ]
