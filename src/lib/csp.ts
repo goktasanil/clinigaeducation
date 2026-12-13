@@ -13,6 +13,9 @@ const IMAGE_ORIGINS = [
   "https://*.wixstatic.com",
   "https://upload.wikimedia.org",
   "https://thumb.wikimedia.org",
+  "https://i.ytimg.com",
+  "https://media0.giphy.com",
+  "https://media4.giphy.com",
 ];
 
 const FRAME_ORIGINS = ["https://www.youtube-nocookie.com", "https://player.vimeo.com"];
