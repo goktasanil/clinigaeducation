@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+
 const ROBOTS_META = /<meta name="robots" content="[^"]*"\s*\/?>/i;
 const HOME_CANONICAL =
   /\s*<link rel="canonical" href="https:\/\/www\.clinigaeducation\.com\/"\s*\/?>/i;
@@ -50,7 +52,11 @@ export function buildRedirectHtml(path, language = "tr") {
       .replaceAll(">", "&gt;");
   const relative = target.pathname.endsWith("/") ? target.pathname : `${target.pathname}/`;
   const scriptPath = JSON.stringify(relative).replaceAll("<", "\\u003c");
-  return `<!doctype html><html lang="${locale}"${locale === "ar" ? ' dir="rtl"' : ""}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${labels[locale]} | CliniGA Education</title><link rel="canonical" href="${escape(origin + relative)}"><meta http-equiv="refresh" content="0;url=${escape(relative)}"><script>location.replace(${scriptPath}+location.search+location.hash)</script></head><body><p><a href="${escape(relative)}">${labels[locale]}</a></p></body></html>`;
+  // Standalone aliases never load the app shell. Permit only this exact redirect.
+  const script = `location.replace(${scriptPath}+location.search+location.hash)`;
+  const digest = createHash("sha256").update(script).digest("base64");
+  const policy = `default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-${digest}'; script-src-attr 'none'; upgrade-insecure-requests`;
+  return `<!doctype html><html lang="${locale}"${locale === "ar" ? ' dir="rtl"' : ""}><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${policy}"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${labels[locale]} | CliniGA Education</title><link rel="canonical" href="${escape(origin + relative)}"><meta http-equiv="refresh" content="0;url=${escape(relative)}"><script>${script}</script></head><body><p><a href="${escape(relative)}">${labels[locale]}</a></p></body></html>`;
 }
 
 /**

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import test from "node:test";
 
 import { buildNotFoundHtml, buildRedirectHtml, validatedPageBody } from "./github-pages-html.mjs";
@@ -58,6 +59,22 @@ test("static redirects reject external targets and safely encode HTML attributes
   const html = buildRedirectHtml('/en/blog/archive/a&b<test>"', "en");
   assert.ok(html.includes("a&amp;b%3Ctest%3E%22"));
   assert.doesNotMatch(html, /<test>/);
+});
+
+test("redirect policy precedes refresh and permits only the generated inline script", () => {
+  for (const path of ["/tr/blog", "/de/blog/archive/a&b", "/ar/blog/%D8%A7"]) {
+    const html = buildRedirectHtml(path);
+    const policy = html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)?.[1];
+    const scripts = Array.from(html.matchAll(/<script>([^<]+)<\/script>/g));
+    assert.equal(scripts.length, 1);
+    const digest = createHash("sha256").update(scripts[0][1]).digest("base64");
+    assert.ok(policy.includes(`script-src 'sha256-${digest}'`));
+    assert.ok(policy.includes("default-src 'none'"));
+    assert.ok(policy.includes("form-action 'none'"));
+    assert.doesNotMatch(policy, /unsafe-inline|unsafe-eval/);
+    assert.ok(html.indexOf(policy) < html.indexOf('http-equiv="refresh"'));
+    assert.match(html, /name="referrer" content="no-referrer"/);
+  }
 });
 
 test("archive redirects retain the article language and reading direction", () => {

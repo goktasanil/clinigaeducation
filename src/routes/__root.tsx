@@ -25,7 +25,7 @@ import { GOOGLE_SITE_VERIFICATION_TOKENS } from "@/lib/site-verification";
 import { SITE } from "@/data/site";
 import { europeBlogLocaleForPath } from "@/lib/europe-blog";
 import { RouteExperience } from "@/components/presentation/PageExperience";
-import { baselineCspMeta } from "@/lib/csp";
+import { baselineCspMeta, STATIC_FRAME_GUARD } from "@/lib/csp";
 
 function NotFoundComponent() {
   return (
@@ -200,6 +200,7 @@ function RootShell({ children }: { children: ReactNode }) {
           <meta key={content} name="google-site-verification" content={content} />
         ))}
         <HeadContent />
+        <script dangerouslySetInnerHTML={{ __html: STATIC_FRAME_GUARD }} />
       </head>
       <body>
         <a
