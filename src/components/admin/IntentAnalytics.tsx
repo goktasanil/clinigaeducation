@@ -1,3 +1,4 @@
+import { escapeCsv } from "@/lib/csv";
 import { useEffect, useMemo, useState } from "react";
 import {
   PieChart,
@@ -477,17 +478,13 @@ export function IntentAnalytics({
                 <button
                   type="button"
                   onClick={() => {
-                    const esc = (v: string | number) => {
-                      const s = String(v);
-                      return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-                    };
                     const header = ["date", ...trend.series, "total"];
-                    const lines = [header.map(esc).join(",")];
+                    const lines = [header.map(escapeCsv).join(",")];
                     for (const row of trend.rows) {
                       const values = trend.series.map((s) => Number(row[s] ?? 0));
                       const total = values.reduce((a, b) => a + b, 0);
                       lines.push(
-                        [esc(row.date as string), ...values.map(esc), esc(total)].join(","),
+                        [escapeCsv(row.date as string), ...values.map(escapeCsv), escapeCsv(total)].join(","),
                       );
                     }
                     const bucketLabel =

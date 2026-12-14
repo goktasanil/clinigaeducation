@@ -13,8 +13,16 @@ export async function checkHealthFunctions(fetchImpl = fetch) {
       if (response.status !== 200 || response.headers.get("access-control-allow-origin") !== origin) {
         throw new Error(`${name}: GET/origin boundary failed (HTTP ${response.status})`);
       }
+      if (!/^application\/json\b/i.test(response.headers.get("content-type") ?? "") ||
+          !/\bno-store\b/i.test(response.headers.get("cache-control") ?? "") ||
+          response.headers.get("x-content-type-options")?.toLowerCase() !== "nosniff") {
+        throw new Error(`${name}: invalid readiness headers`);
+      }
       const value = await response.json();
-      if (value.ok !== true || typeof value.configured !== "boolean") {
+      const matches = name === "iyzico-health"
+        ? value?.provider === "iyzico"
+        : value?.service === "portal-commerce";
+      if (!matches || value.ok !== true || typeof value.configured !== "boolean") {
         throw new Error(`${name}: invalid readiness response`);
       }
       // Missing provider configuration is an honest readiness result, not a
