@@ -1,11 +1,28 @@
+import { runInNewContext } from "node:vm";
 import { describe, expect, it } from "vitest";
-import { BASELINE_CSP, baselineCspMeta, buildBlogCsp, isBlogPath } from "./csp";
+import { BASELINE_CSP, STATIC_FRAME_GUARD, baselineCspMeta, buildBlogCsp, isBlogPath } from "./csp";
 import { EUROPE_BLOG_LOCALES } from "../data/europe-blog/types";
 import { europeBlogHead } from "./europe-blog";
 import { withBaselineSecurityHeaders } from "./security-headers";
 import { renderErrorPage } from "./error-page";
 
 describe("response security boundaries", () => {
+  it.each([
+    ["clinigaeducation.com", true, true],
+    ["www.clinigaeducation.com", true, true],
+    ["www.clinigaeducation.com", false, false],
+    ["preview.example", true, false],
+  ] as const)("sets the static frame fallback on %s framed=%s", (hostname, framed, blocked) => {
+    const self = {};
+    const changes: string[][] = [];
+    const root = { inert: false, style: { setProperty: (...args: string[]) => changes.push(args) } };
+    runInNewContext(STATIC_FRAME_GUARD, {
+      self, top: framed ? {} : self, location: { hostname }, document: { documentElement: root },
+    });
+    expect(root.inert).toBe(blocked);
+    expect(changes).toEqual(blocked ? [["display", "none", "important"]] : []);
+  });
+
   it.each(EUROPE_BLOG_LOCALES)("protects the %s journal on static and server hosts", (locale) => {
     for (const suffix of ["", "/", "/guide", "/archive/example/"]) {
       expect(isBlogPath(`/${locale}/blog${suffix}`)).toBe(true);

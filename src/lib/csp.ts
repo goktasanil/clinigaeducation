@@ -1,5 +1,12 @@
 import { EUROPE_BLOG_LOCALES } from "../data/europe-blog/types";
 
+// Static hosting drops the server's frame-ancestors header. Run this fixed
+// fallback before the body is painted. Never navigate or read a parent window.
+export const STATIC_FRAME_GUARD = `if (self !== top && ["clinigaeducation.com","www.clinigaeducation.com"].includes(location.hostname)) {
+  document.documentElement.inert = true;
+  document.documentElement.style.setProperty("display", "none", "important");
+}`;
+
 // Strict Content-Security-Policy for blog pages.
 //
 // Blog article bodies come from Wix and may be machine-translated. The HTML is
