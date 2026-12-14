@@ -1,3 +1,4 @@
+import { escapeCsv } from "@/lib/csv";
 import { Button } from "@/components/ui/button";
 import { FileDown, FileText } from "lucide-react";
 import { format } from "date-fns";
@@ -30,16 +31,7 @@ function aggregate(leads: Lead[]) {
 }
 
 function toCSV(rows: (string | number)[][]) {
-  return rows
-    .map((r) =>
-      r
-        .map((v) => {
-          const s = String(v ?? "");
-          return /[",\n;]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-        })
-        .join(",")
-    )
-    .join("\n");
+  return rows.map((row) => row.map(escapeCsv).join(",")).join("\n");
 }
 
 function download(name: string, blob: Blob) {

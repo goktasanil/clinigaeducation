@@ -11,6 +11,8 @@ const ALLOWED_ORIGINS = new Set([
 function headers(origin: string | null) {
   const result: Record<string, string> = {
     "Content-Type": "application/json",
+    "X-Content-Type-Options": "nosniff",
+    "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'; base-uri 'none'",
     "Access-Control-Allow-Methods": "GET, OPTIONS",
     "Access-Control-Allow-Headers": "content-type, apikey, x-client-info",
     "Cache-Control": "no-store",

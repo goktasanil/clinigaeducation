@@ -1,3 +1,4 @@
+import { escapeCsv } from "@/lib/csv";
 import { createFileRoute, useNavigate, useRouter, Link } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -703,11 +704,6 @@ function AdminLeadsPage() {
   };
 
   const buildCsv = (cols: readonly string[]) => {
-    const escCsv = (v: unknown): string => {
-      if (v === null || v === undefined) return "";
-      const s = typeof v === "string" ? v : JSON.stringify(v);
-      return `"${s.replace(/"/g, '""').replace(/\r?\n/g, " | ")}"`;
-    };
     const fmtTs = (iso?: string | null) => {
       if (!iso) return "";
       try {
@@ -769,7 +765,10 @@ function AdminLeadsPage() {
       });
     });
     const text =
-      "\ufeff" + [cols.join(","), ...rows.map((r) => r.map(escCsv).join(","))].join("\n");
+      "\ufeff" +
+      [cols.map(escapeCsv).join(","), ...rows.map((r) =>
+        r.map((cell) => escapeCsv(cell.replace(/\r\n?|\n/g, " | "))).join(","),
+      )].join("\n");
     return { cols: [...cols], rows, text, count: rows.length };
   };
 

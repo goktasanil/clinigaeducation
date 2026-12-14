@@ -1,3 +1,4 @@
+import { escapeCsv } from "./csv";
 import { createServerFn } from "@tanstack/react-start";
 import { format } from "date-fns";
 
@@ -27,15 +28,6 @@ export type SanitizeAuditList = {
   total: number;
   stats: { total: number; dangerous: number; cosmetic: number };
 };
-
-function escapeCsv(value: unknown): string {
-  const text =
-    value === null || value === undefined ? "" : String(value);
-  if (/[",\n\r]/.test(text)) {
-    return `"${text.replace(/"/g, '""')}"`;
-  }
-  return text;
-}
 
 function bagString(map: Record<string, number> | null | undefined): string {
   const entries = Object.entries(map ?? {});

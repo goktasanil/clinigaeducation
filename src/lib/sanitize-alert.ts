@@ -184,24 +184,41 @@ async function slackNotify(payload: SanitizeAlertPayload): Promise<ChannelResult
   );
 }
 
+function escapeAlertText(value: string) {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+export function renderAlertEmail(payload: SanitizeAlertPayload): string {
+  const rows = payload.samples
+    .map(
+      (s) =>
+        `<li>${escapeAlertText(s.source)}${s.postId ? ` · post ${escapeAlertText(s.postId)}` : ""}${s.lang ? ` · ${escapeAlertText(s.lang)}` : ""}${s.auditId ? ` · <code>${escapeAlertText(s.auditId)}</code>` : ""}</li>`,
+    )
+    .join("");
+  const idRows = payload.countsByAuditId
+    .map((c) => `<li><code>${escapeAlertText(c.auditId)}</code> — ${c.count} olay</li>`)
+    .join("");
+  const sourceRows = payload.countsBySource
+    .map((c) => `<li>${escapeAlertText(c.source)}: ${c.count}</li>`)
+    .join("");
+  return `<p><strong>${payload.count}</strong> dangerous HTML event(s) blocked in the last ${payload.windowMinutes} minutes (threshold ${payload.threshold}).</p>
+<p>${escapeAlertText(payload.firstAt)} → ${escapeAlertText(payload.lastAt)}</p>
+${idRows ? `<p><strong>Audit korelasyon ID'leri (tetikleyen örnek sayısı)</strong></p><ul>${idRows}</ul>` : ""}
+${sourceRows ? `<p><strong>Kaynak dağılımı</strong></p><ul>${sourceRows}</ul>` : ""}
+<p><strong>Son örnekler</strong></p><ul>${rows}</ul>`;
+}
+
 async function emailNotify(payload: SanitizeAlertPayload): Promise<ChannelResult> {
   const e = env();
   const key = e["RESEND_API_KEY"];
   const to = e["SANITIZE_ALERT_EMAIL_TO"];
   const from = e["SANITIZE_ALERT_EMAIL_FROM"];
   if (!key || !to || !from) return { status: "not_configured" };
-  const rows = payload.samples
-    .map(
-      (s) =>
-        `<li>${s.source}${s.postId ? ` · post ${s.postId}` : ""}${s.lang ? ` · ${s.lang}` : ""}${s.auditId ? ` · <code>${s.auditId}</code>` : ""}</li>`,
-    )
-    .join("");
-  const idRows = payload.countsByAuditId
-    .map((c) => `<li><code>${c.auditId}</code> — ${c.count} olay</li>`)
-    .join("");
-  const sourceRows = payload.countsBySource
-    .map((c) => `<li>${c.source}: ${c.count}</li>`)
-    .join("");
   return postWithRetry("email", () =>
     fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -210,11 +227,7 @@ async function emailNotify(payload: SanitizeAlertPayload): Promise<ChannelResult
         from,
         to: to.split(",").map((x) => x.trim()),
         subject: `[CliniGA] ${payload.count} tehlikeli HTML olayı (${payload.windowMinutes} dk)`,
-        html: `<p><strong>${payload.count}</strong> dangerous HTML event(s) blocked in the last ${payload.windowMinutes} minutes (threshold ${payload.threshold}).</p>
-<p>${payload.firstAt} → ${payload.lastAt}</p>
-${idRows ? `<p><strong>Audit korelasyon ID'leri (tetikleyen örnek sayısı)</strong></p><ul>${idRows}</ul>` : ""}
-${sourceRows ? `<p><strong>Kaynak dağılımı</strong></p><ul>${sourceRows}</ul>` : ""}
-<p><strong>Son örnekler</strong></p><ul>${rows}</ul>`,
+        html: renderAlertEmail(payload),
       }),
     }),
   );
