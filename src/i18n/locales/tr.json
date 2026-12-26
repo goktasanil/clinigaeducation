@@ -436,7 +436,7 @@
         "desc": "Yol haritası, çalışma takvimi ve teslimatlar hizmet başlamadan önce netleştirilir."
       },
       {
-        "title": "Red durumunda yeniden değerlendirme",
+        "title": "Ret durumunda yeniden değerlendirme",
         "desc": "Ret gerekçeleri ve dosyanız incelenerek uygun sonraki adımlar değerlendirilir."
       }
     ]
