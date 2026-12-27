@@ -1,5 +1,7 @@
-import { ArrowDown, ArrowDownRight, GraduationCap, Megaphone } from "lucide-react";
+import { ArrowDown, ArrowDownRight, GraduationCap, Megaphone, Pause, Play } from "lucide-react";
 import type { LanguageCode } from "@/i18n";
+import { usePresentationMotion } from "@/lib/presentation-motion";
+import { presentationCopy } from "@/components/sections/presentation-copy";
 import { CampusScene } from "@/components/presentation/CampusScene";
 import { usePortalPaymentsCopy } from "./portal-payments-copy";
 import "./europe-portal.css";
@@ -207,6 +209,9 @@ export function EuropePortalHero({
   const text = Object.hasOwn(copy, locale) ? copy[locale as LanguageCode] : copy.en;
   const student = audience === "student";
   const info = text[audience];
+  const { paused, reduced, toggle } = usePresentationMotion();
+  const motion = presentationCopy(locale);
+  const motionLabel = reduced ? motion.reduced : paused ? motion.play : motion.pause;
   return (
     <section className="portal-cover" aria-labelledby="portal-cover-title" data-mode={audience}>
       <div className="container-prose portal-frame">
@@ -248,8 +253,9 @@ export function EuropePortalHero({
             </a>
           </div>
         </div>
-        <div className="portal-sky" aria-hidden="true">
+        <div className="portal-sky">
           <svg
+            aria-hidden="true"
             className="portal-lines"
             viewBox="0 0 600 600"
             fill="none"
@@ -280,6 +286,21 @@ export function EuropePortalHero({
             </g>
           </svg>
           <CampusScene kind="portal" selection={student ? 0 : 1} />
+          <button
+            className="portal-motion"
+            type="button"
+            onClick={toggle}
+            disabled={reduced}
+            aria-pressed={paused}
+            title={motionLabel}
+            aria-label={motionLabel}
+          >
+            {paused ? (
+              <Play size={16} aria-hidden="true" />
+            ) : (
+              <Pause size={16} aria-hidden="true" />
+            )}
+          </button>
         </div>
       </div>
     </section>

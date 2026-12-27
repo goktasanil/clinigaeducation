@@ -300,3 +300,48 @@
     transition: none;
   }
 }
+/* Keep controls out of the search fields and campaign form. */
+.portal-motion {
+  position: absolute;
+  bottom: 1.5rem;
+  inset-inline-end: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #0a1e3cc9;
+  border: 1px solid #d6e6ff80;
+  color: white;
+  cursor: pointer;
+}
+.portal-motion:disabled {
+  display: none;
+}
+.portal-motion:enabled:hover {
+  background: #b81050;
+}
+.campus-pages.page-portal .page-tools {
+  position: static;
+  width: fit-content;
+  margin: 0 auto 2rem;
+}
+.campus-pages.page-portal .page-tools > button {
+  display: none;
+}
+.campus-pages.page-portal .page-tools > a {
+  width: 44px;
+  height: 44px;
+}
+.europe-portal #portal-world {
+  scroll-margin-top: 76px;
+}
+.europe-portal :is(input, select, textarea) {
+  scroll-margin-block: 7rem;
+}
+@media (max-height: 580px) {
+  .europe-portal #portal-world {
+    position: relative;
+    top: auto;
+  }
+}

@@ -171,7 +171,9 @@ export function PortalWorldExplorer() {
               focus={selection}
               locale={locale}
               className={
-                compactMap ? "h-[42svh] max-h-[500px]" : "h-[calc(100svh-76px)] min-h-[420px]"
+                compactMap
+                  ? "h-[40svh] min-h-[275px] max-h-[500px]"
+                  : "h-[59svh] min-h-[360px] md:h-[67svh]"
               }
             />
           </div>
