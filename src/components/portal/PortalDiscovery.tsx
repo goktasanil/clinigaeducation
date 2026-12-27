@@ -2,6 +2,12 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { loadInstitutionPrograms } from "@/lib/institution-programs-browser";
+import {
+  lookupProgrammeFile,
+  programmeCredits,
+  programmeNotice,
+  useProgrammeDirectory,
+} from "@/lib/programme-directory";
 import { advertiserCopy } from "./advertiser-copy";
 import {
   ArrowUpRight,
@@ -168,9 +174,16 @@ export function PortalDiscovery({
       ).sort((a, b) => a.name.localeCompare(b.name, locale)),
     [institutionsQuery.data?.institutions, starterInstitutions, locale],
   );
+  const directory = useProgrammeDirectory(selectedInstitution?.id || "", countryCode);
+  const loadingPrograms = programsQuery.isFetching || directory.isFetching;
   const programs = useMemo(
-    () => mergeVerifiedCatalogPrograms(starterPrograms, programsQuery.data || []),
-    [starterPrograms, programsQuery.data],
+    () =>
+      mergeVerifiedCatalogPrograms(
+        starterPrograms,
+        programsQuery.data || [],
+        directory.data || [],
+      ).sort((a, b) => a.program_name.localeCompare(b.program_name, locale)),
+    [starterPrograms, programsQuery.data, directory.data, locale],
   );
   const selectedProgram = programs.find((program) => program.id === selectedProgramId) || null;
   const programName =
@@ -398,6 +411,7 @@ export function PortalDiscovery({
             {institutionOptions.map((item) => (
               <option key={item.id} value={item.id}>
                 {item.name}
+                {lookupProgrammeFile(item.id, countryCode) ? " · " + d("program") + " ✓" : ""}
               </option>
             ))}
             <option value={OTHER}>{other}</option>
@@ -429,13 +443,13 @@ export function PortalDiscovery({
               setCustomProgram("");
             }}
             disabled={!institutionName}
-            aria-busy={programsQuery.isFetching}
+            aria-busy={loadingPrograms}
             className="discovery-control"
           >
             <option value="">
               {!institutionName
                 ? d("programBefore")
-                : programsQuery.isFetching && !programs.length
+                : loadingPrograms && !programs.length
                   ? d("programLoading")
                   : programs.length
                     ? d("programPlaceholder")
@@ -446,6 +460,7 @@ export function PortalDiscovery({
                 {program.program_name}
                 {program.degree_level ? " · " + program.degree_level : ""}
                 {program.language ? " · " + program.language : ""}
+                {program.directorySource ? " · " + program.directorySource : ""}
               </option>
             ))}
             <option value={OTHER}>{other}</option>
@@ -463,6 +478,19 @@ export function PortalDiscovery({
           </label>
         )}
       </fieldset>
+      {!!directory.data?.length && (
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground" role="status">
+          {programmeNotice(locale)}{" "}
+          <a
+            className="font-semibold text-teal underline"
+            href={programmeCredits}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            DEQAR · HESA · UniBo · UniPa
+          </a>
+        </p>
+      )}
       <p className="mt-3 text-sm text-muted-foreground">{labels.hint}</p>
 
       {starterCities.cities.length > 0 && !cityChoice && (
@@ -508,7 +536,7 @@ export function PortalDiscovery({
                       })}
             </span>
           )}
-          {(partialCities || partialInstitutions || programsQuery.isError) && (
+          {(partialCities || partialInstitutions || programsQuery.isError || directory.isError) && (
             <span className="mt-1 block font-medium">{labels.partial}</span>
           )}
           {guideCountry &&
@@ -554,17 +582,19 @@ export function PortalDiscovery({
           rel="noopener noreferrer nofollow"
           className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-teal underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
         >
-          {catalogCopy.officialCatalog}: {selectedProgram.program_name}
+          {selectedProgram.directorySource || catalogCopy.officialCatalog} ·{" "}
+          {selectedProgram.program_name}
           <ExternalLink className="h-4 w-4 shrink-0" />
         </a>
       )}
 
       {selectedInstitution &&
         !programs.length &&
+        !loadingPrograms &&
         (programsQuery.isError || programsQuery.isSuccess) && (
           <div className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm">
             <p className="font-semibold text-navy">
-              {programsQuery.isError
+              {programsQuery.isError || directory.isError
                 ? d("programCatalogPending")
                 : d("noPrograms", { institution: selectedInstitution.name })}
             </p>
@@ -661,7 +691,10 @@ export function PortalDiscovery({
           </div>
         )}
 
-      {(citiesQuery.isError || institutionsQuery.isError || programsQuery.isError) && (
+      {(citiesQuery.isError ||
+        institutionsQuery.isError ||
+        programsQuery.isError ||
+        directory.isError) && (
         <Button
           type="button"
           variant="outline"
@@ -670,7 +703,10 @@ export function PortalDiscovery({
           onClick={() => {
             if (citiesQuery.isError) void citiesQuery.refetch();
             else if (institutionsQuery.isError) void institutionsQuery.refetch();
-            else void programsQuery.refetch();
+            else {
+              if (directory.isError) void directory.refetch();
+              if (programsQuery.isError) void programsQuery.refetch();
+            }
           }}
         >
           {d("retry")}

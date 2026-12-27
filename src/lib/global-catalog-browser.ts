@@ -64,6 +64,7 @@ export type GlobalCitySearchResult = {
 };
 
 export type CatalogProgram = {
+  directorySource?: string;
   id: string;
   program_name: string;
   degree_level: string | null;

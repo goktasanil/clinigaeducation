@@ -1,0 +1,56 @@
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { describe, expect, it } from "vitest";
+import index from "@/data/academic-index.json";
+import { lookupProgrammeFile, parseProgrammeFile } from "./programme-directory";
+import { mergeVerifiedCatalogPrograms } from "./global-catalog-browser";
+
+describe("European programme directory", () => {
+  it("matches every entry to an existing institution and reads every offered selection", () => {
+    const ids = new Map<string, string>();
+    const countries = new Set(Object.values(index).map((row) => row[0]));
+    const files = new Map<string, Record<string, unknown>>();
+    for (const code of countries) {
+      const country = JSON.parse(readFileSync("public/catalog/europe/" + code + ".json", "utf8"));
+      for (const city of country.cities)
+        for (const [id] of city.institutions) ids.set(id, country.countryCode);
+    }
+    let count = 0;
+    for (const id of Object.keys(index)) {
+      const entry = lookupProgrammeFile("https://openalex.org/" + id, ids.get(id) || "");
+      if (!entry) throw Error("Missing institution " + id);
+      if (!files.has(entry.file)) {
+        const raw = readFileSync(
+          "public/catalog/programmes/" + entry.file + ".json",
+          "utf8",
+        ).replace(/\r\n/g, "\n");
+        expect("p" + createHash("sha256").update(raw).digest("hex").slice(0, 12)).toBe(entry.file);
+        files.set(entry.file, JSON.parse(raw));
+      }
+      const rows = parseProgrammeFile(files.get(entry.file)!, entry);
+      expect(mergeVerifiedCatalogPrograms(rows)).toHaveLength(entry.size);
+      count += rows.length;
+    }
+    expect(count).toBeGreaterThan(36000);
+    expect(countries.size).toBeGreaterThanOrEqual(46);
+    expect([...files.values()].flatMap((f) => Object.keys(f)).sort()).toEqual(
+      Object.keys(index).sort(),
+    );
+  });
+  it("does not cross country or institution boundaries, including official shortcuts", () => {
+    expect(lookupProgrammeFile("official:tu.berlin", "IT")).toBeUndefined();
+    expect(lookupProgrammeFile("official:tu.berlin", "DE")?.id).toBe("I4577782");
+    expect(lookupProgrammeFile("official:ucl.ac.uk", "GB")?.size).toBeGreaterThan(100);
+    expect(lookupProgrammeFile("official:unibo.it", "IT")?.size).toBeGreaterThan(100);
+    expect(lookupProgrammeFile("I4405252419", "PT")).toBeUndefined();
+    expect(lookupProgrammeFile("I4405253627", "PT")).toBeUndefined();
+    const entry = lookupProgrammeFile("I4577782", "DE")!;
+    expect(() => parseProgrammeFile({ I4577782: [] }, entry)).toThrow();
+    expect(() =>
+      parseProgrammeFile(
+        { I4577782: [["Course", "", "", "DEQAR", "bad link", "2025", ""]] },
+        entry,
+      ),
+    ).toThrow();
+  });
+});
