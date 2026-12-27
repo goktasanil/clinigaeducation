@@ -20,6 +20,14 @@ describe("Advertiser enquiries", () => {
       expect(html).toContain('id="reklam"');
       expect(html).toContain('href="#uyelik"');
       expect(html).toContain(t.preview);
+      expect(html).toContain(t.brand);
+      expect(html).toContain(t.category);
+      expect(html).toContain(t.message);
+      expect(html.match(/<label\b/g)).toHaveLength(7);
+      expect(html.match(/<button type="submit"/g)).toHaveLength(2);
+      // These are controls for a visitor's own enquiry. Generic banner slot
+      // names can hide required fields and their privacy notice in browsers.
+      expect(html).not.toMatch(/class="[^"]*\bad-(wide|sample)\b/);
       expect(html).toContain(t.copy);
       expect(html).toContain(t.draft);
       expect(html).toContain(t.privacy);

@@ -47,14 +47,14 @@ export function AdvertiserStudio({ onPlans }: { onPlans?: () => void }) {
   }
 
   return (
-    <section id="reklam" className="ad-studio" aria-labelledby="ad-studio-title">
-      <div className="container-prose ad-studio-layout">
-        <div className="ad-studio-lead">
-          <p className="ad-studio-eyebrow">
+    <section id="reklam" className="campaign-studio" aria-labelledby="campaign-studio-title">
+      <div className="container-prose campaign-studio-layout">
+        <div className="campaign-studio-lead">
+          <p className="campaign-studio-eyebrow">
             <Megaphone size={18} aria-hidden="true" />
             {pricing.advertisers}
           </p>
-          <h2 id="ad-studio-title">{text.title}</h2>
+          <h2 id="campaign-studio-title">{text.title}</h2>
           <p>{text.intro}</p>
           <a href="#uyelik" onClick={onPlans}>
             {text.plans}
@@ -62,14 +62,14 @@ export function AdvertiserStudio({ onPlans }: { onPlans?: () => void }) {
           </a>
         </div>
         <form
-          className="ad-studio-form"
-          aria-labelledby="ad-studio-title"
-          aria-describedby="ad-privacy"
+          className="campaign-studio-form"
+          aria-labelledby="campaign-studio-title"
+          aria-describedby="campaign-privacy"
           autoComplete="off"
           onSubmit={prepare}
           onChange={() => setCopyState("idle")}
         >
-          <label className="ad-wide">
+          <label className="campaign-full-row">
             {text.brand}
             <input
               type="text"
@@ -108,7 +108,7 @@ export function AdvertiserStudio({ onPlans }: { onPlans?: () => void }) {
               onChange={(event) => setCity(event.target.value)}
             />
           </label>
-          <label className="ad-wide">
+          <label className="campaign-full-row">
             {text.category}
             <select value={category} onChange={(event) => setCategory(Number(event.target.value))}>
               {text.categories.map((label, index) => (
@@ -131,7 +131,7 @@ export function AdvertiserStudio({ onPlans }: { onPlans?: () => void }) {
               onChange={(event) => setEnd(event.target.value)}
             />
           </label>
-          <label className="ad-wide">
+          <label className="campaign-full-row">
             <span>
               {text.message}
               <small dir="ltr">{message.length} / 180</small>
@@ -150,10 +150,10 @@ export function AdvertiserStudio({ onPlans }: { onPlans?: () => void }) {
               }}
             />
           </label>
-          <p id="ad-privacy" className="ad-wide">
+          <p id="campaign-privacy" className="campaign-full-row">
             {text.privacy}
           </p>
-          <div className="ad-studio-actions ad-wide">
+          <div className="campaign-studio-actions campaign-full-row">
             <button type="submit">
               <Mail size={18} aria-hidden="true" />
               {text.draft}
@@ -167,7 +167,7 @@ export function AdvertiserStudio({ onPlans }: { onPlans?: () => void }) {
               {text.copy}
             </button>
           </div>
-          <div className="ad-wide ad-studio-feedback">
+          <div className="campaign-full-row campaign-studio-feedback">
             <p role="status">
               {copyState === "copied" ? text.copied : copyState === "manual" ? text.manual : ""}
             </p>
@@ -183,13 +183,13 @@ export function AdvertiserStudio({ onPlans }: { onPlans?: () => void }) {
             <span dir="ltr">{SITE.email}</span>
           </div>
         </form>
-        <figure className="ad-sample">
+        <figure className="campaign-example">
           <figcaption>
             <Globe2 size={17} aria-hidden="true" />
             {text.preview}
           </figcaption>
-          <div className="ad-sample-poster">
-            <Orbit className="ad-sample-orbit" strokeWidth={0.45} aria-hidden="true" />
+          <div className="campaign-example-poster">
+            <Orbit className="campaign-example-orbit" strokeWidth={0.45} aria-hidden="true" />
             <span>{topic}</span>
             <h3 dir="auto">{brand.trim() || text.brand}</h3>
             <p dir="auto">{message.trim() || text.prompt}</p>
