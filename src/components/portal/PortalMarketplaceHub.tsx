@@ -15,13 +15,14 @@ import {
   List,
   Loader2,
   MapPin,
-  Plus,
   Search,
   SlidersHorizontal,
   Users,
   X,
 } from "lucide-react";
 
+import { buildConsultationEmailLink } from "@/data/site";
+import { StudentListingDraft } from "./StudentListingDraft";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -151,7 +152,13 @@ function selectionParameters(selection?: PortalMarketplaceSelection) {
   return params;
 }
 
-export function PortalMarketplaceHub({ selection }: { selection?: PortalMarketplaceSelection }) {
+export function PortalMarketplaceHub({
+  selection,
+  onReset,
+}: {
+  selection?: PortalMarketplaceSelection;
+  onReset?: () => void;
+}) {
   const { copy, locale } = usePortalMarketplaceCopy();
   const [category, setCategory] = useState<MarketplaceKind | "all">("all");
   const [search, setSearch] = useState("");
@@ -241,8 +248,6 @@ export function PortalMarketplaceHub({ selection }: { selection?: PortalMarketpl
   ]);
 
   const params = selectionParameters(selection);
-  const panelHref = "/portal/panel" + (params.size ? "?" + params.toString() : "");
-  const accountHref = "/auth?next=" + encodeURIComponent(panelHref);
   const workspaceHref = "/portal/workspace" + (params.size ? "?" + params.toString() : "");
 
   const price = (listing: PublicListing) => {
@@ -268,6 +273,7 @@ export function PortalMarketplaceHub({ selection }: { selection?: PortalMarketpl
   };
 
   const clearFilters = () => {
+    onReset?.();
     setCategory("all");
     setSearch("");
     setCity("");
@@ -277,7 +283,10 @@ export function PortalMarketplaceHub({ selection }: { selection?: PortalMarketpl
 
   const inputClass =
     "mt-2 h-11 w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3 text-sm font-normal text-navy outline-none focus-visible:border-teal focus-visible:ring-2 focus-visible:ring-teal/30";
-  const locationLabel = [selection?.city, selection?.institutionName].filter(Boolean).join(" · ");
+  const countryName = countryCode
+    ? new Intl.DisplayNames(locale, { type: "region" }).of(countryCode)
+    : "";
+  const locationLabel = [countryName, city, selection?.institutionName].filter(Boolean).join(" · ");
 
   return (
     <section
@@ -306,12 +315,10 @@ export function PortalMarketplaceHub({ selection }: { selection?: PortalMarketpl
           <Button asChild variant="outline" className="min-h-11 rounded-xl">
             <a href={workspaceHref}>{copy.saved}</a>
           </Button>
-          <Button asChild className="min-h-11 rounded-xl bg-navy text-white hover:bg-navy/90">
-            <a href={accountHref}>
-              <Plus className="me-2 h-4 w-4" />
-              {copy.post}
-            </a>
-          </Button>
+          <StudentListingDraft
+            category={category}
+            location={[countryName, city].filter(Boolean).join(" · ")}
+          />
         </div>
       </div>
 
@@ -494,13 +501,14 @@ export function PortalMarketplaceHub({ selection }: { selection?: PortalMarketpl
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
               {copy.emptyDescription}
             </p>
-            <a
-              href={accountHref}
+            <button
+              type="button"
+              onClick={clearFilters}
               className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-teal hover:underline"
             >
-              {copy.post}
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
+              {copy.clear}
+              <SlidersHorizontal aria-hidden="true" className="h-4 w-4" />
+            </button>
           </div>
         </div>
       ) : (
@@ -644,7 +652,14 @@ export function PortalMarketplaceHub({ selection }: { selection?: PortalMarketpl
                     asChild
                     className="min-h-11 rounded-xl bg-navy text-white hover:bg-navy/90"
                   >
-                    <a href={accountHref}>
+                    <a
+                      href={buildConsultationEmailLink(
+                        "CliniGA Education — " + copy.contact,
+                        [copy.contact, openedListing.id, openedListing.title.slice(0, 160)].join(
+                          "\r\n",
+                        ),
+                      ).replaceAll("+", "%20")}
+                    >
                       {copy.contact}
                       <ArrowUpRight className="ms-2 h-4 w-4" />
                     </a>

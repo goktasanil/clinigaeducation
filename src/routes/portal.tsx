@@ -1,3 +1,6 @@
+import { useState, useEffect } from "react";
+import { EuropePortalHero, type Audience } from "@/components/portal/EuropePortalHero";
+import { AdvertiserStudio } from "@/components/portal/AdvertiserStudio";
 import { canonicalPageUrl } from "@/lib/site-url";
 import { createFileRoute } from "@tanstack/react-router";
 
@@ -13,12 +16,12 @@ const portalJsonLd = {
   "@graph": [
     {
       "@type": "WebApplication",
-      name: "CliniGA Global Öğrenci Portalı",
+      name: "CliniGA Avrupa Öğrenci ve Reklam Portalı",
       url: canonicalPageUrl("/portal"),
       applicationCategory: "EducationalApplication",
       operatingSystem: "Web",
       description:
-        "Dünya haritasıyla ülke, şehir ve üniversite keşfi; kuruma bağlı programlar, öğrenci ilanları ve başvuru çalışma alanı.",
+        "Avrupa’da üniversite ve program arama, öğrenci ilanları, başvuru takibi ve öğrencilere yönelik reklam planlama araçları.",
     },
     {
       "@type": "BreadcrumbList",
@@ -44,19 +47,19 @@ export const Route = createFileRoute("/portal")({
   head: () => ({
     meta: [
       {
-        title: "Dünya Haritasıyla Üniversite ve Öğrenci İlanları | CliniGA Education",
+        title: "Avrupa Öğrenci ve Reklam Portalı | CliniGA Education",
       },
       {
         name: "description",
         content:
-          "Ülke, şehir, üniversite ve kuruma ait programları dünya haritasında keşfet. Konaklama, ev arkadaşı, ikinci el, iş ve öğrenci hizmetleri ilanlarını incele.",
+          "Avrupa’da şehir, üniversite ve program ara. Öğrenci ilanlarını incele veya markan için ülkeye ve şehre göre bir reklam kampanyası planla.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:title", content: "CliniGA Global Öğrenci Portalı" },
+      { property: "og:title", content: "CliniGA Avrupa Öğrenci ve Reklam Portalı" },
       {
         property: "og:description",
         content:
-          "Dünyadan şehrine, üniversitenden öğrenci yaşamına. Haritada keşfet, kuruma bağlı programları ve öğrenci ilanlarını incele.",
+          "Avrupa’da üniversiteleri keşfet, öğrenci ilanlarını incele veya öğrencilere yönelik reklam kampanyanı hazırla.",
       },
       { property: "og:url", content: canonicalPageUrl("/portal") },
       {
@@ -82,14 +85,37 @@ export const Route = createFileRoute("/portal")({
 });
 
 function PortalPage() {
+  const [audience, setAudience] = useState<Audience>("student");
+  const [plansFor, setPlansFor] = useState<Audience>("student");
+  function choose(role: Audience) {
+    setAudience(role);
+    setPlansFor(role);
+  }
+  useEffect(() => {
+    // A campaign link should also open the right plan selector.
+    if (window.location.hash !== "#reklam") return;
+    choose("advertiser");
+    const id = requestAnimationFrame(() =>
+      document.getElementById("reklam")?.scrollIntoView({ block: "start", behavior: "instant" }),
+    );
+    return () => cancelAnimationFrame(id);
+  }, []);
+  // Preserve searches, form drafts and filters when switching audiences.
+  const discovery = <PortalWorldExplorer key="search" />;
+  const studio = <AdvertiserStudio key="studio" onPlans={() => setPlansFor("advertiser")} />;
+  const plans = (
+    <div key="plans" className="container-prose portal-memberships">
+      <StaticPortalPricing audience={plansFor} onAudienceChange={setPlansFor} />
+      <StaticPortalCommerceNotice />
+    </div>
+  );
   return (
-    <>
-      <PortalWorldExplorer />
+    <div className="europe-portal">
+      <EuropePortalHero audience={audience} onChange={choose} />
+      {audience === "student" ? [discovery, studio, plans] : [studio, plans, discovery]}
       <div className="container-prose">
-        <StaticPortalPricing />
-        <StaticPortalCommerceNotice />
         <PortalQuestionCenter />
       </div>
-    </>
+    </div>
   );
 }

@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { CREDIT_PACKS, PORTAL_PLANS } from "@/data/portal";
 import { buildConsultationEmailLink } from "@/data/site";
 import { PortalBillingDialog } from "@/components/portal/PortalBillingDialog";
+import { advertiserCopy } from "./advertiser-copy";
 import { usePortalPublicCopy } from "@/components/portal/portal-public-copy";
 import { usePortalPaymentsCopy } from "@/components/portal/portal-payments-copy";
 import {
@@ -60,11 +61,20 @@ export function StaticPortalCommerceNotice() {
   );
 }
 
-export function StaticPortalPricing() {
+type PlanAudience = "student" | "advertiser";
+export function StaticPortalPricing({
+  audience,
+  onAudienceChange,
+}: {
+  audience?: PlanAudience;
+  onAudienceChange?: (next: PlanAudience) => void;
+} = {}) {
   const { commerce } = usePortalPublicCopy();
   const { copy, locale } = usePortalPaymentsCopy();
   const health = useCommerceReady();
-  const [role, setRole] = useState<"student" | "advertiser">("student");
+  const [localRole, setLocalRole] = useState<PlanAudience>("student");
+  const role = audience ?? localRole;
+  const setRole = onAudienceChange ?? setLocalRole;
   const [yearly, setYearly] = useState(false);
   const [currency, setCurrency] = useState<PaymentCurrency>("EUR");
   const [pendingItem, setPendingItem] = useState<string | null>(null);
@@ -103,7 +113,7 @@ export function StaticPortalPricing() {
           id="portal-pricing-title"
           className="font-display text-3xl font-semibold text-navy md:text-4xl"
         >
-          {commerce.plansTitle}
+          {role === "advertiser" ? advertiserCopy(locale).plans : commerce.plansTitle}
         </h2>
         <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
           {yearly ? copy.recurringAnnual : copy.recurringMonthly}
