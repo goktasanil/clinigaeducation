@@ -487,7 +487,7 @@ export function PortalDiscovery({
             target="_blank"
             rel="noopener noreferrer"
           >
-            DEQAR · HESA · UniBo · UniPa
+            SOURCES.txt
           </a>
         </p>
       )}

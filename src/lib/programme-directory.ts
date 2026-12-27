@@ -20,6 +20,18 @@ export function lookupProgrammeFile(key: string, country: string) {
 
 type Entry = NonNullable<ReturnType<typeof lookupProgrammeFile>>;
 
+// Catalogues maintained by the universities themselves. A source page may not
+// state an intake year. Do not replace it with the year the page was read.
+const catalogueSites: Record<string, string> = {
+  I4210096752: "uda.ad",
+  I4405263410: "universitatcarlemany.com",
+  I103146751: "setur.fo",
+  I14500998: "monaco.edu",
+  I4210125549: "unirsm.sm",
+  I5936373: "ucg.ac.me",
+  I26840924: "unimediteran.net",
+};
+
 export function parseProgrammeFile(data: Record<string, unknown>, entry: Entry): CatalogProgram[] {
   const rows = data?.[entry.id];
   if (!Array.isArray(rows) || rows.length !== entry.size)
@@ -29,13 +41,17 @@ export function parseProgrammeFile(data: Record<string, unknown>, entry: Entry):
       throw Error("Invalid programme fields");
     const [name, level, language, source, link, year] = row as string[];
     const report = source === "DEQAR" || source === "DEQAR*";
-    const approved = report
-      ? /^\d+$/.test(link) && /^\d{4}$/.test(year)
-      : source === "HESA"
-        ? entry.country === "GB" && year === "2025"
-        : source === "UniBo"
-          ? entry.id === "I9360294" && year === "2025/26"
-          : source === "UniPa" && entry.id === "I900890020" && year === "2025/26";
+    const officialDomain = catalogueSites[entry.id];
+    const approved =
+      source === "university"
+        ? Boolean(officialDomain) && year === ""
+        : report
+          ? /^\d+$/.test(link) && /^\d{4}$/.test(year)
+          : source === "HESA"
+            ? entry.country === "GB" && year === "2025"
+            : source === "UniBo"
+              ? entry.id === "I9360294" && year === "2025/26"
+              : source === "UniPa" && entry.id === "I900890020" && year === "2025/26";
     if (!approved || !name.trim() || name.length > 180 || /[\uFFFD?<>]/.test(name))
       throw Error("Invalid programme record");
     const url = new URL(report ? "https://data.deqar.eu/report/" + link : link);
@@ -44,6 +60,9 @@ export function parseProgrammeFile(data: Record<string, unknown>, entry: Entry):
       url.username ||
       url.password ||
       url.port ||
+      (source === "university" &&
+        url.hostname !== officialDomain &&
+        !url.hostname.endsWith("." + officialDomain)) ||
       (source === "HESA" && !url.hostname.endsWith(".ac.uk")) ||
       (source === "UniBo" && url.hostname !== "www.unibo.it") ||
       (source === "UniPa" && url.hostname !== "dati.unipa.it")
@@ -55,7 +74,7 @@ export function parseProgrammeFile(data: Record<string, unknown>, entry: Entry):
       degree_level: level || null,
       language: language || null,
       official_url: url.href,
-      directorySource: source + " " + year,
+      directorySource: source === "university" ? officialDomain : source + " " + year,
     };
   });
 }

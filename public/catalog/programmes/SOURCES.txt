@@ -63,3 +63,18 @@ https://openalex.org/
 
 This is a partial historical index. Some links may have changed. Check
 the provider directly for current availability, entry year and eligibility.
+
+University catalogues | pages accessed 27 December 2026
+
+Degree names and levels are from the university course or catalogue pages
+linked from individual rows. A shared page may list several programmes.
+A missing date indicates that no intake year has been assigned. This list
+is partial and includes universities offering study online or at other sites.
+
+University of the Faroe Islands (setur.fo)
+University of Andorra (uda.ad)
+Universitat Carlemany (universitatcarlemany.com)
+University of Montenegro (ucg.ac.me)
+Mediterranean University (unimediteran.net)
+International University of Monaco (monaco.edu)
+University of the Republic of San Marino (unirsm.sm)
