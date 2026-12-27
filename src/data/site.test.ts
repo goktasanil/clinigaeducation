@@ -6,7 +6,7 @@ describe("public contact channels", () => {
   it("uses the same international phone number for calls and WhatsApp", () => {
     expect(SITE.phone.replace(/\D/g, "")).toBe(SITE.whatsapp);
     expect(SITE.phoneDisplay).toBe(SITE.whatsappDisplay);
-    expect(new URL(buildConsultationEmailLink()).pathname).toBe("info@clinigaeducation.com");
+    expect(new URL(buildConsultationEmailLink()).pathname).toBe("clinigaeducation@gmail.com");
   });
 
   it("writes a meaningful enquiry instead of copying the button label", () => {
