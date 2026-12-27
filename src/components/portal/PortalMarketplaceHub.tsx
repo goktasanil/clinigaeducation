@@ -315,12 +315,10 @@ export function PortalMarketplaceHub({
           <Button asChild variant="outline" className="min-h-11 rounded-xl">
             <a href={workspaceHref}>{copy.saved}</a>
           </Button>
-          <StudentListingDraft
-            category={category}
-            location={[countryName, city].filter(Boolean).join(" · ")}
-          />
         </div>
       </div>
+
+      <StudentListingDraft category={category} countryCode={countryCode} city={city} />
 
       <div className="mt-8 flex flex-wrap gap-2" aria-label={copy.eyebrow}>
         <button
@@ -354,7 +352,7 @@ export function PortalMarketplaceHub({
         ))}
       </div>
 
-      <div className="mt-6 grid gap-4 rounded-2xl border border-slate-200 bg-slate-50/80 p-4 sm:grid-cols-2 xl:grid-cols-[1.6fr_1fr_1fr_.65fr]">
+      <div className="listing-filters mt-6 grid gap-4 rounded-2xl border border-slate-200 bg-slate-50/80 p-4 sm:grid-cols-2 xl:grid-cols-[1.6fr_1fr_1fr_.65fr]">
         <label className="min-w-0 text-sm font-semibold text-navy">
           {copy.search}
           <span className="relative block">

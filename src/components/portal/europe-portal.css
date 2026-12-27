@@ -175,7 +175,7 @@
   box-shadow: none;
   border-color: transparent;
 }
-.europe-portal #community > div:nth-child(3) {
+.europe-portal #community > .listing-filters {
   background: #efece5;
   border: none;
   padding: 1.45rem;
@@ -256,7 +256,7 @@
   .portal-sky .campus-portal {
     width: 100%;
   }
-  .europe-portal #community > div:nth-child(3) {
+  .europe-portal #community > .listing-filters {
     padding: 1rem;
   }
   .europe-portal #community :is(input, select),
@@ -343,5 +343,104 @@
   .europe-portal #portal-world {
     position: relative;
     top: auto;
+  }
+}
+.listing-request {
+  background: white;
+  border-radius: 1.3rem;
+  border: 1px solid #d3dae4;
+  overflow: clip;
+  margin-top: 1.5rem;
+  scroll-margin-top: 6rem;
+}
+.listing-request summary {
+  display: flex;
+  gap: 0.85rem;
+  align-items: center;
+  cursor: pointer;
+  list-style: none;
+  color: white;
+  background: var(--campus-midnight);
+  padding: 1rem 1.4rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.listing-request summary::-webkit-details-marker {
+  display: none;
+}
+.listing-request summary:focus-visible {
+  outline: 3px solid var(--campus-champagne);
+  outline-offset: -5px;
+}
+.listing-request summary svg:last-child {
+  margin-inline-start: auto;
+}
+.listing-request[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.listing-request summary svg:first-child {
+  color: var(--campus-champagne);
+}
+.listing-request form {
+  padding: clamp(1rem, 3vw, 2rem);
+  font-size: 0.915rem;
+  font-weight: 500;
+  display: grid;
+  gap: 1.3rem;
+}
+.listing-request-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 1rem;
+}
+.listing-request-fields > div {
+  display: grid;
+  gap: 1rem;
+}
+.listing-request label {
+  min-width: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+.listing-request :is(input, select, textarea) {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  color: #081932;
+  min-height: 48px;
+  outline-offset: 3px;
+  background: #fffcf7;
+  border: 1px solid #c7ceda;
+  border-radius: 0.7rem;
+  font: 400 1rem/1.4 var(--font-sans, system-ui, sans-serif);
+}
+.listing-request :is(input, select, textarea):focus-visible {
+  outline: 2px solid #b81050;
+}
+.listing-request :is(input, select):disabled {
+  background: #f0f3f8;
+  color: #536175;
+}
+.listing-request form > p {
+  color: #536175;
+  line-height: 1.6;
+  font-size: 0.885rem;
+}
+.listing-request-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.listing-request-footer small {
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 740px) {
+  .listing-request-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .listing-request-footer button {
+    width: 100%;
   }
 }
