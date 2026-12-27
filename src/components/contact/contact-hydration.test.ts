@@ -49,7 +49,7 @@ describe("contact-page static hydration", () => {
     const emailLink = html.match(/href="(mailto:[^"]+\?[^"]+)"/);
     expect(emailLink).not.toBeNull();
     const draft = new URL(emailLink![1].replaceAll("&amp;", "&"));
-    expect(draft.pathname).toBe("info@clinigaeducation.com");
+    expect(draft.pathname).toBe("clinigaeducation@gmail.com");
     expect(draft.searchParams.get("body")).toContain("İhtiyacım:");
     expect(draft.searchParams.get("body")).not.toContain("Telefon:");
   });

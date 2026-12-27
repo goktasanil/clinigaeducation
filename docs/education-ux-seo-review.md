@@ -12,7 +12,7 @@ Mevcut lacivert, teal ve altın renkleri, tipografi ve bileşen yapısı korunur
 | Test metinleri | Dil dosyaları, QuizTeaser | “Testi Başlat”, “Lead Magnet” → ücretsiz profil testini açıklayan etiketler. Ham rota görünür metin olarak kullanılmaz. |
 | WhatsApp | `site.ts`, WhatsAppFAB, Footer | Buton etiketi mesaj olarak gönderiliyor → “Merhaba, … hakkında bilgi almak istiyorum.”; blog bağlamlı mesajları korunur. |
 | Ana iletişim | `site.ts`, `iletisim.tsx` | Farklı +90/+39 numaraları → mevcut +39 344 675 9253 telefon/WhatsApp; WhatsApp ana kanal, Roma/İtalya ve Europe/Rome açık. |
-| E-posta | `site.ts`, ortak iletişim alanları | Gmail → kullanıcının istediği `info@clinigaeducation.com`. Bu değişiklik posta kutusu oluşturmaz. |
+| E-posta | `site.ts`, ortak iletişim alanları | Mevcut `clinigaeducation@gmail.com` hesabı hem iletişim hem de portal talepleri için kullanılıyor. |
 | İletişim/randevu | ContactForm, AppointmentPicker | Ziyaretçinin saat dilimine göre kayabilen saat → yaz/kış saatini bilen Roma saati; seçilen saat teyit bekleyen talep olarak anlatılır. |
 | Form yönlendirmeleri | PackagesGrid, contact-prefill | E-posta uygulaması / eşleşmeyen alan → gerçek iletişim formu, izin verilen paket ve hizmet seçimi; bildirim/veri tabanı altyapısı değiştirilmez. |
 | Blog menüsü | Header, blog route | Yalnız açılır menü → tıklanabilir Blog metni ve ayrı menü oku. Canonical giriş `/tr/blog`. Worker yönlendirmesi 301; statik hosting sınırı aşağıda. |
@@ -47,7 +47,6 @@ Mevcut lacivert, teal ve altın renkleri, tipografi ve bileşen yapısı korunur
 3. `src/data/about-content.ts`: danışmanın adı, doğrulanmış unvan/uzmanlık/deneyim/profil; üç hikâyenin gerçek içeriği, sonuç bilgisi ve özel izin kaydı referansı. Kimlik veya izin belgesinin kendisi depoya konulmaz.
 4. `src/data/academic-integrity.ts`: hukuki inceleme ve onay bilgisi.
 5. KVKK/satış taslakları: gerçek veri envanteri, alıcı/aktarım ve saklama-silme süreleri, resmî başvuru yolu; hizmet ön bilgisi, uygulanabilir hukuk ve cayma/erken başlama/iade usulü.
-6. `info@clinigaeducation.com`: posta kutusunun oluşturulması ve teslim kontrolü.
 
 ## Altı yazılık güncelleme takvimi önerisi
 

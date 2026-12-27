@@ -1,7 +1,7 @@
 export const SITE = {
   brand: "CliniGA Education",
   brandShort: "CliniGA",
-  email: "info@clinigaeducation.com",
+  email: "clinigaeducation@gmail.com",
   phone: "+393446759253",
   phoneDisplay: "+39 344 675 9253",
   whatsapp: "393446759253", // international format, no +

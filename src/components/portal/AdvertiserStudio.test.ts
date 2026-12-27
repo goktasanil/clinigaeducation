@@ -19,7 +19,21 @@ describe("Advertiser enquiries", () => {
       const html = renderToStaticMarkup(createElement(AdvertiserStudio, {}));
       expect(html).toContain('id="reklam"');
       expect(html).toContain('href="#uyelik"');
-      expect(html).toContain(t.preview);
+      const disclosure = html.match(/<details open=""><summary>(.*?)<\/summary>(.*?)<\/details>/);
+      expect(disclosure?.[1]).toContain(t.subject);
+      expect(disclosure?.[2]).toContain(t.privacy);
+      expect(disclosure?.[2]).toContain('<option value="5">' + t.categories.at(-1) + "</option>");
+      expect(disclosure?.[2].match(/<label\b/g)).toHaveLength(7);
+      expect(disclosure?.[2]).not.toContain("<figure");
+      expect(html.match(/<figcaption>(.*?)<\/figcaption>/)?.[1]).toContain(t.preview);
+      expect(html).toContain(t.brand);
+      expect(html).toContain(t.category);
+      expect(html).toContain(t.message);
+      expect(html.match(/<label\b/g)).toHaveLength(7);
+      expect(html.match(/<button type="submit"/g)).toHaveLength(2);
+      // These are controls for a visitor's own enquiry. Generic banner slot
+      // names can hide required fields and their privacy notice in browsers.
+      expect(html).not.toMatch(/class="[^"]*\bad-(wide|sample)\b/);
       expect(html).toContain(t.copy);
       expect(html).toContain(t.draft);
       expect(html).toContain(t.privacy);
