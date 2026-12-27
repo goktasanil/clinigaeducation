@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any -- Catalogue tables are newer than generated Supabase types. */
 import { useDeferredValue, useEffect, useId, useMemo, useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -9,7 +8,7 @@ import { toast } from "sonner";
 import { getCountries } from "@/data/portal";
 import { getVerifiedPrograms } from "@/data/verified-education-catalog";
 import { getPortalDiscoveryCopy } from "@/components/portal/portal-discovery-copy";
-import { supabase } from "@/integrations/supabase/client";
+import { loadInstitutionPrograms } from "@/lib/institution-programs-browser";
 import { usePortalCatalogCopy } from "@/components/portal/portal-catalog-copy";
 import { searchGlobalCities, searchGlobalInstitutions } from "@/lib/global-catalog.functions";
 import {
@@ -22,7 +21,7 @@ import {
   mergeVerifiedCatalogPrograms,
   type CatalogInstitution,
   searchGlobalCitiesClient,
-  searchGlobalInstitutionsClient,
+  searchAllCityInstitutions,
 } from "@/lib/global-catalog-browser";
 import { requestInstitutionProgramCatalog } from "@/lib/portal.functions";
 import { requestInstitutionProgramCatalogClient } from "@/lib/portal-browser";
@@ -33,14 +32,6 @@ export type PortalCatalogValue = {
   institution: string;
   institutionId: string;
   program: string;
-};
-
-type InstitutionProgram = {
-  id: string;
-  program_name: string;
-  degree_level: string | null;
-  language: string | null;
-  official_url: string | null;
 };
 
 type Props = {
@@ -76,9 +67,9 @@ export function PortalCatalogFields({
   const institutionListId = useId();
   const [citySearch, setCitySearch] = useState(value.city);
   const [institutionSearch, setInstitutionSearch] = useState(value.institution);
-  const [institutionHomepage, setInstitutionHomepage] = useState<string | null>(null);
   const deferredCitySearch = useDeferredValue(citySearch.trim());
-  const deferredInstitutionSearch = useDeferredValue(institutionSearch.trim());
+  // On the static host the native datalist filters the complete city catalogue.
+  const deferredInstitutionSearch = useDeferredValue(isStaticHost ? "" : institutionSearch.trim());
   const starterCities = useMemo(
     () => getStarterCatalogCities(value.countryCode),
     [value.countryCode],
@@ -86,17 +77,6 @@ export function PortalCatalogFields({
   const starterInstitutions = useMemo(
     () => getStarterCatalogInstitutions(value.countryCode, value.city, deferredInstitutionSearch),
     [value.countryCode, value.city, deferredInstitutionSearch],
-  );
-  const starterPrograms = useMemo(
-    () =>
-      getVerifiedPrograms({
-        id: value.institutionId,
-        name: value.institution,
-        homepageUrl: institutionHomepage,
-        countryCode: value.countryCode,
-        city: value.city,
-      }),
-    [value.institutionId, value.institution, institutionHomepage, value.countryCode, value.city],
   );
   useEffect(() => setCitySearch(value.city), [value.city]);
   useEffect(() => setInstitutionSearch(value.institution), [value.institution]);
@@ -129,7 +109,9 @@ export function PortalCatalogFields({
         query: deferredInstitutionSearch,
         page: 1,
       };
-      return isStaticHost ? searchGlobalInstitutionsClient(data) : getInstitutions({ data });
+      return isStaticHost
+        ? searchAllCityInstitutions({ countryCode: value.countryCode, city: value.city })
+        : getInstitutions({ data });
     },
     enabled: Boolean(value.countryCode) && value.city.trim().length >= 2,
     staleTime: 10 * 60_000,
@@ -143,31 +125,33 @@ export function PortalCatalogFields({
     [institutionsQuery.data?.institutions, starterInstitutions],
   );
 
-  useEffect(() => {
-    const match = institutionOptions.find((institution) => institution.id === value.institutionId);
-    setInstitutionHomepage(match?.homepageUrl || null);
-  }, [value.institutionId, institutionOptions]);
+  const selectedInstitution = institutionOptions.find((item) => item.id === value.institutionId);
+  const institutionHomepage = selectedInstitution?.homepageUrl ?? null;
+  const starterPrograms = useMemo(
+    () =>
+      getVerifiedPrograms({
+        id: value.institutionId,
+        name: value.institution,
+        homepageUrl: institutionHomepage,
+        countryCode: value.countryCode,
+        city: value.city,
+      }),
+    [value.institutionId, value.institution, institutionHomepage, value.countryCode, value.city],
+  );
 
   const programsQuery = useQuery({
-    queryKey: ["catalog-field-programs", value.institutionId, value.countryCode],
-    queryFn: async (): Promise<InstitutionProgram[]> => {
-      if (value.institutionId.startsWith("official:")) return starterPrograms;
-      const db = supabase as any;
-      const { data, error } = await db
-        .from("institution_programs")
-        .select("id, program_name, degree_level, language, official_url")
-        .in("institution_external_id", [
-          value.institutionId,
-          value.institutionId.split("/").pop() || value.institutionId,
-        ])
-        .eq("verified", true)
-        .eq("country_code", value.countryCode)
-        .order("program_name", { ascending: true })
-        .limit(1000);
-      if (error && !starterPrograms.length) throw error;
-      return mergeVerifiedCatalogPrograms(starterPrograms, data || []);
-    },
-    enabled: Boolean(value.institutionId),
+    queryKey: ["catalog-field-programs", value.institutionId, value.countryCode, value.city],
+    queryFn: () =>
+      loadInstitutionPrograms(
+        selectedInstitution ?? {
+          id: value.institutionId,
+          countryCode: value.countryCode,
+          city: value.city,
+          source: value.institutionId.startsWith("official:") ? "official" : "openalex",
+        },
+        value.countryCode,
+      ),
+    enabled: Boolean(value.institutionId && value.countryCode),
     retry: false,
     staleTime: 10 * 60_000,
   });
@@ -202,13 +186,11 @@ export function PortalCatalogFields({
       program: "",
     });
     setInstitutionSearch("");
-    setInstitutionHomepage(null);
   };
 
   const selectInstitution = (input: string) => {
     setInstitutionSearch(input);
     const match = institutionOptions.find((institution) => sameText(institution.name, input));
-    setInstitutionHomepage(match?.homepageUrl || null);
     onChange({
       ...value,
       institution: match?.name || input,
@@ -229,7 +211,6 @@ export function PortalCatalogFields({
           onChange={(event) => {
             setCitySearch("");
             setInstitutionSearch("");
-            setInstitutionHomepage(null);
             onChange({
               countryCode: event.target.value,
               city: "",
@@ -299,6 +280,11 @@ export function PortalCatalogFields({
             </option>
           ))}
         </datalist>
+        {institutionsQuery.data?.partial && (
+          <span className="mt-2 block text-xs font-normal text-muted-foreground">
+            {discoveryCopy.coverageNote}
+          </span>
+        )}
       </label>
 
       <label className="rounded-2xl border border-pink-200 bg-pink-50 p-3 text-sm font-semibold text-navy">
@@ -330,6 +316,11 @@ export function PortalCatalogFields({
             </option>
           ))}
         </select>
+        {programsQuery.isError && (
+          <span role="status" className="mt-2 block text-xs font-normal text-muted-foreground">
+            {discoveryCopy.programCatalogPending}
+          </span>
+        )}
         {value.institutionId && !programsQuery.isFetching && programs.length === 0 && (
           <span className="mt-2 block text-xs font-normal leading-relaxed text-muted-foreground">
             {copy.programsOnly}

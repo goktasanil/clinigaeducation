@@ -96,7 +96,7 @@ export function StudentListingDraft({
     });
   }
   const categories = Object.entries(copy.categories).map(([value, label]) => ({ value, label }));
-  const validCode = /^[A-Z]{2}$/.test(selectedCountry) && selectedCountry !== "XK";
+  const validCode = /^[A-Z]{2}$/.test(selectedCountry);
   const query = useQuery({
     queryKey: ["global-geographic-cities", selectedCountry],
     queryFn: () => searchGlobalCitiesClient({ countryCode: selectedCountry }),
@@ -169,7 +169,7 @@ export function StudentListingDraft({
             selection={selectedCountry}
             change={(value) => {
               setCountry(value);
-              setTown({ code: value, name: value === manual || value === "XK" ? manual : "" });
+              setTown({ code: value, name: value === manual ? manual : "" });
             }}
           />
           <ListingChoice

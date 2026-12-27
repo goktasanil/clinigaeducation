@@ -1,0 +1,27 @@
+CliniGA Education • European education and location directory
+
+Institution data from OpenAlex, accessed 27 December 2026.
+https://openalex.org/
+https://help.openalex.org/access/pricing/
+CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Additional place names, alternate spellings and geographic data adapted from
+GeoNames, cities5000, accessed 27 December 2026.
+https://www.geonames.org/
+https://download.geonames.org/export/dump/cities5000.zip
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+The local extract filters OpenAlex education records by the destinations in
+the CliniGA Education guide catalogue. Names and approximate coordinates were
+matched to GeoNames by country and location ID. Some aliases were omitted,
+coordinates were rounded, and same-name locations within the same region
+were consolidated. Extra places with matching names include coordinates
+to distinguish them. Website URLs are supplied by OpenAlex with query strings
+and fragments removed. These data are provided as available.
+
+Coverage is partial. Locations indicate a city or area. An education record
+does not certify accreditation, programme availability, an admission offer
+or a relationship with CliniGA Education. Absence from the directory does
+not imply that no educational institution exists in a location.
