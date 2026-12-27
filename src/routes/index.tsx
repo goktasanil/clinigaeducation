@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import evening from "@/assets/campus-evening.webp";
 import educationLogo from "@/assets/cliniga-education-logo.png";
 
 import { Hero } from "@/components/sections/Hero";
@@ -62,6 +63,7 @@ export const Route = createFileRoute("/")({
     ],
     links: [
       { rel: "canonical", href: "https://www.clinigaeducation.com/" },
+      { rel: "preload", as: "image", href: evening, fetchPriority: "high" },
       { rel: "preload", as: "image", href: educationLogo, fetchPriority: "high" },
     ],
     scripts: [
@@ -96,13 +98,13 @@ function Index() {
   return (
     <StudyAtlas>
       <Hero />
-      <JourneyNavigator />
       <AtlasJourney />
+      <JourneyNavigator />
+      <ServicesGrid />
+      <PortalTeaser />
       <UniversityLogos />
       <ValueProposition />
       <ExpertTeaser />
-      <PortalTeaser />
-      <ServicesGrid />
       <StudentResources teaser />
       <PackagesGrid teaser />
       <BlogTeaser />

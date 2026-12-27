@@ -1,27 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  ArrowUpRight,
-  Check,
-  Compass,
-  FileCheck2,
-  MessagesSquare,
-  Route,
-  ChartNoAxesCombined,
-} from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
+import { CampusScene } from "./CampusScene";
 import { journeyProgress, journeyStep, usePresentationMotion } from "@/lib/presentation-motion";
 import { presentationCopy } from "@/components/sections/presentation-copy";
 import { atlasCopy } from "./atlas-copy";
 
-const ICONS = [MessagesSquare, ChartNoAxesCombined, Route, FileCheck2, Compass];
-const POINTS = [
-  [45, 210],
-  [120, 145],
-  [200, 185],
-  [290, 105],
-  [365, 60],
-];
-const PIN_QUERY = "(min-width: 1000px) and (min-height: 740px)";
+const PIN_QUERY = "(min-height: 670px)";
 
 export function AtlasJourney() {
   const { t, i18n } = useTranslation();
@@ -74,7 +59,6 @@ export function AtlasJourney() {
       (rect.height - window.innerHeight) * ((index + 0.5) / steps.length);
     window.scrollTo({ top: Math.max(0, target), behavior: "smooth" });
   };
-  const CurrentIcon = ICONS[active % ICONS.length];
 
   return (
     <section
@@ -112,53 +96,16 @@ export function AtlasJourney() {
             </ol>
           </div>
           <div className="atlas-plan-column">
-            <div
-              className="atlas-plan-sheet"
-              style={
-                { "--plan-progress": active / Math.max(1, steps.length - 1) } as React.CSSProperties
-              }
-              aria-hidden="true"
-            >
-              <div className="atlas-plan-header">
-                <span>CliniGA Education</span>
-                <Compass />
-              </div>
-              <p className="atlas-plan-label">{atlas.roadmap}</p>
-              <svg className="atlas-plan-map" viewBox="0 0 420 280" fill="none">
-                <path
-                  className="atlas-map-base"
-                  d="M45 210C70 210 80 145 120 145S160 185 200 185 245 105 290 105 330 60 365 60"
-                />
-                <path
-                  className="atlas-map-progress"
-                  pathLength="1"
-                  d="M45 210C70 210 80 145 120 145S160 185 200 185 245 105 290 105 330 60 365 60"
-                />
-                {POINTS.map(([cx, cy], index) => (
-                  <g key={index} data-reached={index <= active} className="atlas-map-point">
-                    <circle cx={cx} cy={cy} r={index === active ? 19 : 13} />
-                    <text x={cx} y={cy + 4} textAnchor="middle">
-                      {index + 1}
-                    </text>
-                  </g>
-                ))}
-              </svg>
-              <div className="atlas-plan-current">
+            <CampusScene kind="folio" selection={active} />
+            <div className="atlas-plan-info">
+              <p>{atlas.roadmap}</p>
+              <div>
                 <span>
-                  <CurrentIcon />
+                  {copy.chapter} {String(active + 1).padStart(2, "0")}
                 </span>
-                <div>
-                  <p>
-                    {copy.chapter} {String(active + 1).padStart(2, "0")}
-                  </p>
-                  <h3>{steps[active].title}</h3>
-                </div>
+                <h3>{steps[active].title}</h3>
               </div>
-              <p className="atlas-plan-description">{steps[active].desc}</p>
-              <div className="atlas-plan-footer">
-                <span>{t("hero.eyebrow")}</span>
-                <span>CliniGA</span>
-              </div>
+              <p>{steps[active].desc}</p>
             </div>
             <a href="/iletisim#randevu" className="atlas-journey-cta">
               {t("cta.primary")}

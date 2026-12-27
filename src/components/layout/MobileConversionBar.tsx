@@ -6,7 +6,7 @@ export function MobileConversionBar() {
   const { t } = useTranslation();
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-50 border-t border-border/80 bg-background/95 px-3 pb-[max(.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-12px_36px_-24px_rgba(7,28,51,.65)] backdrop-blur-xl md:hidden">
+    <div className="campus-mobile fixed inset-x-0 bottom-0 z-50 border-t border-border/80 bg-background/95 px-3 pb-[max(.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-12px_36px_-24px_rgba(7,28,51,.65)] backdrop-blur-xl md:hidden">
       <div className="mx-auto grid max-w-md grid-cols-[minmax(0,1fr)_auto] gap-2">
         <a
           href="/iletisim#randevu"

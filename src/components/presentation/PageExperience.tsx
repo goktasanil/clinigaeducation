@@ -8,6 +8,7 @@ import { useScrollCraft } from "./scrollcraft-runtime";
 import { europeBlogLocaleForPath } from "@/lib/europe-blog";
 import "./education-pages.css";
 import "./education-scrollcraft.css";
+import "./campus-pages.css";
 
 type Chapter = { id: string; title: string };
 
@@ -44,6 +45,7 @@ function PageExperience({
   const motion = presentationCopy(language);
   const { paused, reduced, toggle } = usePresentationMotion();
   const task = isTaskPage(kind);
+  const publicPage = kind !== "account" && kind !== "workspace";
 
   useEffect(() => {
     const element = root.current;
@@ -124,8 +126,9 @@ function PageExperience({
   return (
     <div
       ref={root}
-      className={`education-pages page-${kind}`}
+      className={`education-pages page-${kind}${publicPage ? " campus-pages" : ""}`}
       data-page-kind={kind}
+      data-mobile-cta={publicPage && kind !== "portal" && !languageHint ? "" : undefined}
       data-motion={paused ? "paused" : "active"}
     >
       <div ref={progress} className="page-reading-progress" aria-hidden="true">
@@ -135,7 +138,7 @@ function PageExperience({
       <aside className="page-tools" data-page-tools aria-label={copy.contents}>
         {!task && chapters.length > 1 && (
           <details>
-            <summary>
+            <summary aria-label={copy.contents}>
               <List aria-hidden="true" />
               <span>{copy.contents}</span>
             </summary>

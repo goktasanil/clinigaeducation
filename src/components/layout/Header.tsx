@@ -27,6 +27,7 @@ const journalEntry = (value: string) => {
 
 const primaryLinks = [
   { to: "/hizmetler", key: "services" },
+  { to: "/surec", key: "process" },
   { to: "/paketler", key: "packages" },
   { to: "/hakkimizda", key: "about" },
   { to: "/iletisim", key: "contact" },
@@ -34,7 +35,6 @@ const primaryLinks = [
 const mobileLinks = [
   { to: "/", key: "home" },
   ...primaryLinks,
-  { to: "/surec", key: "process" },
   { to: "/quiz", key: "quiz" },
 ] as const;
 const countries = ["IT", "DE", "FR", "ES", "CZ", "NL"] as const;
@@ -126,7 +126,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const labels = MENU_LABELS[i18n.resolvedLanguage || "tr"] || MENU_LABELS.en;
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-navy/10 bg-white/95 backdrop-blur-xl">
+    <header className="campus-header sticky top-0 z-40 w-full border-b border-navy/10 bg-white/95 backdrop-blur-xl">
       <div className="container-prose flex h-19 items-center justify-between gap-3">
         <Link to="/" className="flex shrink-0 items-center text-navy" aria-label={SITE.brand}>
           <img
@@ -138,7 +138,7 @@ export function Header() {
             fetchPriority="high"
           />
         </Link>
-        <nav className="hidden items-center gap-0.5 xl:flex" aria-label={labels.main}>
+        <nav className="hidden items-center gap-0.5 min-[1330px]:flex" aria-label={labels.main}>
           {primaryLinks.map((link) => (
             <Link
               key={link.to}
@@ -157,7 +157,7 @@ export function Header() {
             asChild
             size="sm"
             variant="ghost"
-            className="hidden min-h-11 rounded-lg px-3 text-navy hover:bg-muted 2xl:inline-flex"
+            className="hidden min-h-11 rounded-lg px-3 text-navy hover:bg-muted min-[1740px]:inline-flex"
           >
             <a href="/iletisim#randevu">
               <CalendarCheck2 className="me-1.5 h-4 w-4" />
@@ -180,7 +180,7 @@ export function Header() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="h-11 w-11 xl:hidden"
+                className="h-11 w-11 min-[1330px]:hidden"
                 aria-label={open ? labels.close : labels.open}
                 aria-expanded={open}
               >
