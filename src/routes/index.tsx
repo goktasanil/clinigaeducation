@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import evening from "@/assets/campus-evening.webp";
-import educationLogo from "@/assets/cliniga-education-logo.png";
+import educationLogo from "@/assets/education-wordmark.webp";
 
 import { Hero } from "@/components/sections/Hero";
 import { JourneyNavigator } from "@/components/sections/JourneyNavigator";

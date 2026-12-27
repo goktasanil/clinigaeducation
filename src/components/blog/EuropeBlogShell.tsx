@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { ArrowUpRight, Globe2 } from "lucide-react";
-import educationLogo from "@/assets/cliniga-education-logo.png";
+import educationLogo from "@/assets/education-wordmark.webp";
 import { EUROPE_BLOG_COPY } from "@/data/europe-blog/copy";
 import { EUROPE_BLOG_LOCALES, type EuropeBlogLocale } from "@/data/europe-blog/types";
 import { europeBlogPath } from "@/lib/europe-blog";

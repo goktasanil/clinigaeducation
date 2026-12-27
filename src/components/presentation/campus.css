@@ -254,6 +254,7 @@
   margin-block: -2% 6%;
 }
 .campus-stage canvas,
+.campus-poster,
 .campus-emblem {
   position: absolute;
   inset: 0;
@@ -263,6 +264,7 @@
   transition: opacity 0.38s ease;
 }
 .campus-stage[data-live] canvas,
+.campus-stage:not([data-live]) .campus-poster,
 .campus-stage:not([data-live]) .campus-emblem {
   opacity: 1;
 }
@@ -903,6 +905,7 @@ footer.education-footer > .bg-teal {
 }
 @media (prefers-reduced-motion: reduce) {
   .campus-stage canvas,
+  .campus-poster,
   .campus-emblem,
   .campus-actions a {
     transition: none;
