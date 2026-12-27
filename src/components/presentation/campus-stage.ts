@@ -45,6 +45,7 @@ export function mountCampus(
   kind: "globe" | "folio" | "portal",
   create: () => Model,
   settings: () => { paused: boolean; selection: number },
+  software = false,
 ): Stage | null {
   const renderer = new WebGLRenderer({ canvas, context, alpha: true, antialias: true });
   const scene = new Scene();
@@ -80,14 +81,17 @@ export function mountCampus(
     if (!running || lost || document.hidden) return;
     const { paused, selection } = settings();
     const dt = Math.min(0.06, (now - last) / 1000);
-    if (!paused && now - last < 30) {
+    if (!paused && now - last < (software ? 62 : 30)) {
       refresh();
       return;
     }
     last = now;
     const side = box.clientWidth;
     if (!side) return;
-    const pixels = Math.min(Math.round(side * Math.min(window.devicePixelRatio || 1, 1.75)), 1080);
+    const pixels = Math.min(
+      Math.round(side * Math.min(window.devicePixelRatio || 1, 1.75)),
+      software ? 560 : 1080,
+    );
     if (size !== pixels) {
       renderer.setSize(pixels, pixels, false);
       size = pixels;
