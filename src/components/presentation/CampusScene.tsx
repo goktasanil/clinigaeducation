@@ -3,7 +3,7 @@ import { Globe2, Plane, GraduationCap } from "lucide-react";
 import { usePresentationMotion } from "@/lib/presentation-motion";
 import type { Stage } from "./campus-stage";
 
-type Props = { kind: "globe" | "folio"; selection: number };
+type Props = { kind: "globe" | "folio" | "portal"; selection: number };
 
 export function CampusScene({ kind, selection }: Props) {
   const holder = useRef<HTMLDivElement>(null);
@@ -26,9 +26,11 @@ export function CampusScene({ kind, selection }: Props) {
         observer.disconnect();
         void Promise.all([
           import("./campus-stage"),
-          kind === "globe"
-            ? import("./campus-globe").then((m) => m.createGlobe)
-            : import("./campus-folio").then((m) => m.createFolio),
+          kind === "portal"
+            ? import("./campus-portal").then((m) => m.createPortal)
+            : kind === "globe"
+              ? import("./campus-globe").then((m) => m.createGlobe)
+              : import("./campus-folio").then((m) => m.createFolio),
         ])
           .then(([{ mountCampus }, create]) => {
             if (!disposed) stage.current = mountCampus(box, kind, create, () => settings.current);

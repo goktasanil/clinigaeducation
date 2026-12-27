@@ -40,7 +40,7 @@ function release(root: Group) {
 
 export function mountCampus(
   box: HTMLDivElement,
-  kind: "globe" | "folio",
+  kind: "globe" | "folio" | "portal",
   create: () => Model,
   settings: () => { paused: boolean; selection: number },
 ): Stage | null {
@@ -119,7 +119,7 @@ export function mountCampus(
     if (!settings().paused) {
       const rect = section.getBoundingClientRect();
       progress =
-        kind === "globe"
+        kind !== "folio"
           ? clamp((76 - rect.top) / rect.height)
           : journeyProgress(rect.top, rect.height, window.innerHeight);
     }

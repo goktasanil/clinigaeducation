@@ -6,6 +6,9 @@ import "maplibre-gl/dist/maplibre-gl.css";
 
 import { resolvePortalMapFocus, type PortalMapFocus } from "@/data/portal-map-locations";
 
+import { portalCamera } from "./portal-country-intent";
+import { discoveryLabels } from "./discovery-labels";
+
 export type { PortalMapFocus } from "@/data/portal-map-locations";
 
 type Props = { focus: PortalMapFocus; locale?: string; className?: string };
@@ -210,8 +213,10 @@ function localeKey(locale: string): keyof typeof COPY {
   return Object.prototype.hasOwnProperty.call(COPY, key) ? (key as keyof typeof COPY) : "en";
 }
 
-function focusMap(map: MapLibreMap, focus: PortalMapFocus) {
-  const target = resolvePortalMapFocus(focus);
+function focusMap(map: MapLibreMap, focus: PortalMapFocus, globalView = false) {
+  const target = globalView
+    ? resolvePortalMapFocus(focus)
+    : portalCamera(focus, map.getContainer().clientWidth);
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const camera = {
     center: target.center,
@@ -281,11 +286,12 @@ export function PortalGlobeMap({ focus, locale = "tr", className = "" }: Props) 
         // MapLibre 6's default relative worker path does not survive Vite's
         // hashed chunk names. Bundle and serve the matching worker explicitly.
         lib.setWorkerUrl(mapWorkerUrl);
+        const initial = portalCamera(focusRef.current, hostRef.current.clientWidth);
         map = new lib.Map({
           container: hostRef.current,
           style: MAP_STYLE,
-          center: [15, 18],
-          zoom: 1.3,
+          center: initial.center,
+          zoom: initial.zoom,
           maxZoom: 18,
           attributionControl: false,
           cooperativeGestures: true,
@@ -323,7 +329,7 @@ export function PortalGlobeMap({ focus, locale = "tr", className = "" }: Props) 
             source: POINT_SOURCE,
             paint: {
               "circle-radius": 17,
-              "circle-color": "#0d9488",
+              "circle-color": "#cf1357",
               "circle-opacity": 0.18,
             },
           });
@@ -333,7 +339,7 @@ export function PortalGlobeMap({ focus, locale = "tr", className = "" }: Props) 
             source: POINT_SOURCE,
             paint: {
               "circle-radius": 7,
-              "circle-color": "#0f766e",
+              "circle-color": "#cf1357",
               "circle-stroke-color": "#ffffff",
               "circle-stroke-width": 3,
             },
@@ -361,12 +367,12 @@ export function PortalGlobeMap({ focus, locale = "tr", className = "" }: Props) 
     (target.precision === "country" || target.precision === "world");
   const selectionLabel = focus.institutionName || focus.city || "";
   const buttonClass =
-    "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/80 bg-white/95 px-3 text-xs font-semibold text-navy shadow-sm backdrop-blur transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2";
+    "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/80 bg-white/95 px-3 text-xs font-semibold text-navy shadow-sm backdrop-blur transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#cf1357] focus-visible:ring-offset-2";
 
   return (
     <section
       aria-label={copy.aria}
-      className={`relative min-h-[280px] w-full overflow-hidden bg-[#dcecf0] [&_.maplibregl-ctrl-bottom-left]:bottom-7 [&_.maplibregl-ctrl-bottom-right]:bottom-7 ${className}`}
+      className={`relative min-h-[280px] w-full overflow-hidden bg-[#143868] [&_.maplibregl-ctrl-bottom-left]:bottom-7 [&_.maplibregl-ctrl-bottom-right]:bottom-7 ${className}`}
     >
       <div
         ref={hostRef}
@@ -377,40 +383,38 @@ export function PortalGlobeMap({ focus, locale = "tr", className = "" }: Props) 
       <p className="sr-only">{copy.instruction}</p>
 
       {status === "ready" && (
-        <div className="pointer-events-none absolute start-3 top-3 z-10 flex max-w-[calc(100%-5rem)] flex-wrap gap-2 sm:start-5 sm:top-5">
+        <div className="pointer-events-none absolute left-3 top-3 z-10 flex max-w-[calc(100%-5rem)] flex-wrap gap-2 sm:left-5 sm:top-5">
           <button
             type="button"
             className={`${buttonClass} pointer-events-auto`}
-            onClick={() => mapRef.current && focusMap(mapRef.current, { level: "world" })}
+            onClick={() => mapRef.current && focusMap(mapRef.current, { level: "world" }, true)}
           >
-            <Globe2 className="h-4 w-4 text-teal" />
+            <Globe2 className="h-4 w-4 text-[#cf1357]" />
             {copy.world}
           </button>
-          {focus.level !== "world" && (
-            <button
-              type="button"
-              className={`${buttonClass} pointer-events-auto`}
-              onClick={() => mapRef.current && focusMap(mapRef.current, focus)}
-            >
-              <LocateFixed className="h-4 w-4 text-teal" />
-              {copy.locate}
-            </button>
-          )}
+          <button
+            type="button"
+            className={`${buttonClass} pointer-events-auto`}
+            onClick={() => mapRef.current && focusMap(mapRef.current, focus)}
+          >
+            <LocateFixed className="h-4 w-4 text-[#cf1357]" />
+            {focus.level === "world" ? discoveryLabels(locale).europe : copy.locate}
+          </button>
         </div>
       )}
 
       {status !== "ready" && (
-        <div className="absolute inset-0 z-20 grid place-items-center bg-[#e6f1f3]/95 px-5 py-6 text-center">
+        <div className="absolute inset-0 z-20 grid place-items-center bg-[#faf8f3]/95 px-5 py-6 text-center">
           <div className="max-w-md">
             <Globe2
-              className={`mx-auto text-teal/40 ${status === "loading" ? "h-20 w-20" : "h-12 w-12"}`}
+              className={`mx-auto text-[#143868]/70 ${status === "loading" ? "h-20 w-20" : "h-12 w-12"}`}
               strokeWidth={1}
             />
             <p role="status" className="mt-5 font-display text-lg font-semibold text-navy">
               {status === "loading" ? copy.loading : copy.error}
             </p>
             {status === "loading" ? (
-              <Loader2 className="mx-auto mt-4 h-5 w-5 animate-spin text-teal motion-reduce:animate-none" />
+              <Loader2 className="mx-auto mt-4 h-5 w-5 animate-spin text-[#cf1357] motion-reduce:animate-none" />
             ) : (
               <>
                 <p className="mt-3 text-sm leading-relaxed text-slate-600">{copy.fallback}</p>

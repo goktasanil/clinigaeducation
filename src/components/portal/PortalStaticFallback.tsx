@@ -60,11 +60,20 @@ export function StaticPortalCommerceNotice() {
   );
 }
 
-export function StaticPortalPricing() {
+type PlanAudience = "student" | "advertiser";
+export function StaticPortalPricing({
+  audience,
+  onAudienceChange,
+}: {
+  audience?: PlanAudience;
+  onAudienceChange?: (next: PlanAudience) => void;
+} = {}) {
   const { commerce } = usePortalPublicCopy();
   const { copy, locale } = usePortalPaymentsCopy();
   const health = useCommerceReady();
-  const [role, setRole] = useState<"student" | "advertiser">("student");
+  const [localRole, setLocalRole] = useState<PlanAudience>("student");
+  const role = audience ?? localRole;
+  const setRole = onAudienceChange ?? setLocalRole;
   const [yearly, setYearly] = useState(false);
   const [currency, setCurrency] = useState<PaymentCurrency>("EUR");
   const [pendingItem, setPendingItem] = useState<string | null>(null);

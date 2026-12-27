@@ -3,7 +3,11 @@ import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import {
+  ArrowUpRight,
   BookOpenCheck,
+  Check,
+  ChevronDown,
+  Compass,
   Building2,
   ChevronLeft,
   ChevronRight,
@@ -13,7 +17,6 @@ import {
   Search,
 } from "lucide-react";
 
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { usePortalCatalogCopy } from "@/components/portal/portal-catalog-copy";
 import {
@@ -22,7 +25,11 @@ import {
   type PortalDiscoveryCopy,
 } from "@/components/portal/portal-discovery-copy";
 import { getCountries } from "@/data/portal";
-import { portalCountryIntent } from "./portal-country-intent";
+import { portalCountryGroups, portalCountryIntent } from "./portal-country-intent";
+import { discoveryLabels } from "./discovery-labels";
+import { europeCopy } from "@/components/presentation/europe-copy";
+import { europeBlogPath, isEuropeBlogLocale } from "@/lib/europe-blog";
+import "./discovery-studio.css";
 import { getVerifiedPrograms } from "@/data/verified-education-catalog";
 import { supabase } from "@/integrations/supabase/client";
 import { searchGlobalCities, searchGlobalInstitutions } from "@/lib/global-catalog.functions";
@@ -78,8 +85,6 @@ type ProgramQuery = PromiseLike<{
 };
 
 const isStaticHost = import.meta.env.VITE_STATIC_HOST === "true";
-const FIELD_CLASS =
-  "h-12 w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium text-navy outline-none placeholder:text-slate-400 focus:border-teal focus:ring-2 focus:ring-teal/25 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500";
 
 export function PortalDiscovery({
   onSelectionChange,
@@ -93,10 +98,13 @@ export function PortalDiscovery({
   const catalogCopy = usePortalCatalogCopy();
   const locale = i18n.resolvedLanguage || i18n.language || "tr";
   const countries = useMemo(() => getCountries(locale), [locale]);
+  const groups = useMemo(() => portalCountryGroups(countries), [countries]);
+  const labels = discoveryLabels(locale);
+  const guideCopy = europeCopy(locale);
+  const library = europeBlogPath(isEuropeBlogLocale(locale) ? locale : "en");
   const getCities = useServerFn(searchGlobalCities);
   const getInstitutions = useServerFn(searchGlobalInstitutions);
   const [countryCode, setCountryCode] = useState("");
-  const [countryHint, setCountryHint] = useState("");
   const [citySearch, setCitySearch] = useState("");
   const [selectedCity, setSelectedCity] = useState("");
   const [institutionSearch, setInstitutionSearch] = useState("");
@@ -119,8 +127,9 @@ export function PortalDiscovery({
   );
 
   useEffect(() => {
-    setCountryHint(portalCountryIntent(window.location, resetKey));
-    setCountryCode("");
+    // Apply a validated entry link only after hydration. A normal visit and a manual
+    // reset keep the country blank and do not request a city catalogue.
+    setCountryCode(portalCountryIntent(window.location, resetKey));
     setCitySearch("");
     setSelectedCity("");
     setInstitutionSearch("");
@@ -128,26 +137,6 @@ export function PortalDiscovery({
     setSelectedProgramId("");
     setInstitutionPage(1);
   }, [resetKey]);
-
-  // Preview a deep link without starting city or country-specific marketplace requests.
-  // The map/list controls and the fields share the same discovery section.
-  useEffect(() => {
-    if (!countryHint) return;
-    const section = document.getElementById("kesfet");
-    if (!section) return;
-    const activate = (event: Event) => {
-      if (!(event.target instanceof Element) || !event.target.closest("button, select, input"))
-        return;
-      setCountryCode(countryHint);
-      setCountryHint("");
-    };
-    section.addEventListener("focusin", activate);
-    section.addEventListener("pointerdown", activate);
-    return () => {
-      section.removeEventListener("focusin", activate);
-      section.removeEventListener("pointerdown", activate);
-    };
-  }, [countryHint]);
 
   const citiesQuery = useQuery({
     queryKey: ["global-geographic-cities", countryCode],
@@ -276,7 +265,6 @@ export function PortalDiscovery({
   };
 
   const chooseCountry = (value: string) => {
-    setCountryHint("");
     setCountryCode(value);
     setCitySearch("");
     setSelectedCity("");
@@ -321,50 +309,76 @@ export function PortalDiscovery({
   const countryName = countries.find((country) => country.code === countryCode)?.name || "";
   const pageCount = Math.max(1, Math.ceil((institutionsQuery.data?.total || 0) / 100));
 
-  return (
-    <div className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm md:p-6">
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="font-display text-xl font-semibold text-navy md:text-2xl">{d("title")}</h2>
-          <p className="mt-1 text-sm text-muted-foreground">{d("stepHint")}</p>
-        </div>
-        <Badge variant="outline" className="border-teal/25 bg-teal/5 text-teal">
-          {d("steps")}
-        </Badge>
-      </div>
+  const noCities =
+    !!countryCode && citiesQuery.isSuccess && !citiesQuery.isFetching && !cityOptions.length;
+  const noInstitutions =
+    !!selectedCity &&
+    !selectedInstitution &&
+    institutionsQuery.isSuccess &&
+    !institutionsQuery.isFetching &&
+    !institutionOptions.length;
+  const partialCities =
+    !!countryCode && cityOptions.length > 0 && (citiesQuery.data?.partial || citiesQuery.isError);
+  const partialInstitutions =
+    !!selectedCity &&
+    institutionOptions.length > 0 &&
+    (institutionsQuery.data?.partial || institutionsQuery.isError);
+  const guideCountry = groups.europe.find(({ code }) => code === countryCode);
+  const guides = [
+    ...groups.europe,
+    ...groups.guidesOnly.map(({ code, name }) => ({
+      code,
+      name: code === "XK" ? labels.kosovo : name,
+    })),
+  ];
+  const step = selectedInstitution ? 4 : selectedCity ? 3 : countryCode ? 2 : 1;
+  const stepLabel = (number: number, label: string) => {
+    const complete = number < step || (number === 4 && !!selectedProgramId);
+    return (
+      <span
+        className="discovery-label"
+        data-state={complete ? "complete" : number === step ? "current" : "waiting"}
+      >
+        <span aria-hidden="true">{complete ? <Check size={15} /> : number}</span>
+        {label}
+      </span>
+    );
+  };
 
-      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-        <label className="min-w-0 space-y-2 rounded-2xl bg-sky-50 p-3 text-sm font-semibold text-navy">
-          <span className="flex items-center gap-2">
-            <span className="grid h-6 w-6 place-items-center rounded-full bg-sky-200 text-xs">
-              1
-            </span>
-            {d("country")}
-          </span>
+  return (
+    <div className="discovery-studio">
+      <fieldset className="discovery-fields">
+        <legend className="sr-only">
+          {d("title")} · {d("steps")}
+        </legend>
+        <label htmlFor="portal-country">
+          {stepLabel(1, d("country"))}
           <select
-            value={countryHint || countryCode}
+            id="portal-country"
+            value={countryCode}
             onChange={(event) => chooseCountry(event.target.value)}
-            className={FIELD_CLASS}
+            className="discovery-control"
           >
             <option value="">{d("countryPlaceholder")}</option>
-            {countries.map((country) => (
-              <option key={country.code} value={country.code}>
-                {country.name}
-              </option>
-            ))}
+            <optgroup label={labels.europe}>
+              {groups.europe.map(({ code, name }) => (
+                <option key={code} value={code}>
+                  {name}
+                </option>
+              ))}
+            </optgroup>
+            <optgroup label={labels.other}>
+              {groups.other.map(({ code, name }) => (
+                <option key={code} value={code}>
+                  {name}
+                </option>
+              ))}
+            </optgroup>
           </select>
         </label>
 
-        <label
-          htmlFor="portal-city"
-          className="min-w-0 space-y-2 rounded-2xl bg-cyan-50 p-3 text-sm font-semibold text-navy"
-        >
-          <span className="flex items-center gap-2">
-            <span className="grid h-6 w-6 place-items-center rounded-full bg-cyan-200 text-xs">
-              2
-            </span>
-            {d("city")}
-          </span>
+        <label htmlFor="portal-city">
+          {stepLabel(2, d("city"))}
           <span className="relative block">
             <input
               id="portal-city"
@@ -373,19 +387,17 @@ export function PortalDiscovery({
               onChange={(event) => chooseCity(event.target.value)}
               onBlur={(event) => chooseCity(event.target.value)}
               placeholder={
-                !countryCode && !countryHint
+                !countryCode
                   ? d("cityBefore")
                   : citiesQuery.isFetching && !cityOptions.length
                     ? d("cityLoading")
                     : d("cityPlaceholder")
               }
-              disabled={
-                (!countryCode && !countryHint) || (!cityOptions.length && citiesQuery.isError)
-              }
+              disabled={!countryCode || noCities || (!cityOptions.length && citiesQuery.isError)}
               readOnly={!cityOptions.length && citiesQuery.isFetching}
               maxLength={100}
               autoComplete="off"
-              className={FIELD_CLASS}
+              className="discovery-control"
             />
             {citiesQuery.isFetching && (
               <Loader2 className="absolute end-3 top-4 h-4 w-4 animate-spin text-teal" />
@@ -400,16 +412,8 @@ export function PortalDiscovery({
           </span>
         </label>
 
-        <label
-          htmlFor="portal-institution"
-          className="min-w-0 space-y-2 rounded-2xl bg-violet-50 p-3 text-sm font-semibold text-navy"
-        >
-          <span className="flex items-center gap-2">
-            <span className="grid h-6 w-6 place-items-center rounded-full bg-violet-200 text-xs">
-              3
-            </span>
-            {d("institution")}
-          </span>
+        <label htmlFor="portal-institution">
+          {stepLabel(3, d("institution"))}
           <span className="relative block">
             <input
               id="portal-institution"
@@ -427,7 +431,7 @@ export function PortalDiscovery({
               disabled={!selectedCity}
               maxLength={200}
               autoComplete="off"
-              className={FIELD_CLASS}
+              className="discovery-control"
             />
             {institutionsQuery.isFetching && (
               <Loader2 className="absolute end-3 top-4 h-4 w-4 animate-spin text-teal" />
@@ -442,14 +446,10 @@ export function PortalDiscovery({
           </span>
         </label>
 
-        <label className="min-w-0 space-y-2 rounded-2xl bg-pink-50 p-3 text-sm font-semibold text-navy">
-          <span className="flex items-center gap-2">
-            <span className="grid h-6 w-6 place-items-center rounded-full bg-pink-200 text-xs">
-              4
-            </span>
-            {d("program")}
-          </span>
+        <label htmlFor="portal-program">
+          {stepLabel(4, d("program"))}
           <select
+            id="portal-program"
             value={selectedProgramId}
             onChange={(event) => setSelectedProgramId(event.target.value)}
             disabled={
@@ -457,7 +457,7 @@ export function PortalDiscovery({
               (programsQuery.isFetching && !programs.length) ||
               !programs.length
             }
-            className={FIELD_CLASS}
+            className="discovery-control"
           >
             <option value="">
               {!selectedInstitution
@@ -477,7 +477,7 @@ export function PortalDiscovery({
             ))}
           </select>
         </label>
-      </div>
+      </fieldset>
 
       {starterCities.cities.length > 0 && !selectedCity && (
         <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label={d("city")}>
@@ -487,7 +487,7 @@ export function PortalDiscovery({
               key={city.name}
               type="button"
               onClick={() => chooseCity(city.name)}
-              className="min-h-10 rounded-full border border-cyan-200 bg-cyan-50 px-4 py-2 text-sm font-semibold text-navy transition-colors hover:border-teal hover:bg-cyan-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+              className="discovery-city"
             >
               {city.name}
             </button>
@@ -496,28 +496,44 @@ export function PortalDiscovery({
       )}
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-xs text-muted-foreground" role="status" aria-live="polite">
+        <p className="discovery-status" role="status" aria-live="polite">
           {citiesQuery.isError && !cityOptions.length
             ? d("cityError")
             : citiesQuery.isFetching && !cityOptions.length
               ? d("cityPreparing")
-              : countryCode
-                ? d("citySuggestions", { count: cityOptions.length })
-                : d("description")}
+              : noCities
+                ? labels.noCities
+                : countryCode
+                  ? d("citySuggestions", { count: cityOptions.length })
+                  : d("description")}
           {selectedCity && (
             <span className="ms-2">
               {institutionsQuery.isError && !institutionOptions.length
                 ? d("institutionError")
                 : institutionsQuery.isFetching && !institutionOptions.length
                   ? d("institutionsLoading", { city: selectedCity })
-                  : d("institutionMatches", {
-                      count: Math.max(
-                        institutionsQuery.data?.total || 0,
-                        institutionOptions.length,
-                      ),
-                    })}
+                  : noInstitutions
+                    ? labels.noInstitutions
+                    : d("institutionMatches", {
+                        count: Math.max(
+                          institutionsQuery.data?.total || 0,
+                          institutionOptions.length,
+                        ),
+                      })}
             </span>
           )}
+          {(partialCities || partialInstitutions) && (
+            <span className="mt-1 block font-medium">{labels.partial}</span>
+          )}
+          {guideCountry &&
+            (noCities || noInstitutions || citiesQuery.isError || institutionsQuery.isError) && (
+              <a
+                className="mt-1 block font-semibold underline underline-offset-4"
+                href={library + "?country=" + guideCountry.code}
+              >
+                <bdi>{guideCountry.name}</bdi> · {guideCopy.view}
+              </a>
+            )}
         </p>
         {selectedInstitution && (
           <Button asChild className="rounded-xl bg-navy text-white hover:bg-navy/90">
@@ -591,10 +607,7 @@ export function PortalDiscovery({
             }
           >
             {institutionOptions.map((institution) => (
-              <article
-                key={institution.id}
-                className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-slate-50/60 p-4 transition-colors hover:border-teal/50"
-              >
+              <article key={institution.id} className="discovery-result">
                 <span className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-xl border bg-white text-teal">
                   {institution.logoUrl ? (
                     <img
@@ -686,6 +699,29 @@ export function PortalDiscovery({
           {d("retry")}
         </Button>
       )}
+      <div className="discovery-guides">
+        <details>
+          <summary>
+            <Compass aria-hidden="true" />
+            <span>
+              {labels.europe} · {guides.length} {guideCopy.regions}
+            </span>
+            <ChevronDown aria-hidden="true" />
+          </summary>
+          <nav aria-label={guideCopy.view}>
+            {guides.map(({ code, name }) => (
+              <a key={code} href={library + "?country=" + code}>
+                {name}
+              </a>
+            ))}
+          </nav>
+        </details>
+        <a href={guideCountry ? library + "?country=" + guideCountry.code : library}>
+          {guideCountry && <bdi>{guideCountry.name} · </bdi>}
+          {guideCopy.view}
+          <ArrowUpRight aria-hidden="true" />
+        </a>
+      </div>
       <p className="mt-5 text-xs leading-relaxed text-muted-foreground">{d("coverageNote")}</p>
       <p className="mt-3 flex items-start gap-2 border-t border-slate-100 pt-4 text-xs leading-relaxed text-muted-foreground">
         <BookOpenCheck className="mt-0.5 h-4 w-4 shrink-0 text-teal" />
