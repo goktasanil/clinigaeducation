@@ -31,40 +31,43 @@ export function Hero() {
         fetchPriority="high"
       />
       <div className="container-prose campus-cover">
-        <div className="campus-lead">
-          <p className="campus-eyebrow">{t("hero.title")}</p>
-          <h1 id="atlas-headline">
-            {copy.headline[0]} <em>{copy.headline[1]}</em>
-          </h1>
-          <p className="campus-intro">{t("hero.subtitle")}</p>
+        <div className="campus-copy">
+          <div className="campus-lead">
+            <p className="campus-eyebrow">{t("hero.title")}</p>
+            <h1 id="atlas-headline">
+              {copy.headline[0]} <em>{copy.headline[1]}</em>
+            </h1>
+            <p className="campus-intro">{t("hero.subtitle")}</p>
+          </div>
+
+          <div className="campus-choices">
+            <div role="group" className="campus-countries" aria-label={atlas.choose}>
+              {STUDY_DESTINATIONS.map((place, index) => (
+                <button
+                  key={place.code}
+                  type="button"
+                  onClick={() => select(index)}
+                  aria-pressed={selected === index}
+                >
+                  <span aria-hidden="true" data-flag={place.code} />
+                  {countryNameFor(place.code)}
+                </button>
+              ))}
+            </div>
+            <div className="campus-actions">
+              <a className="atlas-primary" href="/iletisim#randevu">
+                {t("cta.primary")}
+                <ArrowUpRight className="rtl:-rotate-90" aria-hidden="true" />
+              </a>
+              <Link to="/quiz">
+                <Compass aria-hidden="true" />
+                {t("nav.quiz")}
+              </Link>
+            </div>
+            <p>{t("hero.ctaNote")}</p>
+          </div>
         </div>
         <CampusScene kind="globe" selection={selected} />
-        <div className="campus-choices">
-          <div role="group" className="campus-countries" aria-label={atlas.choose}>
-            {STUDY_DESTINATIONS.map((place, index) => (
-              <button
-                key={place.code}
-                type="button"
-                onClick={() => select(index)}
-                aria-pressed={selected === index}
-              >
-                <span aria-hidden="true" data-flag={place.code} />
-                {countryNameFor(place.code)}
-              </button>
-            ))}
-          </div>
-          <div className="campus-actions">
-            <a className="atlas-primary" href="/iletisim#randevu">
-              {t("cta.primary")}
-              <ArrowUpRight className="rtl:-rotate-90" aria-hidden="true" />
-            </a>
-            <Link to="/quiz">
-              <Compass aria-hidden="true" />
-              {t("nav.quiz")}
-            </Link>
-          </div>
-          <p>{t("hero.ctaNote")}</p>
-        </div>
         <figure className="campus-guide">
           <a href={guideUrl}>
             <img

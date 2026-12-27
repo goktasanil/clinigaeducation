@@ -338,7 +338,9 @@
 }
 
 /* Catalogue, services, contact and study guides */
-.campus-pages :is(#service-directory, #packages-catalog, #kesfet, #sehir-listesi, #randevu) h2,
+.campus-pages
+  :is(#service-directory, #packages-catalog, #kesfet, #sehir-listesi, .campus-contact)
+  h2,
 .campus-pages.page-about > section.container-prose h2 {
   font: 400 clamp(2rem, 3.7vw, 3.55rem)/1.1 var(--campus-serif);
   letter-spacing: -0.04em;
@@ -373,7 +375,7 @@
 .campus-pages.page-service > main > section:first-child > div,
 .campus-pages #sehir-listesi a.group,
 .campus-pages.page-about .bg-card,
-.campus-pages #randevu > .grid > .bg-card {
+.campus-pages .campus-contact > .grid > .bg-card {
   border-radius: 1rem;
   border: 1px solid var(--campus-line);
   background: white;
@@ -436,7 +438,7 @@
   font: 400 1.8rem/1.15 var(--campus-serif);
   border-color: #d9d6ce;
 }
-.campus-pages #randevu > .grid a {
+.campus-pages .campus-contact > .grid a {
   overflow-wrap: anywhere;
   font-family: inherit;
 }

@@ -1,6 +1,6 @@
 /* Public education site. Keep standalone account and workspace views independent. */
 .campus-header {
-  background: rgba(255, 253, 249, 0.97);
+  background: rgba(255, 255, 255, 0.98);
   color: #081932;
   box-shadow: 0 2px 20px #0819320a;
 }
@@ -41,6 +41,7 @@
   border-radius: 50%;
 }
 .scrollcraft-home {
+  overflow-x: clip;
   background: #faf8f3;
   --teal: #ab184b;
   --gold: #ffd78e;
@@ -81,9 +82,17 @@
   min-height: clamp(41rem, calc(100svh - 76px), 56rem);
   display: grid;
   grid-template-columns: 52% 48%;
-  grid-template-rows: 1fr auto 1fr auto;
-  grid-template-areas: "lead globe" "choices globe" "choices guide" "controls controls";
+  grid-template-rows: 1fr auto auto;
+  grid-template-areas: "copy globe" "copy guide" "controls controls";
   padding-top: clamp(2rem, 5vh, 4rem);
+}
+.campus-copy {
+  grid-area: copy;
+  align-self: center;
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+  padding-block: 1.75rem;
 }
 .campus-lead {
   grid-area: lead;
@@ -328,8 +337,8 @@
 .campus-globe {
   grid-area: globe;
   align-self: center;
-  width: min(115%, 65svh, 43rem);
-  margin-block: -4.5% -6%;
+  width: min(113%, 63svh, 39rem);
+  margin-block: -5% -6%;
 }
 .campus-stage canvas,
 .campus-emblem {
@@ -430,6 +439,17 @@
   }
 }
 @media (max-width: 919px) {
+  .campus-copy {
+    display: contents;
+  }
+  .campus-cover > * {
+    min-width: 0;
+  }
+  .campus-choices,
+  .campus-lead,
+  .campus-guide {
+    max-width: 100%;
+  }
   .campus-cover {
     grid-template-areas: "lead" "globe" "choices" "guide" "controls";
     grid-template-rows: auto;
@@ -535,8 +555,27 @@
   .campus-actions a:first-child {
     width: 100%;
   }
+  .scrollcraft-home .atlas-quick-start nav a > span:first-child {
+    flex-shrink: 0;
+  }
+  .scrollcraft-home .atlas-quick-start nav a > span:nth-child(2),
+  .scrollcraft-home .page-package,
+  .scrollcraft-home .atlas-journal-list figure {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .campus-header > .container-prose > a img {
+    max-width: 33vw;
+  }
+  .campus-guide a {
+    overflow-wrap: anywhere;
+  }
+  .campus-guide > a img {
+    max-width: 30%;
+    flex-shrink: 0;
+  }
   .campus-globe {
-    width: min(89vw, 20rem);
+    width: min(100%, 20rem);
   }
 }
 /* The chapter stays in normal document flow if motion is disabled. */
