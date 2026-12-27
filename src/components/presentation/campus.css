@@ -366,6 +366,9 @@
     padding-top: 2.4rem;
   }
   .campus-eyebrow,
+  .campus-actions {
+    justify-content: center;
+  }
   .campus-eyebrow:before {
     display: none;
   }
@@ -418,7 +421,7 @@
     padding-top: 1.9rem;
   }
   .campus-eyebrow {
-    font-size: 0.61rem;
+    font-size: 0.6rem;
     letter-spacing: 0.1em;
   }
   .campus-lead h1 {
@@ -431,13 +434,11 @@
   .campus-actions a {
     min-height: 44px;
   }
-  .campus-actions a:last-child {
-    padding-inline: 0.6rem;
-  }
+
   .campus-actions {
     gap: 0.55rem;
   }
-  .campus-actions a:first-child {
+  .campus-actions a {
     width: 100%;
   }
   .scrollcraft-home .atlas-quick-start nav a > span:first-child {
