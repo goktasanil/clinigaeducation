@@ -9,6 +9,7 @@ import {
   type PortalDiscoverySelection,
 } from "@/components/portal/PortalDiscovery";
 import { PortalMarketplaceHub } from "@/components/portal/PortalMarketplaceHub";
+import { PageMasthead } from "@/components/presentation/PageMasthead";
 
 type ExplorerCopy = {
   title: string;
@@ -163,10 +164,10 @@ export function PortalWorldExplorer() {
 
   return (
     <>
-      <section aria-labelledby="portal-world-title" className="relative bg-[#f6f9fc]">
-        <h1 id="portal-world-title" className="sr-only">
-          {copy.title}
-        </h1>
+      <section aria-labelledby="portal-world-title" className="relative">
+        <PageMasthead kind="portal">
+          <h1 id="portal-world-title">{copy.title}</h1>
+        </PageMasthead>
         {showMap && (
           <div
             id="portal-world"

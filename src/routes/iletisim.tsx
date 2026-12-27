@@ -208,7 +208,7 @@ function ContactPage() {
         </div>
       </PageMasthead>
 
-      <section id="randevu" className="container-prose scroll-mt-24 py-14">
+      <section className="campus-contact container-prose py-14">
         <div className="mb-6">
           <h2 className="font-display text-xl font-semibold text-navy">{copy.location}</h2>
           <p className="mt-2 max-w-3xl text-sm text-muted-foreground">{copy.country}</p>
@@ -345,7 +345,7 @@ function ContactPage() {
               })}
             </p>
           </aside>
-          <div className="min-w-0 space-y-5 lg:col-span-3">
+          <div id="randevu" className="min-w-0 scroll-mt-28 space-y-5 lg:col-span-3">
             {packageLabel && (
               <p className="rounded-xl border border-teal/20 bg-teal/5 p-4 text-sm text-navy">
                 {copy.package}: <strong>{packageLabel}</strong>

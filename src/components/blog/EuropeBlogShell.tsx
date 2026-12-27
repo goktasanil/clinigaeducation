@@ -27,7 +27,7 @@ export function EuropeBlogShell({
     <div
       dir={language === "ar" ? "rtl" : "ltr"}
       lang={language}
-      className="min-h-screen bg-[#f5f8fb] text-navy"
+      className="campus-journal min-h-screen text-navy"
     >
       <header className="sticky top-0 z-40 border-b border-navy/10 bg-white/95 backdrop-blur-xl">
         <div className="container-prose flex min-h-19 flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3">

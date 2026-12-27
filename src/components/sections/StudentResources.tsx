@@ -101,7 +101,7 @@ export function StudentResources({
               </a>
             )}
             {scope !== "housing" && (
-              <a href="/portal#ogrenci-kaynaklari" className={linkClass}>
+              <a href="/portal#community" className={linkClass}>
                 {copy.housing}
               </a>
             )}

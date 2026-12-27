@@ -13,7 +13,7 @@ afterEach(async () => {
 
 describe("ScrollCraft progressive enhancement", () => {
   it.each(LANGUAGES)(
-    "keeps the process and a real country destination available without JavaScript in $code",
+    "keeps the process and the Europe directory available without JavaScript in $code",
     async ({ code }) => {
       await setLanguage(code);
       const markup = renderToStaticMarkup(
@@ -39,8 +39,12 @@ describe("ScrollCraft progressive enhancement", () => {
         expect(markup).toContain(escapedTitle);
         expect(markup).toContain(escapedDescription);
       }
-      expect(markup).toContain(`href="/${code === "pt" ? "en" : code}/blog?country=IT"`);
+      expect(markup).toContain(`href="/${code === "pt" ? "en" : code}/blog"`);
       expect(markup).toContain('href="/portal"');
+      expect(markup.match(/<option\b/g)).toHaveLength(53);
+      expect(markup).not.toContain("?country=IT");
+      for (const topic of ["study", "funding", "admission", "arrival"])
+        expect(markup).toContain("?topic=" + topic);
       expect(markup).toContain('href="/iletisim#randevu"');
       expect(markup).toContain(atlasCopy(code).roadmap);
       expect(markup).not.toContain("[object Object]");
