@@ -9,6 +9,7 @@ import { getCountries } from "@/data/portal";
 import { getVerifiedPrograms } from "@/data/verified-education-catalog";
 import { getPortalDiscoveryCopy } from "@/components/portal/portal-discovery-copy";
 import { loadInstitutionPrograms } from "@/lib/institution-programs-browser";
+import { programmeNotice, useProgrammeDirectory } from "@/lib/programme-directory";
 import { usePortalCatalogCopy } from "@/components/portal/portal-catalog-copy";
 import { searchGlobalCities, searchGlobalInstitutions } from "@/lib/global-catalog.functions";
 import {
@@ -155,9 +156,16 @@ export function PortalCatalogFields({
     retry: false,
     staleTime: 10 * 60_000,
   });
+  const directory = useProgrammeDirectory(value.institutionId, value.countryCode);
+  const loadingPrograms = programsQuery.isFetching || directory.isFetching;
   const programs = useMemo(
-    () => mergeVerifiedCatalogPrograms(starterPrograms, programsQuery.data || []),
-    [starterPrograms, programsQuery.data],
+    () =>
+      mergeVerifiedCatalogPrograms(
+        starterPrograms,
+        programsQuery.data || [],
+        directory.data || [],
+      ).sort((a, b) => a.program_name.localeCompare(b.program_name, activeLocale)),
+    [starterPrograms, programsQuery.data, directory.data, activeLocale],
   );
 
   const catalogRequest = useMutation({
@@ -293,16 +301,14 @@ export function PortalCatalogFields({
           value={value.program}
           onChange={(event) => onChange({ ...value, program: event.target.value })}
           disabled={
-            !value.institutionId ||
-            (programsQuery.isFetching && !programs.length) ||
-            programs.length === 0
+            !value.institutionId || (loadingPrograms && !programs.length) || programs.length === 0
           }
           className={inputClass}
         >
           <option value="">
             {!value.institutionId
               ? discoveryCopy.programBefore
-              : programsQuery.isFetching && !programs.length
+              : loadingPrograms && !programs.length
                 ? discoveryCopy.programLoading
                 : programs.length
                   ? discoveryCopy.programPlaceholder
@@ -313,15 +319,21 @@ export function PortalCatalogFields({
               {program.program_name}
               {program.degree_level ? " · " + program.degree_level : ""}
               {program.language ? " · " + program.language : ""}
+              {program.directorySource ? " · " + program.directorySource : ""}
             </option>
           ))}
         </select>
-        {programsQuery.isError && (
+        {!!directory.data?.length && (
+          <span className="mt-2 block text-xs font-normal leading-relaxed text-muted-foreground">
+            {programmeNotice(activeLocale)}
+          </span>
+        )}
+        {(directory.isError || (programsQuery.isError && !programs.length)) && (
           <span role="status" className="mt-2 block text-xs font-normal text-muted-foreground">
             {discoveryCopy.programCatalogPending}
           </span>
         )}
-        {value.institutionId && !programsQuery.isFetching && programs.length === 0 && (
+        {value.institutionId && !loadingPrograms && programs.length === 0 && (
           <span className="mt-2 block text-xs font-normal leading-relaxed text-muted-foreground">
             {copy.programsOnly}
             {institutionHomepage && (

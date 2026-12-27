@@ -1,0 +1,65 @@
+CliniGA Education | Programme directory | 2026-12-27
+
+A partial, dated index of subjects at the named institutions. An institution
+may teach at several locations. Selecting its home city does not verify the
+teaching site, current availability or admissions for a particular intake.
+The programme source, date and original link accompany each entry.
+
+EQAR | Database of External Quality Assurance Results (DEQAR)
+https://www.eqar.eu/qa-results/download-data-sets/
+https://backend.deqar.eu/static/daily-csv/deqar-institutions.csv
+https://backend.deqar.eu/static/daily-csv/deqar-reports.csv
+Open Data Commons Public Domain Dedication and Licence (PDDL)
+https://opendatacommons.org/licenses/pddl/1-0/
+Only report metadata is used. No report text or PDFs are distributed.
+Snapshot 27 December 2026. Programme-level quality review records within
+their dated validity period, matched by country and provider identifiers
+using the institution's domain, name or aliases, and location. Names and
+cycle labels are from the report. The year is its start year. An asterisk
+identifies a decision with conditions or restrictions. Do not interpret
+inclusion as an offer, or absence as an assessment of the provider.
+See each source report for details. This derivative index is also made
+available under PDDL for the DEQAR metadata portion.
+
+Italian university open datasets, 2025/26
+Alma Mater Studiorum – Università di Bologna (UniBo)
+https://dati.unibo.it/dataset/degree-programmes
+https://creativecommons.org/licenses/by/3.0/it/
+First-enrolment records listing Bologna as a teaching city. Selected course
+title, award, language, teaching location and provider URL. HTTPS links.
+Università degli Studi di Palermo (UniPa)
+https://dati.unipa.it/offerta-formativa-2025-2026
+https://creativecommons.org/licenses/by/4.0/
+First-year records grouped by degree code. Only the title and course class
+were retained, with a link to the university dataset. No campus inferred.
+
+All sources are trimmed and deduplicated within institution, title, level,
+language and teaching site when known. Institution links use the education
+directory's OpenAlex IDs. More than one programme may share a subject.
+
+Historic UK full-time undergraduate course directory
+
+Adapted from the Discover Uni dataset, HESA (www.hesa.ac.uk) and Office for Students.
+https://www.hesa.ac.uk/data-and-analysis/discover-uni-dataset
+https://www.hesa.ac.uk/support/tools-and-downloads/unistats
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+The source snapshot is dated 4 August 2025 in the distributor's metadata.
+Its public extract was compiled on 27 September 2026 by ZanierM/nextsteps.
+https://github.com/ZanierM/nextsteps/tree/365ebb9da3fe28173e988ce7c34beb28a3b1f1cb/data/uni
+The extract is a secondary distribution of data from HESA, not a fresh
+download of the weekly HESA archive. Only provider-supplied course titles,
+course URLs, course IDs and UK provider references were used from course rows.
+
+Changes include selecting full-time undergraduate honours course records
+from that extract, matching institutions with OpenAlex using a unique primary
+.ac.uk domain plus normalized provider names or institutional aliases,
+restricting to HTTPS course URLs on that provider domain or subdomains,
+removing ambiguous links and duplicate titles, and normalising whitespace
+and surrounding quotation marks. Specific degree awards and language have
+not been inferred. Provider names and IDs were matched using OpenAlex (CC0).
+https://openalex.org/
+
+This is a partial historical index. Some links may have changed. Check
+the provider directly for current availability, entry year and eligibility.
