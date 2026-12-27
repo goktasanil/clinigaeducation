@@ -106,7 +106,7 @@ export function mountCampus(
     } else {
       focus = selection;
     }
-    model.update(elapsed, progress, focus, x, y);
+    model.update(elapsed, progress, kind === "globe" ? selection : focus, x, y);
     renderer.render(scene, camera);
     if (!box.hasAttribute("data-live")) box.dataset.live = "true";
     if (!paused) refresh();

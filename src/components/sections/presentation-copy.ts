@@ -12,7 +12,7 @@ type PresentationCopy = {
 
 const COPY: Record<LanguageCode, PresentationCopy> = {
   tr: {
-    headline: ["Hangi ülkede", "okumak istersin?"],
+    headline: ["Avrupa’da", "eğitim rehberin"],
     pause: "Hareketi duraklat",
     play: "Hareketi başlat",
     reduced: "Azaltılmış hareket açık",
@@ -21,7 +21,7 @@ const COPY: Record<LanguageCode, PresentationCopy> = {
     journey: "Başvurunun beş adımı",
   },
   en: {
-    headline: ["Where will you", "study next?"],
+    headline: ["Your guide to", "studying in Europe"],
     pause: "Pause motion",
     play: "Play motion",
     reduced: "Reduced motion enabled",
@@ -30,7 +30,7 @@ const COPY: Record<LanguageCode, PresentationCopy> = {
     journey: "From ambition to action.",
   },
   de: {
-    headline: ["Wo möchtest du", "studieren?"],
+    headline: ["Studieren", "in Europa"],
     pause: "Bewegung pausieren",
     play: "Bewegung starten",
     reduced: "Reduzierte Bewegung aktiv",
@@ -39,7 +39,7 @@ const COPY: Record<LanguageCode, PresentationCopy> = {
     journey: "Vom Ziel zum ersten Schritt.",
   },
   fr: {
-    headline: ["Où aimeriez-vous", "étudier ?"],
+    headline: ["Étudier", "en Europe"],
     pause: "Mettre en pause",
     play: "Activer les animations",
     reduced: "Mouvement réduit activé",
@@ -48,7 +48,7 @@ const COPY: Record<LanguageCode, PresentationCopy> = {
     journey: "De l’ambition à l’action.",
   },
   it: {
-    headline: ["Dove vorresti", "studiare?"],
+    headline: ["Studiare", "in Europa"],
     pause: "Pausa animazioni",
     play: "Avvia animazioni",
     reduced: "Movimento ridotto attivo",
@@ -57,7 +57,7 @@ const COPY: Record<LanguageCode, PresentationCopy> = {
     journey: "Dall’obiettivo al primo passo.",
   },
   es: {
-    headline: ["¿Dónde quieres", "estudiar?"],
+    headline: ["Estudiar", "en Europa"],
     pause: "Pausar animación",
     play: "Activar animación",
     reduced: "Movimiento reducido activado",
@@ -66,7 +66,7 @@ const COPY: Record<LanguageCode, PresentationCopy> = {
     journey: "De la ambición a la acción.",
   },
   pt: {
-    headline: ["Onde gostaria", "de estudar?"],
+    headline: ["Estudar", "na Europa"],
     pause: "Pausar animações",
     play: "Ativar animações",
     reduced: "Movimento reduzido ativo",
@@ -75,7 +75,7 @@ const COPY: Record<LanguageCode, PresentationCopy> = {
     journey: "Do objetivo ao primeiro passo.",
   },
   ar: {
-    headline: ["أين تود", "أن تدرس؟"],
+    headline: ["دليلك للدراسة", "في أوروبا"],
     pause: "إيقاف الحركة مؤقتًا",
     play: "تشغيل الحركة",
     reduced: "الحركة المخففة مفعلة",
@@ -84,7 +84,7 @@ const COPY: Record<LanguageCode, PresentationCopy> = {
     journey: "من الطموح إلى الخطوة الأولى.",
   },
   ru: {
-    headline: ["Где вы хотите", "учиться?"],
+    headline: ["Учёба", "в Европе"],
     pause: "Приостановить анимацию",
     play: "Включить анимацию",
     reduced: "Уменьшение движения включено",
@@ -93,7 +93,7 @@ const COPY: Record<LanguageCode, PresentationCopy> = {
     journey: "От цели к первому шагу.",
   },
   zh: {
-    headline: ["你想去哪里", "留学？"],
+    headline: ["欧洲留学", "指南"],
     pause: "暂停动画",
     play: "开启动画",
     reduced: "已启用减少动态效果",

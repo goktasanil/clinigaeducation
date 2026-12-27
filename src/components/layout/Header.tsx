@@ -15,6 +15,7 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { europeCopy } from "@/components/presentation/europe-copy";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { SITE } from "@/data/site";
 import educationLogo from "@/assets/cliniga-education-logo.png";
@@ -139,6 +140,9 @@ export function Header() {
           />
         </Link>
         <nav className="hidden items-center gap-0.5 min-[1330px]:flex" aria-label={labels.main}>
+          <a className="campus-nav-europe px-3 text-sm" href="/#avrupa-atlasi">
+            {europeCopy(i18n.resolvedLanguage || "tr").all}
+          </a>
           {primaryLinks.map((link) => (
             <Link
               key={link.to}
@@ -210,6 +214,13 @@ export function Header() {
                   <Globe2 className="me-2 h-4 w-4 text-teal" />
                   {t("nav.portal")}
                 </Link>
+                <a
+                  className="campus-nav-europe px-3 py-3 font-semibold"
+                  onClick={() => setOpen(false)}
+                  href="/#avrupa-atlasi"
+                >
+                  {europeCopy(i18n.resolvedLanguage || "tr").all}
+                </a>
                 {mobileLinks.map((link) => (
                   <Link
                     key={link.to}

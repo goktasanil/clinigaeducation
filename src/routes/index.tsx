@@ -3,7 +3,6 @@ import evening from "@/assets/campus-evening.webp";
 import educationLogo from "@/assets/cliniga-education-logo.png";
 
 import { Hero } from "@/components/sections/Hero";
-import { UniversityLogos } from "@/components/sections/UniversityLogos";
 import { JourneyNavigator } from "@/components/sections/JourneyNavigator";
 import { ValueProposition } from "@/components/sections/ValueProposition";
 import { ServicesGrid } from "@/components/sections/ServicesGrid";
@@ -23,16 +22,16 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       {
-        title: "Yurt Dışı Eğitim ve Akademik Danışmanlık | CliniGA Education",
+        title: "Avrupa’da Eğitim ve Akademik Danışmanlık | CliniGA Education",
       },
       {
         name: "description",
         content:
-          "Yurt dışı eğitim ve akademik danışmanlık: ülke ve program seçimi, başvuru planı, vize süreci, tez ve istatistik rehberliği için ön görüşme talep edin.",
+          "Avrupa’da 52 ülke ve bölgenin eğitim rehberlerini inceleyin. Üniversite seçimi, başvuru, burs, vize ve akademik danışmanlık için ön görüşme planlayın.",
       },
       {
         property: "og:title",
-        content: "Yurt Dışı Eğitim ve Akademik Danışmanlık | CliniGA Education",
+        content: "Avrupa’da Eğitim ve Akademik Danışmanlık | CliniGA Education",
       },
       {
         property: "og:description",
@@ -52,7 +51,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
       {
         name: "twitter:title",
-        content: "Yurt Dışı Eğitim ve Akademik Danışmanlık | CliniGA Education",
+        content: "Avrupa’da Eğitim ve Akademik Danışmanlık | CliniGA Education",
       },
       {
         name: "twitter:description",
@@ -74,7 +73,7 @@ export const Route = createFileRoute("/")({
           "@type": "WebPage",
           "@id": "https://www.clinigaeducation.com/#webpage",
           url: "https://www.clinigaeducation.com/",
-          name: "Yurt Dışı Eğitim ve Akademik Danışmanlık | CliniGA Education",
+          name: "Avrupa’da Eğitim ve Akademik Danışmanlık | CliniGA Education",
           description:
             "Yurt dışı eğitim hedefleri, üniversite ve program keşfi, başvuru planlama ve akademik danışmanlık kaynakları.",
           inLanguage: "tr",
@@ -98,11 +97,10 @@ function Index() {
   return (
     <StudyAtlas>
       <Hero />
+      <PortalTeaser />
       <AtlasJourney />
       <JourneyNavigator />
       <ServicesGrid />
-      <PortalTeaser />
-      <UniversityLogos />
       <ValueProposition />
       <ExpertTeaser />
       <StudentResources teaser />

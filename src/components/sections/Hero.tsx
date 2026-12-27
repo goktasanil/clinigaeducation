@@ -1,12 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { ArrowDown, ArrowUpRight, Pause, Play, Compass, ArrowRight } from "lucide-react";
-import { JournalPhotoCredit } from "@/components/blog/JournalPhotoCredit";
-import {
-  STUDY_DESTINATIONS,
-  useStudyDestination,
-} from "@/components/presentation/study-destinations";
-import { atlasCopy } from "@/components/presentation/atlas-copy";
+import { EuropePicker } from "@/components/presentation/EuropePicker";
+import { guideCount, useStudyDestination } from "@/components/presentation/study-destinations";
+
 import { usePresentationMotion } from "@/lib/presentation-motion";
 import { CampusScene } from "@/components/presentation/CampusScene";
 import { presentationCopy } from "./presentation-copy";
@@ -16,43 +13,39 @@ export function Hero() {
   const { t, i18n } = useTranslation();
   const language = i18n.resolvedLanguage || "tr";
   const copy = presentationCopy(language);
-  const atlas = atlasCopy(language);
+
   const { paused, reduced, toggle } = usePresentationMotion();
-  const { selected, select, destination, countryName, countryNameFor, guideUrl } =
-    useStudyDestination();
+  const { selected, options, europe, guideUrl } = useStudyDestination();
   return (
     <section className="atlas-hero" data-sc-act="flow" aria-labelledby="atlas-headline">
       <img
         className="campus-evening"
         src={evening}
-        width="1962"
-        height="801"
+        width="1983"
+        height="793"
         alt=""
         fetchPriority="high"
       />
       <div className="container-prose campus-cover">
         <div className="campus-copy">
           <div className="campus-lead">
-            <p className="campus-eyebrow">{t("hero.title")}</p>
+            <p className="campus-eyebrow">
+              {options.length} {europe.regions} <span aria-hidden="true">✦</span> {guideCount}{" "}
+              {europe.guides}
+            </p>
             <h1 id="atlas-headline">
               {copy.headline[0]} <em>{copy.headline[1]}</em>
             </h1>
-            <p className="campus-intro">{t("hero.subtitle")}</p>
+            <p className="campus-intro">{europe.intro}</p>
           </div>
 
           <div className="campus-choices">
-            <div role="group" className="campus-countries" aria-label={atlas.choose}>
-              {STUDY_DESTINATIONS.map((place, index) => (
-                <button
-                  key={place.code}
-                  type="button"
-                  onClick={() => select(index)}
-                  aria-pressed={selected === index}
-                >
-                  <span aria-hidden="true" data-flag={place.code} />
-                  {countryNameFor(place.code)}
-                </button>
-              ))}
+            <div className="europe-search">
+              <EuropePicker />
+              <a href={guideUrl}>
+                {europe.view}
+                <ArrowRight aria-hidden="true" className="rtl:rotate-180" />
+              </a>
             </div>
             <div className="campus-actions">
               <a className="atlas-primary" href="/iletisim#randevu">
@@ -68,30 +61,9 @@ export function Hero() {
           </div>
         </div>
         <CampusScene kind="globe" selection={selected} />
-        <figure className="campus-guide">
-          <a href={guideUrl}>
-            <img
-              key={destination.code}
-              src={`${import.meta.env.BASE_URL}scrollcraft/images/${destination.image}`}
-              alt=""
-              width={destination.photo.width}
-              height={destination.photo.height}
-              style={{ objectPosition: destination.position }}
-            />
-            <span aria-live="polite">
-              <strong>
-                {destination.city} <span>· {countryName}</span>
-              </strong>
-              <span>
-                {atlas.explore}
-                <ArrowRight aria-hidden="true" className="rtl:rotate-180" />
-              </span>
-            </span>
-          </a>
-          <JournalPhotoCredit photo={destination.photo} />
-        </figure>
+
         <div className="campus-controls">
-          <a href="#education-journey">
+          <a href="#avrupa-atlasi">
             <ArrowDown aria-hidden="true" />
             {copy.scroll}
           </a>

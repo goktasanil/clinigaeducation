@@ -1,0 +1,90 @@
+.europe-library-intro {
+  display: grid;
+  align-items: end;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2.5rem;
+  padding-block: clamp(2rem, 4vw, 4rem);
+}
+.europe-library-picker {
+  max-width: 31rem;
+  margin-top: 1.75rem;
+}
+.europe-library-label,
+.europe-library-label label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+.europe-library-label {
+  justify-content: space-between;
+  margin-bottom: 0.6rem;
+}
+.europe-library-label :is(svg, span) {
+  color: var(--campus-champagne);
+}
+.europe-library-chooser {
+  background: var(--campus-paper);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.32rem;
+  padding-inline-start: 1rem;
+  border-radius: 0.85rem;
+  box-shadow: 0 12px 36px #030f2766;
+}
+.europe-library-chooser select {
+  width: 100%;
+  min-height: 2.9rem;
+  font-size: 1rem;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  color: var(--campus-midnight);
+  cursor: pointer;
+}
+.europe-library-chooser a {
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  border-radius: 0.6rem;
+  background: var(--campus-rose);
+  color: white;
+}
+.europe-library-chooser a:hover {
+  background: var(--campus-royal);
+}
+.europe-library-chooser :is(select, a):focus-visible {
+  outline: 2px solid var(--campus-midnight);
+  outline-offset: 2px;
+}
+.campus-journal #journal-results {
+  scroll-margin-top: 5rem;
+}
+@media (max-width: 767px) {
+  .europe-library-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.4rem;
+    padding-block: 1.6rem;
+  }
+  .europe-library-picker {
+    margin-top: 1.25rem;
+  }
+  .campus-journal > section[data-sc-act] .europe-library-intro > p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    padding-inline-start: 0.8rem;
+    font-size: 2rem;
+  }
+  .europe-library-intro > p > span {
+    margin-top: 0;
+  }
+  .campus-journal #journal-results {
+    scroll-margin-top: 8.5rem;
+  }
+}

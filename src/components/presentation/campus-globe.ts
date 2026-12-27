@@ -1,13 +1,10 @@
 import * as T from "three";
 import { coastlines } from "./campus-land";
 
-const R = 1.55;
+import { anchors, points } from "./campus-points";
+
+const R = 1.7;
 const rad = Math.PI / 180;
-const globeLocations = [
-  [11.3426, 44.4949], // Bologna
-  [9.0576, 48.5216], // Tübingen
-  [4.8357, 45.764], // Lyon
-];
 
 // The prime meridian on SphereGeometry lies at +X. Keep route endpoints,
 // the selected beacon and the painted chart in the same geographic frame.
@@ -44,6 +41,11 @@ function chart() {
 
   ctx.save();
   ctx.clip(land, "evenodd");
+  const focus = ctx.createRadialGradient(1110, 220, 12, 1110, 220, 255);
+  focus.addColorStop(0, "rgba(97,229,238,0.62)");
+  focus.addColorStop(1, "rgba(97,229,238,0)");
+  ctx.fillStyle = focus;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.fillStyle = "rgba(239,255,255,0.36)";
   for (let j = 0; j < canvas.height; j += 6) {
     for (let i = j % 12 ? 3 : 0; i < canvas.width; i += 6) {
@@ -309,7 +311,7 @@ function atmosphere() {
         "varying float incidence;",
         "void main() {",
         "  float edge = 1.0 - clamp(incidence,0.0,1.0);",
-        "  gl_FragColor = vec4(0.09, 0.65, 1.0, pow(edge, 3.2));",
+        "  gl_FragColor = vec4(0.015, 0.57, 1.0, 1.38 * pow(edge, 2.8));",
         "  #include <colorspace_fragment>",
         "}",
       ].join("\n"),
@@ -333,17 +335,22 @@ export function createGlobe() {
   const gold = new T.MeshBasicMaterial({ color: "#ffcf83" });
   const white = new T.MeshBasicMaterial({ color: "#fffdef" });
   const pink = new T.MeshBasicMaterial({ color: "#ff4277" });
-  const dot = new T.SphereGeometry(0.027, 12, 8);
-  const routes = [
-    [-74, 40.7, 11.34, 44.5, 0.42],
-    [4.84, 45.76, 139.7, 35.7, 0.53],
-    [-43.2, -22.9, -9.14, 38.7, 0.34],
-    [9.06, 48.52, 55.27, 25.2, 0.23],
-    [18.4, -33.9, 72.88, 19.1, 0.38],
-  ].map(([lon1, lat1, lon2, lat2, height], i) => {
-    const a = point(lon1, lat1),
-      b = point(lon2, lat2);
-    const material = i === 2 || i === 3 ? pink : gold;
+  const dot = new T.SphereGeometry(0.018, 12, 8);
+  // These decorative arcs connect guide regions, not scheduled air services.
+  const links: [keyof typeof anchors, keyof typeof anchors, number][] = [
+    ["IS", "IE", 0.22],
+    ["NO", "IS", 0.29],
+    ["IE", "PT", 0.25],
+    ["PT", "IT", 0.26],
+    ["NL", "PL", 0.21],
+    ["FI", "PL", 0.19],
+    ["RO", "EE", 0.26],
+    ["GR", "AT", 0.21],
+  ];
+  const routes = links.map(([from, to, height], i) => {
+    const a = point(anchors[from][0], anchors[from][1]);
+    const b = point(anchors[to][0], anchors[to][1]);
+    const material = i % 3 === 2 ? pink : gold;
     const path = new T.CatmullRomCurve3(
       Array.from({ length: 25 }, (_, j) => {
         const t = j / 24;
@@ -353,7 +360,7 @@ export function createGlobe() {
           .setLength(R + 0.014 + height * Math.sin(Math.PI * t));
       }),
     );
-    const line = new T.Mesh(new T.TubeGeometry(path, 48, 0.006, 5, false), material);
+    const line = new T.Mesh(new T.TubeGeometry(path, 48, 0.005, 5, false), material);
     const spark = new T.Mesh(dot, white);
     for (const p of [a, b]) {
       const port = new T.Mesh(dot, material);
@@ -365,36 +372,46 @@ export function createGlobe() {
   });
 
   const beacon = new T.Group();
+  beacon.visible = false;
   const disc = new T.Mesh(dot, pink);
   disc.scale.setScalar(2.6);
-  const border = new T.Mesh(new T.TorusGeometry(0.083, 0.009, 6, 36), white);
-  const pulse = new T.Mesh(new T.TorusGeometry(0.143, 0.005, 6, 48), gold);
+  const border = new T.Mesh(new T.TorusGeometry(0.058, 0.008, 6, 36), white);
+  const pulse = new T.Mesh(new T.TorusGeometry(0.101, 0.005, 6, 48), gold);
   beacon.add(disc, border, pulse);
   earth.add(beacon);
-  const ring = new T.Mesh(new T.TorusGeometry(2.08, 0.005, 6, 150), gold);
+  const ring = new T.Mesh(new T.TorusGeometry(2.17, 0.006, 6, 150), gold);
   root.add(ring);
 
+  let longitude = 15,
+    latitude = 51,
+    lastTime = 0,
+    lastSelection = 0;
+  const normal = new T.Vector3(0, 0, 1);
+  const direction = new T.Vector3();
+
   function update(time: number, progress: number, selection: number, x: number, y: number) {
-    const i = T.MathUtils.clamp(selection, 0, 2);
-    const first = globeLocations[Math.floor(i)];
-    const second = globeLocations[Math.ceil(i)];
-    const lon = T.MathUtils.lerp(first[0], second[0], i % 1);
-    const lat = T.MathUtils.lerp(first[1], second[1], i % 1);
-    beacon.position.copy(point(lon, lat)).setLength(R + 0.035);
-    beacon.quaternion.setFromUnitVectors(
-      new T.Vector3(0, 0, 1),
-      beacon.position.clone().normalize(),
-    );
-    pulse.scale.setScalar(1 + 0.24 * Math.sin(time * 2.5));
+    const target = points[selection - 1];
+    const [lon, lat] = target ?? [15, 51];
+    // Keep the pin geographically fixed. Ease only the view, never the pin.
+    // The stage holds time still for paused or reduced motion.
+    const elapsed = time - lastTime;
+    lastTime = time;
+    const ease = elapsed > 0 ? 1 - Math.exp(-elapsed * 6) : 1;
+    longitude += (lon - longitude) * ease;
+    latitude += (lat - latitude) * ease;
+    if (selection !== lastSelection) {
+      lastSelection = selection;
+      beacon.visible = !!target;
+      if (target) {
+        beacon.position.copy(point(lon, lat)).setLength(R + 0.035);
+        beacon.quaternion.setFromUnitVectors(normal, direction.copy(beacon.position).normalize());
+      }
+    }
+    pulse.scale.setScalar(1 + 0.21 * Math.sin(time * 2.5));
     earth.rotation.set(
-      0.4 + 0.05 * y + 0.055 * i + 0.34 * progress,
-      -Math.PI / 2 -
-        lon * rad +
-        0.2 * Math.sin(time * 0.21) +
-        0.12 * x +
-        0.11 * (1 - i) -
-        1.8 * progress,
-      -0.12 + 0.05 * x - 0.15 * progress,
+      (latitude - 9) * rad + 0.05 * y + 0.11 * progress,
+      -Math.PI / 2 - longitude * rad + 0.06 * Math.sin(time * 0.21) + 0.1 * x - 0.54 * progress,
+      -0.08 + 0.05 * x - 0.13 * progress,
       "ZXY",
     );
     routes.forEach(({ path, spark }, index) => {
@@ -402,11 +419,11 @@ export function createGlobe() {
     });
     const bank = 0.37 + 0.055 * Math.sin(time * 0.41) + 0.1 * y;
     ring.rotation.set(-1.165, 0, bank + 0.06 * progress, "ZXY");
-    const phase = 0.07 + Math.sin(time * 0.32) * 0.18 + 0.06 * x + progress * 0.14;
+    const phase = 0.07 + Math.sin(time * 0.32) * 0.18 + 0.06 * x + progress * 0.11;
     jet.position.set(
-      2.02 * Math.sin(phase) * Math.cos(bank) + 0.77 * Math.cos(phase) * Math.sin(bank),
-      2.02 * Math.sin(phase) * Math.sin(bank) - 0.77 * Math.cos(phase) * Math.cos(bank),
-      2.09 * Math.cos(phase),
+      2.12 * Math.sin(phase) * Math.cos(bank) + 0.83 * Math.cos(phase) * Math.sin(bank),
+      2.12 * Math.sin(phase) * Math.sin(bank) - 0.83 * Math.cos(phase) * Math.cos(bank),
+      2.22 * Math.cos(phase),
     );
     jet.rotation.set(
       0.81 + 0.15 * Math.sin(time * 0.63),
@@ -414,7 +431,7 @@ export function createGlobe() {
       bank + phase * 0.31,
       "ZYX",
     );
-    jet.scale.setScalar(0.565);
+    jet.scale.setScalar(0.535);
     root.position.y = 0.04 * Math.sin(time * 0.88) - 0.07 * progress;
   }
   update(0, 0, 0, 0, 0);

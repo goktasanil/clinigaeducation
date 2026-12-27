@@ -64,26 +64,26 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 72% bottom;
+  object-position: center bottom;
   z-index: -2;
 }
 .atlas-hero::before {
   content: "";
   z-index: -1;
   background:
-    linear-gradient(90deg, rgba(3, 14, 37, 0.93), rgba(3, 14, 37, 0.69) 35%, transparent 75%),
-    linear-gradient(0deg, #061329 0%, #061329ad 9%, transparent 32%);
+    linear-gradient(90deg, rgba(3, 14, 37, 0.84), rgba(3, 14, 37, 0.62) 32%, transparent 75%),
+    linear-gradient(0deg, #061329 0%, #061329ad 10%, transparent 30%);
 }
 .atlas-hero:dir(rtl)::before,
 .atlas-hero:dir(rtl) .campus-evening {
   transform: scaleX(-1);
 }
 .campus-cover {
-  min-height: clamp(41rem, calc(100svh - 76px), 56rem);
+  min-height: clamp(43rem, calc(100svh - 76px), 62rem);
   display: grid;
   grid-template-columns: 52% 48%;
-  grid-template-rows: 1fr auto auto;
-  grid-template-areas: "copy globe" "copy guide" "controls controls";
+  grid-template-rows: 1fr auto;
+  grid-template-areas: "copy globe" "controls controls";
   padding-top: clamp(2rem, 5vh, 4rem);
 }
 .campus-copy {
@@ -153,23 +153,17 @@
   padding-top: 1.4rem;
   align-self: start;
 }
-.campus-countries,
 .campus-actions,
 .campus-controls,
-.campus-guide a,
-.campus-guide a span > span,
 .campus-controls > :is(a, button),
-.campus-actions a,
-.campus-countries button {
+.campus-actions a {
   display: flex;
   align-items: center;
   gap: 0.65rem;
 }
-.campus-countries,
 .campus-actions {
   flex-wrap: wrap;
 }
-.campus-countries button,
 .campus-actions a {
   border: 1px solid #ffffff52;
   border-radius: 8rem;
@@ -185,34 +179,9 @@
     border-color 0.2s,
     box-shadow 0.2s;
 }
-.campus-countries button {
-  cursor: pointer;
-}
-.campus-countries button:hover,
 .campus-actions a:hover {
   background: #284a73;
   border-color: white;
-}
-.campus-countries button[aria-pressed="true"] {
-  background: #fff9ef;
-  color: #101f3c;
-  border-color: #fff9ef;
-}
-.campus-countries button span {
-  display: block;
-  width: 1.2rem;
-  height: 0.84rem;
-  border-radius: 2px;
-  box-shadow: 0 0 0 1px #8883;
-}
-[data-flag="IT"] {
-  background: linear-gradient(90deg, #009246 33%, white 33% 67%, #ce2b37 67%);
-}
-[data-flag="DE"] {
-  background: linear-gradient(#101010 33%, #d00 33% 67%, #ffce00 67%);
-}
-[data-flag="FR"] {
-  background: linear-gradient(90deg, #002395 33%, white 33% 67%, #ed2939 67%);
 }
 .campus-actions {
   margin-top: 1.65rem;
@@ -271,62 +240,6 @@
 .campus-controls button svg {
   width: 0.95rem;
 }
-.campus-guide {
-  grid-area: guide;
-  justify-self: end;
-  align-self: end;
-  position: relative;
-  z-index: 2;
-}
-.campus-guide a {
-  gap: 1rem;
-}
-.campus-guide a img {
-  width: 4.75rem;
-  height: 3.8rem;
-  object-fit: cover;
-  border: 1px solid #ffffff7a;
-  border-radius: 0.6rem;
-}
-.campus-guide > a {
-  padding: 0.68rem 1.25rem 0.68rem 0.68rem;
-  background: #061631c9;
-  border: 1px solid #fff5;
-  border-radius: 1.1rem;
-  backdrop-filter: blur(12px);
-  transition: background 0.25s;
-}
-.campus-guide > a:hover {
-  background: #081932;
-}
-.campus-guide strong {
-  font:
-    normal 1.38rem Georgia,
-    serif;
-  color: white;
-}
-.campus-guide a span > span {
-  font-size: 0.76rem;
-  font-weight: 550;
-  color: #ffdc9d;
-  margin-top: 0.24rem;
-}
-.campus-guide svg {
-  width: 0.95rem;
-  height: 0.95rem;
-}
-.campus-guide figcaption {
-  display: block;
-  margin: 0.36rem 0.25rem 0;
-  color: #f2f3ff;
-  font-size: 0.625rem;
-  line-height: 1.4;
-  text-align: end;
-  text-shadow: 0 1px 3px #031224;
-}
-.campus-guide figcaption a {
-  display: inline;
-}
 .campus-stage {
   aspect-ratio: 1;
   position: relative;
@@ -337,8 +250,8 @@
 .campus-globe {
   grid-area: globe;
   align-self: center;
-  width: min(113%, 63svh, 39rem);
-  margin-block: -5% -6%;
+  width: min(111%, 66svh, 41rem);
+  margin-block: -2% 6%;
 }
 .campus-stage canvas,
 .campus-emblem {
@@ -431,12 +344,6 @@
     font-size: 0.8rem;
     padding-inline: 1rem;
   }
-  .campus-countries {
-    gap: 0.45rem;
-  }
-  .campus-countries button {
-    padding: 0.6rem 0.8rem;
-  }
 }
 @media (max-width: 919px) {
   .campus-copy {
@@ -446,12 +353,11 @@
     min-width: 0;
   }
   .campus-choices,
-  .campus-lead,
-  .campus-guide {
+  .campus-lead {
     max-width: 100%;
   }
   .campus-cover {
-    grid-template-areas: "lead" "globe" "choices" "guide" "controls";
+    grid-template-areas: "lead" "globe" "choices" "controls";
     grid-template-rows: auto;
     grid-template-columns: 100%;
     justify-items: center;
@@ -460,10 +366,6 @@
     padding-top: 2.4rem;
   }
   .campus-eyebrow,
-  .campus-countries,
-  .campus-actions {
-    justify-content: center;
-  }
   .campus-eyebrow:before {
     display: none;
   }
@@ -488,14 +390,6 @@
   }
   .campus-choices p {
     margin-top: 0.7rem;
-  }
-  .campus-guide {
-    margin-top: 1.5rem;
-    place-self: center;
-    text-align: start;
-  }
-  .campus-guide figcaption {
-    text-align: center;
   }
   .campus-controls {
     width: 100%;
@@ -534,15 +428,6 @@
     font-size: 0.68rem;
     gap: 0.38rem;
   }
-  .campus-countries button {
-    padding: 0.55rem 0.72rem;
-    gap: 0.42rem;
-    font-size: 0.76rem;
-  }
-  .campus-countries button span {
-    width: 0.96rem;
-    height: 0.69rem;
-  }
   .campus-actions a {
     min-height: 44px;
   }
@@ -566,13 +451,6 @@
   }
   .campus-header > .container-prose > a img {
     max-width: 33vw;
-  }
-  .campus-guide a {
-    overflow-wrap: anywhere;
-  }
-  .campus-guide > a img {
-    max-width: 30%;
-    flex-shrink: 0;
   }
   .campus-globe {
     width: min(100%, 20rem);
@@ -911,54 +789,6 @@
     serif;
   letter-spacing: -0.02em;
 }
-.scrollcraft-home .atlas-portal {
-  max-width: none;
-  padding: 0;
-}
-.scrollcraft-home .atlas-portal .atlas-portal-surface {
-  background: linear-gradient(125deg, #061328, #112f58 75%, #23527c);
-  border-radius: 0;
-  padding: clamp(3rem, 6vw, 6rem) 1.25rem;
-}
-.atlas-portal-surface > .grid {
-  max-width: 69.5rem;
-  margin-inline: auto;
-}
-.scrollcraft-home .atlas-portal-route-image {
-  opacity: 0.4;
-  border-radius: 55% 55% 0.8rem 0.8rem;
-  box-shadow:
-    0 0 0 1px #fbd69d,
-    0 0 0 9px #122945,
-    0 0 0 10px #ffdb9a77;
-}
-.scrollcraft-home .atlas-portal-route-image:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(#0a1f3e22, #061328 90%);
-}
-.scrollcraft-home .atlas-portal-route {
-  padding: 5.5rem 2.5rem 1.5rem;
-  text-shadow: 0 1px 5px #081932;
-}
-.scrollcraft-home
-  .atlas-portal-route
-  :is(h3, .atlas-portal-research, .atlas-portal-route-label, .atlas-portal-guide) {
-  margin-inline: 0;
-}
-.scrollcraft-home .atlas-portal-route-label,
-.scrollcraft-home .atlas-portal-route .atlas-portal-guide,
-.scrollcraft-home .atlas-portal-route h3 span,
-.scrollcraft-home .atlas-portal-surface p:first-child {
-  color: #ffdfac;
-}
-.scrollcraft-home .atlas-portal-route ol {
-  margin-inline: 0;
-}
-.scrollcraft-home .atlas-portal-route li > span:first-child {
-  color: #ffdfac;
-}
 .scrollcraft-home [aria-labelledby="expertise-heading"] > div {
   background: #fffaf0;
   border: 1px solid #d6bb8e;
@@ -1024,9 +854,7 @@ footer.education-footer > .bg-teal {
   .scrollcraft-home .atlas-quick-start nav a > svg {
     flex-shrink: 0;
   }
-  .scrollcraft-home .atlas-portal-route {
-    padding-inline: 1.8rem;
-  }
+
   .scrollcraft-home #sss h3,
   .scrollcraft-home .cinema-service-card h3 {
     font-size: 1.17rem;
@@ -1039,7 +867,7 @@ footer.education-footer > .bg-teal {
   @supports (animation-timeline: view()) {
     .scrollcraft-home[data-motion="active"]
       :is(
-        .atlas-portal-route,
+        .europe-topics,
         .atlas-journal-list figure,
         .page-package,
         .cinema-service-card,
@@ -1075,8 +903,290 @@ footer.education-footer > .bg-teal {
 @media (prefers-reduced-motion: reduce) {
   .campus-stage canvas,
   .campus-emblem,
-  .campus-actions a,
-  .campus-countries button {
+  .campus-actions a {
     transition: none;
+  }
+}
+.campus-header nav a.campus-nav-europe,
+.campus-nav-europe {
+  color: #b51550;
+  font-weight: 650;
+}
+.campus-eyebrow span {
+  font-size: 0.97rem;
+}
+.europe-search {
+  display: flex;
+  align-items: center;
+  max-width: 31rem;
+  background: #fffdf9;
+  padding: 5px;
+  border-radius: 1.1rem;
+  box-shadow: 0 14px 40px -10px #010e2344;
+}
+.europe-picker {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  position: relative;
+  align-items: center;
+  color: #182a44;
+}
+.europe-picker select {
+  min-height: 52px;
+  width: 100%;
+  appearance: none;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 550;
+  padding: 0 2.55rem;
+  background: transparent;
+  border: none;
+  color: inherit;
+  text-overflow: ellipsis;
+}
+.europe-picker select:focus-visible {
+  outline: 2px solid #b51550;
+  outline-offset: -2px;
+  border-radius: 0.8rem;
+}
+.europe-picker option {
+  color: #081932;
+  background: white;
+}
+.europe-picker svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  position: absolute;
+  pointer-events: none;
+}
+.europe-picker svg:first-child {
+  inset-inline-start: 0.85rem;
+  color: #bb174e;
+}
+.europe-picker svg:last-child {
+  inset-inline-end: 0.85rem;
+}
+.europe-search a,
+.europe-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  font-size: 0.875rem;
+  line-height: 1.2;
+  font-weight: 650;
+  padding: 0.9rem 1.3rem;
+  border-radius: 0.85rem;
+}
+.europe-search a {
+  min-height: 52px;
+  background: #cb1055;
+  color: #fff;
+  max-width: 49%;
+}
+.europe-search a:hover {
+  background: #a30f47;
+}
+.europe-search a svg,
+.europe-links svg {
+  flex-shrink: 0;
+  width: 1.05rem;
+  height: 1.05rem;
+}
+.campus-actions .atlas-primary,
+.campus-actions a {
+  background: rgba(5, 21, 49, 0.77);
+  border: 1px solid #ffffff65;
+  box-shadow: none;
+}
+.campus-actions .atlas-primary:hover,
+.campus-actions a:hover {
+  background: #163763;
+  border-color: #ffe1a3;
+}
+.campus-actions svg {
+  color: #f7d297;
+}
+.campus-choices p {
+  color: white;
+  text-shadow: 0 1px 6px #040c22;
+}
+.europe-desk {
+  scroll-margin-top: 76px;
+  background: #faf8f3;
+  color: #081932;
+}
+.europe-desk > .container-prose {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(3.5rem, 7vw, 7.5rem);
+}
+.europe-desk-intro .campus-eyebrow {
+  color: #b51550;
+}
+.europe-desk-intro h2 {
+  margin: 1rem 0 2rem;
+}
+.europe-desk .europe-picker {
+  border-bottom: 1px solid #6a7487;
+}
+.europe-desk .europe-picker select {
+  min-height: 64px;
+  font-size: 1.15rem;
+  padding-inline-start: 2rem;
+}
+.europe-desk .europe-picker svg:first-child {
+  inset-inline-start: 0;
+}
+.europe-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.7rem;
+}
+.europe-links a {
+  background: #0e2342;
+  color: white;
+  border-radius: 3rem;
+  border: 1px solid #0e2342;
+}
+.europe-links a + a {
+  color: #0e2342;
+  background: none;
+}
+.europe-links a:hover {
+  color: white;
+  background: #a30f47;
+  border-color: #a30f47;
+}
+.europe-topics {
+  background: #fff;
+  box-shadow:
+    0 28px 55px -35px #12224361,
+    0 1px 5px #12224308;
+  padding: 0 clamp(1.3rem, 3vw, 3rem) 1.6rem;
+  border-radius: 1.4rem;
+  border: 1px solid #e6dfd5;
+  position: relative;
+  isolation: isolate;
+}
+.europe-topics:before {
+  content: "";
+  position: absolute;
+  inset: 2.9rem 0.8rem -0.8rem;
+  background: #eae1d1;
+  border-radius: 1.4rem;
+  z-index: -1;
+  clip-path: inset(calc(100% - 0.8rem) 0 0 0);
+}
+.europe-topic-title,
+.europe-topic {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.3rem 0;
+}
+.europe-topic-title {
+  font:
+    normal clamp(1.6rem, 2.6vw, 2.5rem) Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  padding: 1.6rem 0;
+  color: #0b284a;
+}
+.europe-topic {
+  border-top: 1px solid #dedfdc;
+  font-size: 1rem;
+  font-weight: 550;
+}
+.europe-topic span:first-child {
+  color: #676c77;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+}
+.europe-topics svg {
+  color: #b2164d;
+  flex-shrink: 0;
+  width: 1.3rem;
+  height: 1.3rem;
+}
+.europe-topics svg:last-child {
+  margin-inline-start: auto;
+}
+.europe-topics a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.35rem;
+  color: #af1648;
+}
+.europe-cities {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.europe-cities a {
+  font-size: 0.85rem;
+  padding: 0.7rem 0.85rem;
+  background: #f5f2ed;
+  border-radius: 2rem;
+}
+@media (max-width: 919px) {
+  .campus-copy .campus-choices {
+    width: min(100%, 31rem);
+  }
+  .europe-desk > .container-prose {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: clamp(1.25rem, 6vw, 3rem);
+  }
+  .campus-eyebrow {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .europe-desk-intro h2 {
+    margin-bottom: 0.8rem;
+  }
+}
+@media (max-width: 560px) {
+  .europe-search {
+    padding: 4px;
+  }
+  .europe-picker select {
+    padding: 0 1.65rem 0 1.95rem;
+    padding-inline: 1.95rem 1.65rem;
+    font-size: 0.92rem;
+  }
+  .europe-picker svg {
+    width: 0.94rem;
+    height: 0.94rem;
+  }
+  .europe-picker svg:first-child {
+    inset-inline-start: 0.54rem;
+  }
+  .europe-picker svg:last-child {
+    inset-inline-end: 0.46rem;
+  }
+  .europe-search a,
+  .europe-links a {
+    padding: 0.75rem 0.85rem;
+    font-size: 0.78rem;
+    gap: 0.5rem;
+  }
+  .europe-search a {
+    min-height: 46px;
+  }
+  .campus-choices .campus-actions a {
+    padding-inline: 0.8rem;
+  }
+  .europe-topic {
+    gap: 0.7rem;
+    font-size: 0.92rem;
+  }
+  .europe-topic-title {
+    font-size: 1.8rem;
+  }
+  .campus-globe {
+    margin-block: -1rem -1.2rem;
   }
 }

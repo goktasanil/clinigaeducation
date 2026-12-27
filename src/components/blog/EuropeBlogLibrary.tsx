@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowDown, ArrowUpRight, BookOpen, Search } from "lucide-react";
+import { ArrowDown, ArrowUpRight, BookOpen, Globe2, Search, X } from "lucide-react";
 import { EUROPE_BLOG_COPY } from "@/data/europe-blog/copy";
 import { EUROPE_GUIDE_TOPICS, type EuropeBlogLocale } from "@/data/europe-blog/types";
 import { WIX_ARCHIVE_COPY } from "@/data/wix-archive/copy";
@@ -19,6 +19,7 @@ import {
 } from "@/lib/europe-blog";
 import { EuropeBlogShell } from "./EuropeBlogShell";
 import { wikimediaImagePrivacyProps } from "@/lib/wikimedia-image-privacy";
+import "./europe-library.css";
 
 type Entry = {
   key: string;
@@ -87,6 +88,9 @@ export function EuropeBlogLibrary({
     ];
   }, [entries, guides, language, journal.global]);
   const names = useMemo(() => new Map(options.map((item) => [item.code, item.name])), [options]);
+  const guideCountries = useMemo(() => new Set(guides.map((guide) => guide.countryCode)), [guides]);
+  const europe = new Intl.DisplayNames([language], { type: "region" }).of("150");
+  const guideLabel = `${europe} · ${new Intl.NumberFormat(language).format(guideCountries.size)}`;
   const counts = useMemo(
     () =>
       new Map(
@@ -126,10 +130,17 @@ export function EuropeBlogLibrary({
           /\{country\}[:：]?\s*/g,
           "",
         );
-  const selectCountry = (code: string) => {
-    setCountry(code);
+  const clearFilters = () => {
+    setSearch("");
+    setCountry("");
+    setTopic("");
     setLimit(24);
   };
+  const countryOption = (item: (typeof options)[number]) => (
+    <option key={item.code} value={item.code}>
+      {item.name} ({counts.get(item.code)})
+    </option>
+  );
   return (
     <EuropeBlogShell language={language}>
       <section data-sc-act="flow" className="relative isolate overflow-hidden bg-navy text-white">
@@ -143,7 +154,7 @@ export function EuropeBlogLibrary({
           className="absolute inset-0 -z-20 h-full w-full object-cover object-[68%_50%]"
         />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/95 via-navy/75 to-navy/15 rtl:bg-gradient-to-l" />
-        <div className="container-prose grid min-h-[26rem] items-end gap-8 py-12 md:min-h-[30rem] md:grid-cols-[1fr_auto] md:py-16">
+        <div className="container-prose europe-library-intro">
           <div className="max-w-3xl">
             <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[.2em] text-[#a9e7dd]">
               <BookOpen size={16} aria-hidden="true" /> CliniGA Journal
@@ -151,6 +162,44 @@ export function EuropeBlogLibrary({
             <h1 className="mt-5 max-w-2xl text-balance font-display text-4xl font-semibold leading-[1.08] tracking-tight md:text-6xl">
               {copy.title}
             </h1>
+            <div className="europe-library-picker">
+              <div className="europe-library-label">
+                <label htmlFor="journal-destination">
+                  <Globe2 size={17} aria-hidden="true" />
+                  {journal.countryExplore}
+                </label>
+                <span id="journal-destinations">{guideLabel}</span>
+              </div>
+              <div className="europe-library-chooser">
+                <select
+                  id="journal-destination"
+                  aria-describedby="journal-destinations"
+                  aria-controls="journal-results"
+                  value={country}
+                  onChange={(event) => {
+                    setCountry(event.target.value);
+                    setLimit(24);
+                  }}
+                >
+                  <option value="">
+                    {copy.country} · {copy.all}
+                  </option>
+                  {guideCountries.size > 0 && (
+                    <optgroup label={guideLabel}>
+                      {options.filter(({ code }) => guideCountries.has(code)).map(countryOption)}
+                    </optgroup>
+                  )}
+                  {options.length > guideCountries.size && (
+                    <optgroup label={journal.global}>
+                      {options.filter(({ code }) => !guideCountries.has(code)).map(countryOption)}
+                    </optgroup>
+                  )}
+                </select>
+                <a href="#journal-results" aria-label={journal.all} title={journal.all}>
+                  <ArrowDown size={21} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
             <p className="mt-6 max-w-xl text-base leading-8 text-white/85 md:text-lg">
               {copy.intro}
             </p>
@@ -163,33 +212,12 @@ export function EuropeBlogLibrary({
           </p>
         </div>
       </section>
-      <section className="container-prose py-10 md:py-14" aria-label={journal.all}>
-        <div className="mb-7 flex flex-wrap items-center gap-2" aria-label={journal.countryExplore}>
-          <span className="me-3 text-sm font-semibold">{journal.countryExplore}</span>
-          {[
-            { code: "", name: copy.all },
-            ...["IT", "DE", "FR", "ES", "CZ", "NL"].flatMap((code) =>
-              names.has(code) ? [{ code, name: names.get(code)! }] : [],
-            ),
-          ].map((item) => (
-            <button
-              key={item.code}
-              type="button"
-              aria-pressed={country === item.code}
-              onClick={() => selectCountry(item.code)}
-              className={[
-                "min-h-11 rounded-full border px-4 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal",
-                country === item.code
-                  ? "border-teal bg-teal text-white"
-                  : "border-navy/15 bg-white text-navy/75 hover:border-teal",
-              ].join(" ")}
-            >
-              {item.name}
-              {item.code && <span className="ms-2 opacity-65">{counts.get(item.code)}</span>}
-            </button>
-          ))}
-        </div>
-        <div className="grid gap-4 rounded-2xl border border-navy/10 bg-white p-5 shadow-sm md:grid-cols-[1.5fr_1fr_1fr]">
+      <section
+        id="journal-results"
+        className="container-prose py-8 md:py-10"
+        aria-label={journal.all}
+      >
+        <div className="grid items-end gap-4 rounded-2xl border border-navy/10 bg-white p-5 shadow-sm md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_auto]">
           <label className="text-xs font-semibold text-navy/65">
             {journal.search}
             <span className="relative mt-2 block">
@@ -204,21 +232,6 @@ export function EuropeBlogLibrary({
                 className="min-h-11 w-full rounded-lg border border-navy/15 bg-[#f8fafc] pe-3 ps-10 text-sm font-normal text-navy focus:outline-2 focus:outline-teal"
               />
             </span>
-          </label>
-          <label className="text-xs font-semibold text-navy/65">
-            {copy.country}
-            <select
-              value={country}
-              onChange={(event) => selectCountry(event.target.value)}
-              className="mt-2 min-h-11 w-full rounded-lg border border-navy/15 bg-[#f8fafc] px-3 text-sm font-normal text-navy focus:outline-2 focus:outline-teal"
-            >
-              <option value="">{copy.all}</option>
-              {options.map((item) => (
-                <option key={item.code} value={item.code}>
-                  {item.name} ({counts.get(item.code)})
-                </option>
-              ))}
-            </select>
           </label>
           <label className="text-xs font-semibold text-navy/65">
             {copy.topic}
@@ -238,8 +251,18 @@ export function EuropeBlogLibrary({
               ))}
             </select>
           </label>
+          <button
+            type="button"
+            onClick={clearFilters}
+            disabled={!country && !topic && !search}
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-navy/15 px-3 text-sm font-medium text-teal enabled:hover:border-teal disabled:text-muted-foreground"
+          >
+            <X size={15} aria-hidden="true" />
+            {copy.clear}
+          </button>
         </div>
         <p role="status" aria-live="polite" className="mt-5 text-sm text-muted-foreground">
+          {country && names.has(country) && <strong>{names.get(country)} · </strong>}
           {new Intl.NumberFormat(language).format(filtered.length)} /{" "}
           {new Intl.NumberFormat(language).format(entries.length)}
         </p>
@@ -309,18 +332,6 @@ export function EuropeBlogLibrary({
         {!filtered.length && (
           <div className="mt-8 rounded-2xl bg-white p-10 text-center">
             <p>{journal.noResults}</p>
-            <button
-              type="button"
-              onClick={() => {
-                setSearch("");
-                setCountry("");
-                setTopic("");
-                setLimit(24);
-              }}
-              className="mt-5 rounded-full border border-teal px-5 py-2 text-sm text-teal"
-            >
-              {copy.clear}
-            </button>
           </div>
         )}
         {filtered.length > limit && (

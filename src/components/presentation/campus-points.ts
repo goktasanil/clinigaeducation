@@ -1,0 +1,63 @@
+import catalog from "../../data/europe-blog/generated/catalog.json";
+
+// Public-domain Natural Earth 1:10m populated places, rounded [longitude, latitude].
+// https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_10m_populated_places_simple.geojson
+// Administrative centres (including Tórshavn and Pristina) orient the globe. They are not campuses.
+export const anchors = {
+  AL: [19.8189, 41.3275],
+  AD: [1.5266, 42.5108],
+  AT: [16.3647, 48.202],
+  BE: [4.3314, 50.8353],
+  BA: [18.383, 43.85],
+  BG: [23.3147, 42.6853],
+  HR: [16, 45.8],
+  CY: [33.3666, 35.1667],
+  CZ: [14.4229, 50.087],
+  EE: [24.728, 59.4339],
+  FI: [24.9325, 60.1638],
+  DK: [12.5615, 55.6805],
+  FR: [2.353, 48.8581],
+  DE: [13.3996, 52.5238],
+  GR: [23.7314, 37.9853],
+  HU: [19.0814, 47.502],
+  IS: [-21.9365, 64.1435],
+  IE: [-6.257, 53.3467],
+  IT: [12.4813, 41.8979],
+  LV: [24.1, 56.95],
+  LI: [9.5167, 47.1337],
+  LT: [25.3166, 54.6834],
+  LU: [6.13, 49.6117],
+  MT: [14.5147, 35.8997],
+  MC: [7.4069, 43.7396],
+  NL: [4.9147, 52.3519],
+  MK: [21.4335, 42],
+  PL: [21.0053, 52.2309],
+  PT: [-9.1468, 38.7247],
+  RO: [26.098, 44.4353],
+  SM: [12.4418, 43.9361],
+  RS: [20.466, 44.8206],
+  NO: [10.748, 59.9186],
+  SE: [18.0663, 59.3241],
+  CH: [7.467, 46.9167],
+  GB: [-0.1187, 51.5019],
+  SK: [17.117, 48.15],
+  SI: [14.515, 46.0553],
+  ES: [-3.6853, 40.402],
+  VA: [12.4534, 41.9033],
+  FO: [-6.82, 62.03],
+  TR: [32.8624, 39.9292],
+  UA: [30.5147, 50.4353],
+  ME: [19.2663, 42.466],
+  RU: [37.6136, 55.7541],
+  KZ: [71.4278, 51.1811],
+  XK: [21.166, 42.6667],
+  MD: [28.8577, 47.005],
+  BY: [27.5647, 53.9019],
+  GE: [44.7888, 41.727],
+  AM: [44.5116, 40.1831],
+  AZ: [49.8603, 40.3972],
+} as const;
+
+// Selection zero is the overall view. Resolve the other positions by code so a
+// reordered guide catalog never sends the marker to a different destination.
+export const points = catalog.map(({ code }) => anchors[code as keyof typeof anchors]);

@@ -22,6 +22,7 @@ import {
   type PortalDiscoveryCopy,
 } from "@/components/portal/portal-discovery-copy";
 import { getCountries } from "@/data/portal";
+import { portalCountryIntent } from "./portal-country-intent";
 import { getVerifiedPrograms } from "@/data/verified-education-catalog";
 import { supabase } from "@/integrations/supabase/client";
 import { searchGlobalCities, searchGlobalInstitutions } from "@/lib/global-catalog.functions";
@@ -95,6 +96,7 @@ export function PortalDiscovery({
   const getCities = useServerFn(searchGlobalCities);
   const getInstitutions = useServerFn(searchGlobalInstitutions);
   const [countryCode, setCountryCode] = useState("");
+  const [countryHint, setCountryHint] = useState("");
   const [citySearch, setCitySearch] = useState("");
   const [selectedCity, setSelectedCity] = useState("");
   const [institutionSearch, setInstitutionSearch] = useState("");
@@ -117,6 +119,7 @@ export function PortalDiscovery({
   );
 
   useEffect(() => {
+    setCountryHint(portalCountryIntent(window.location, resetKey));
     setCountryCode("");
     setCitySearch("");
     setSelectedCity("");
@@ -125,6 +128,26 @@ export function PortalDiscovery({
     setSelectedProgramId("");
     setInstitutionPage(1);
   }, [resetKey]);
+
+  // Preview a deep link without starting city or country-specific marketplace requests.
+  // The map/list controls and the fields share the same discovery section.
+  useEffect(() => {
+    if (!countryHint) return;
+    const section = document.getElementById("kesfet");
+    if (!section) return;
+    const activate = (event: Event) => {
+      if (!(event.target instanceof Element) || !event.target.closest("button, select, input"))
+        return;
+      setCountryCode(countryHint);
+      setCountryHint("");
+    };
+    section.addEventListener("focusin", activate);
+    section.addEventListener("pointerdown", activate);
+    return () => {
+      section.removeEventListener("focusin", activate);
+      section.removeEventListener("pointerdown", activate);
+    };
+  }, [countryHint]);
 
   const citiesQuery = useQuery({
     queryKey: ["global-geographic-cities", countryCode],
@@ -253,6 +276,7 @@ export function PortalDiscovery({
   };
 
   const chooseCountry = (value: string) => {
+    setCountryHint("");
     setCountryCode(value);
     setCitySearch("");
     setSelectedCity("");
@@ -318,7 +342,7 @@ export function PortalDiscovery({
             {d("country")}
           </span>
           <select
-            value={countryCode}
+            value={countryHint || countryCode}
             onChange={(event) => chooseCountry(event.target.value)}
             className={FIELD_CLASS}
           >
@@ -349,16 +373,16 @@ export function PortalDiscovery({
               onChange={(event) => chooseCity(event.target.value)}
               onBlur={(event) => chooseCity(event.target.value)}
               placeholder={
-                !countryCode
+                !countryCode && !countryHint
                   ? d("cityBefore")
                   : citiesQuery.isFetching && !cityOptions.length
                     ? d("cityLoading")
                     : d("cityPlaceholder")
               }
               disabled={
-                !countryCode ||
-                (!cityOptions.length && (citiesQuery.isFetching || citiesQuery.isError))
+                (!countryCode && !countryHint) || (!cityOptions.length && citiesQuery.isError)
               }
+              readOnly={!cityOptions.length && citiesQuery.isFetching}
               maxLength={100}
               autoComplete="off"
               className={FIELD_CLASS}
