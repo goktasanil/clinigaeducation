@@ -32,10 +32,34 @@ describe("European programme directory", () => {
       count += rows.length;
     }
     expect(count).toBeGreaterThan(36000);
-    expect(countries.size).toBeGreaterThanOrEqual(46);
+    expect(countries.size).toBeGreaterThanOrEqual(51);
     expect([...files.values()].flatMap((f) => Object.keys(f)).sort()).toEqual(
       Object.keys(index).sort(),
     );
+  });
+  it("only links university-supplied records to that institution's own website", () => {
+    const entry = lookupProgrammeFile("I103146751", "FO")!;
+    expect(entry.size).toBeGreaterThanOrEqual(25);
+    const parse = (host: string) =>
+      parseProgrammeFile(
+        {
+          I103146751: [
+            [
+              "Søga",
+              "Master",
+              "",
+              "university",
+              "https://" + host + "/fo/utbugving/master/soega",
+              "",
+              "",
+            ],
+          ],
+        },
+        { ...entry, size: 1 },
+      );
+    expect(parse("www.setur.fo")[0].directorySource).toBe("setur.fo");
+    expect(() => parse("setur.fo.example.org")).toThrow();
+    expect(() => parse("www.monaco.edu")).toThrow();
   });
   it("does not cross country or institution boundaries, including official shortcuts", () => {
     expect(lookupProgrammeFile("official:tu.berlin", "IT")).toBeUndefined();
