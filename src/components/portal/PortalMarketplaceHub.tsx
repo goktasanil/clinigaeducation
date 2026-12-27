@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import {
@@ -177,7 +177,28 @@ export function PortalMarketplaceHub({
     setVisibleCount(12);
   }, [selection?.city, countryCode]);
 
+  const community = useRef<HTMLElement>(null);
+  const [nearby, setNearby] = useState(false);
+  useEffect(() => {
+    const node = community.current;
+    if (!node || !("IntersectionObserver" in window)) {
+      setNearby(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setNearby(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "500px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
   const listingsQuery = useQuery({
+    enabled: nearby,
     queryKey: ["portal-marketplace-public", countryCode],
     queryFn: async () => {
       // This security-invoker view exposes active, moderated public content only.
@@ -291,6 +312,7 @@ export function PortalMarketplaceHub({
   return (
     <section
       id="community"
+      ref={community}
       className="scroll-mt-24 py-14 md:py-20"
       aria-labelledby="portal-marketplace-title"
     >
@@ -415,7 +437,7 @@ export function PortalMarketplaceHub({
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
         <p role="status" aria-live="polite" className="text-sm text-muted-foreground">
-          {!listingsQuery.isLoading && !listingsQuery.isError && (
+          {!listingsQuery.isPending && !listingsQuery.isError && (
             <>
               {copy.results}: <strong className="text-navy">{filteredListings.length}</strong>
             </>
@@ -461,7 +483,7 @@ export function PortalMarketplaceHub({
         </div>
       </div>
 
-      {listingsQuery.isLoading ? (
+      {listingsQuery.isPending ? (
         <div
           className="mt-6 flex min-h-60 items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-white text-sm text-muted-foreground"
           role="status"

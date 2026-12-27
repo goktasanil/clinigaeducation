@@ -10,6 +10,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { useTranslation } from "react-i18next";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { restoreSavedLanguage, setLanguage } from "../i18n";
@@ -113,18 +114,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "apple-touch-icon", sizes: "192x192", href: "/favicon-192.png" },
       { rel: "manifest", href: "/site.webmanifest" },
       { rel: "stylesheet", href: appCss },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      {
-        rel: "preconnect",
-        href: "https://fonts.gstatic.com",
-        crossOrigin: "anonymous",
-      },
       { rel: "dns-prefetch", href: "https://static.wixstatic.com" },
       { rel: "preconnect", href: "https://static.wixstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap",
-      },
     ],
 
     scripts: [
@@ -216,6 +207,21 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+const scriptFonts: Record<string, string> = {
+  ar: "Tajawal:wght@400;500;700",
+  hi: "Noto+Sans+Devanagari:wght@400;500;600;700",
+  zh: "Noto+Sans+SC:wght@400;500;600;700",
+};
+function ScriptFont({ locale }: { locale?: string }) {
+  const { i18n } = useTranslation();
+  const family = scriptFonts[locale || i18n.language];
+  return family ? (
+    <link
+      rel="stylesheet"
+      href={"https://fonts.googleapis.com/css2?family=" + family + "&display=swap"}
+    />
+  ) : null;
+}
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
@@ -232,6 +238,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <ScriptFont locale={nativeBlogLanguage ?? undefined} />
       <AccountCacheBoundary />
       <AdSenseLoader />
       {isNativeBlog ? (

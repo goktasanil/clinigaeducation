@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "./brand-fonts.css";
 @plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));
@@ -280,7 +281,6 @@ a[lang="zh"] {
     inset: 59% 0 0;
   }
 }
-
 
 /* Education presentation: scoped to public homepage components. */
 .cinema-hero {

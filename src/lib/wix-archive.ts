@@ -1,3 +1,5 @@
+import { loadArchiveManifest } from "./archive-article-files";
+import { wixArchivePath } from "./archive-path";
 import countryNames from "@/data/generated/country-names.json";
 import { EUROPE_BLOG_COPY } from "@/data/europe-blog/copy";
 import type { EuropeBlogLocale } from "@/data/europe-blog/types";
@@ -23,15 +25,11 @@ export { sanitizeArchiveHtml } from "./wix-archive-content";
 export const isWixArchiveLocale = (value: string): value is WixArchiveLocale =>
   WIX_ARCHIVE_LOCALES.includes(value as WixArchiveLocale);
 
-export const wixArchivePath = (language: WixArchiveLocale, slug: string) =>
-  `/${language}/blog/archive/${encodeURIComponent(slug)}`;
+export { wixArchivePath } from "./archive-path";
 
 // Separate lazy modules keep all article HTML out of the library's initial data.
 const summaryLoaders = import.meta.glob<{ default: WixArchiveCardSummary[] }>(
   "../data/wix-archive/generated/index-*.json",
-);
-const detailLoaders = import.meta.glob<{ default: WixArchivePost }>(
-  "../data/wix-archive/generated/article-*.json",
 );
 const lookupLoaders = import.meta.glob<{ default: Record<string, string> }>(
   "../data/wix-archive/generated/lookup-*.json",
@@ -53,6 +51,7 @@ export async function loadWixArchivePost(language: WixArchiveLocale, slug: strin
   const lookup = (await lookupLoader()).default;
   const id = Object.hasOwn(lookup, slug) ? lookup[slug] : undefined;
   if (!id) return undefined;
+  const { detailLoaders } = await loadArchiveManifest(id);
   const loader = detailLoaders[`../data/wix-archive/generated/article-${id}.json`];
   if (!loader) throw new Error(`Missing generated native article: ${id}`);
   const post = (await loader()).default;
