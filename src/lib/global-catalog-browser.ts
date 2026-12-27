@@ -1,6 +1,10 @@
 import { ISO_COUNTRY_CODES } from "@/data/portal";
 import { getVerifiedInstitutions, getVerifiedPrograms } from "@/data/verified-education-catalog";
 
+import { educationSnapshot, snapshotCities, snapshotRows } from "./education-snapshot";
+import { readEducationPages, type CatalogFetcher } from "./openalex-pages";
+import { starterIds } from "./starter-institution-ids";
+
 const OPENALEX_BASE_URL = "https://api.openalex.org/";
 const OPENALEX_MAILTO = "clinigaeducation@gmail.com";
 const COUNTRY_CODES = new Set(ISO_COUNTRY_CODES);
@@ -11,6 +15,7 @@ export type CatalogCoordinates = { latitude: number | null; longitude: number | 
 export type OpenAlexInstitution = {
   id?: string;
   display_name?: string;
+  display_name_alternatives?: string[];
   type?: string;
   country_code?: string;
   homepage_url?: string;
@@ -30,6 +35,7 @@ export type CatalogInstitution = CatalogCoordinates & {
   id: string;
   name: string;
   type: string;
+  searchAliases?: readonly string[];
   city: string;
   region: string;
   country: string;
@@ -50,6 +56,7 @@ export type GlobalCitySearchResult = {
       geonameId: number | null;
       population: number;
       aliases?: readonly string[];
+      providerNames?: readonly string[];
     }
   >;
   requiresQuery?: boolean;
@@ -84,7 +91,6 @@ export function mergeVerifiedCatalogPrograms(...lists: CatalogProgram[][]): Cata
   return [...programs.values()];
 }
 
-type CatalogFetcher = (path: string) => Promise<unknown>;
 const cityCache = new Map<string, { until: number; value: Promise<GlobalCitySearchResult> }>();
 
 export function normalizeCountryCode(value: string) {
@@ -138,6 +144,7 @@ export function normalizeCatalogInstitution(
   return {
     id: item.id!,
     name: item.display_name.trim(),
+    searchAliases: item.display_name_alternatives?.filter((name) => typeof name === "string"),
     type: "education",
     city: item.geo?.city || "",
     region: item.geo?.region || "",
@@ -155,12 +162,27 @@ export function normalizeCatalogInstitution(
 async function fetchOpenAlex(path: string): Promise<unknown> {
   const url = new URL(path, OPENALEX_BASE_URL);
   url.searchParams.set("mailto", OPENALEX_MAILTO);
-  const response = await fetch(url, {
-    headers: { Accept: "application/json" },
-    signal: AbortSignal.timeout(10_000),
-  });
-  if (!response.ok) throw new Error("Global catalog temporarily unavailable");
-  return response.json();
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const response = await fetch(url, {
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (response.ok) return response.json();
+    // One bounded retry for short-lived service errors. Never spin on a quota
+    // or retry before a provider's explicit backoff window.
+    const retryAfter = response.headers.get("retry-after");
+    const seconds = retryAfter === null ? 1 : Number(retryAfter);
+    if (
+      attempt ||
+      (response.status !== 429 && response.status < 500) ||
+      !Number.isFinite(seconds) ||
+      seconds < 0 ||
+      seconds > 3
+    )
+      break;
+    await new Promise((resolve) => setTimeout(resolve, Math.max(500, seconds * 1000)));
+  }
+  throw new Error("Global catalog temporarily unavailable");
 }
 
 /**
@@ -177,6 +199,7 @@ export async function loadCountryCatalogCities(
   const cities = new Map<string, GlobalCitySearchResult["cities"][number]>();
   const seenCursors = new Set<string>();
   let cursor: string | null = "*";
+  let partial = false;
   do {
     if (seenCursors.has(cursor) || seenCursors.size >= 50) {
       throw new Error("Country city catalogue could not be fully loaded");
@@ -189,15 +212,17 @@ export async function loadCountryCatalogCities(
       cursor,
     });
     const payload = (await fetchCatalog(`institutions?${params.toString()}`)) as {
-      meta?: { next_cursor?: string | null };
+      meta?: { next_cursor?: string | null; count?: number };
       group_by?: Array<{ key?: string; key_display_name?: string; count?: number }>;
     };
-    for (const group of payload.group_by || []) {
+    if (!Array.isArray(payload.group_by)) throw new Error("Invalid city catalogue response");
+    for (const group of payload.group_by) {
       const name = (group.key_display_name || group.key || "").trim();
       if (!name || name === "unknown") continue;
       cities.set(name, {
         name,
         institutionCount: group.count || 0,
+        providerNames: [name],
         geonameId: null,
         population: 0,
         latitude: null,
@@ -205,12 +230,52 @@ export async function loadCountryCatalogCities(
       });
     }
     cursor = payload.meta?.next_cursor || null;
+    const expected = payload.meta?.count;
+    const covered = [...cities.values()].reduce((total, city) => total + city.institutionCount, 0);
+    // Public OpenAlex cursor continuation now requires an API key. Switch to
+    // ordinary ID-sorted pages for large countries, or when totals disagree.
+    if (
+      (cursor && (fetchCatalog === fetchOpenAlex || payload.group_by.length >= 200)) ||
+      (!cursor &&
+        ((typeof expected === "number" && covered !== expected) ||
+          (expected === undefined && payload.group_by.length >= 200)))
+    ) {
+      try {
+        const list = await readEducationPages(countryCode, undefined, fetchCatalog);
+        partial = list.partial || (expected !== undefined && expected !== list.rows.length);
+        const counts = new Map<string, number>();
+        for (const item of list.rows) {
+          const name = item.geo?.city?.trim();
+          if (!name || name === "unknown") {
+            partial = true;
+            continue;
+          }
+          counts.set(name, (counts.get(name) || 0) + 1);
+        }
+        for (const [name, count] of counts) {
+          cities.set(name, {
+            name,
+            providerNames: [name],
+            institutionCount: Math.max(cities.get(name)?.institutionCount || 0, count),
+            geonameId: null,
+            population: 0,
+            latitude: null,
+            longitude: null,
+          });
+        }
+      } catch (error) {
+        if (!cities.size) throw error;
+        partial = true;
+      }
+      break;
+    }
   } while (cursor);
   return {
     cities: [...cities.values()].sort((left, right) =>
       left.name.localeCompare(right.name, undefined, { sensitivity: "base" }),
     ),
     requiresQuery: false,
+    partial,
   };
 }
 
@@ -279,15 +344,32 @@ export function mergeCatalogCities(
   starter: GlobalCitySearchResult,
 ): GlobalCitySearchResult {
   const cities = starter.cities.map((city) => ({ ...city }));
+  // A country snapshot can include thousands of settlements. Only the
+  // handful of curated cities have aliases that need matching here.
+  // Keep this index immutable: a provider alias for Milan is "mirano", but
+  // Mirano is a real, separate town. Never recursively merge provider aliases.
+  const cityKey = (name: string) => name.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
+  const curated = new Map(
+    starter.cities.flatMap((city, index) =>
+      [city.name, ...(city.aliases || [])].map((name) => [cityKey(name), cities[index]] as const),
+    ),
+  );
+  const byName = new Map(cities.map((city) => [city.name, city]));
   for (const item of live?.cities || []) {
-    const match = cities.find((city) => matchesCatalogCity(city, item.name));
+    const match = byName.get(item.name) || curated.get(cityKey(item.name));
     if (match) {
       match.institutionCount = Math.max(match.institutionCount, item.institutionCount);
       match.latitude = match.latitude ?? item.latitude;
       match.longitude = match.longitude ?? item.longitude;
+      match.geonameId ??= item.geonameId;
+      match.providerNames = [
+        ...new Set([...(match.providerNames || []), ...(item.providerNames || [])]),
+      ];
       match.aliases = [...new Set([...(match.aliases || []), item.name, ...(item.aliases || [])])];
     } else {
-      cities.push({ ...item });
+      const next = { ...item };
+      byName.set(item.name, next);
+      cities.push(next);
     }
   }
   return {
@@ -315,27 +397,45 @@ export function mergeCatalogInstitutions(
   starter: readonly CatalogInstitution[],
 ): CatalogInstitution[] {
   const institutions = [...starter];
+  const seen = new Set(starter.map((item) => item.id));
+  const verified = new Set<string>();
+  for (const record of starter) {
+    const shortId = starterIds.get(record.id);
+    if (shortId) seen.add("https://openalex.org/" + shortId);
+    if (record.source === "official") {
+      for (const program of getVerifiedPrograms(record)) verified.add(program.id);
+    }
+  }
   for (const item of live) {
-    const verifiedProgramIds = new Set(getVerifiedPrograms(item).map((program) => program.id));
-    const duplicate = institutions.some(
-      (record) =>
-        record.id === item.id ||
-        (record.source === "official" &&
-          getVerifiedPrograms(record).some((program) => verifiedProgramIds.has(program.id))),
-    );
-    if (!duplicate) institutions.push(item);
+    if (seen.has(item.id)) continue;
+    if (verified.size && getVerifiedPrograms(item).some((program) => verified.has(program.id)))
+      continue;
+    seen.add(item.id);
+    institutions.push(item);
   }
   return institutions;
+}
+
+// XK is available from our Europe snapshot, but is not an ISO provider filter.
+function browserCountry(input: string) {
+  return input.trim().toUpperCase() === "XK" ? "XK" : normalizeCountryCode(input);
+}
+
+async function browserCities(countryCode: string) {
+  const data = await educationSnapshot(countryCode);
+  if (data) return mergeCatalogCities(snapshotCities(data), getStarterCatalogCities(countryCode));
+  if (countryCode === "XK") throw new Error("Local catalogue unavailable");
+  return searchCatalogCitiesWithFallback(countryCode, fetchOpenAlex);
 }
 
 export async function searchGlobalCitiesClient(input: {
   countryCode: string;
   query?: string;
 }): Promise<GlobalCitySearchResult> {
-  const countryCode = normalizeCountryCode(input.countryCode);
+  const countryCode = browserCountry(input.countryCode);
   let cached = cityCache.get(countryCode);
   if (!cached || cached.until <= Date.now()) {
-    const value = searchCatalogCitiesWithFallback(countryCode, fetchOpenAlex);
+    const value = browserCities(countryCode);
     cached = { until: Date.now() + CITY_CACHE_MS, value };
     cityCache.set(countryCode, cached);
     void value.catch(() => {
@@ -405,4 +505,66 @@ export async function searchGlobalInstitutionsClient(input: {
   page?: number;
 }) {
   return searchCatalogInstitutionsWithFallback(input, fetchOpenAlex);
+}
+
+export type CityInstitutions = {
+  institutions: CatalogInstitution[];
+  total: number;
+  partial: boolean;
+};
+
+/** Load a single city's complete available list. The caller can perform name
+ * filtering locally, including multilingual aliases, without dropping pages. */
+export async function searchAllCityInstitutions(
+  input: { countryCode: string; city: string },
+  fetchCatalog: CatalogFetcher = fetchOpenAlex,
+): Promise<CityInstitutions> {
+  const countryCode = browserCountry(input.countryCode);
+  const city = input.city.trim();
+  if (!city || city.length > 240 || /\p{Cc}/u.test(city)) throw new Error("Invalid city");
+  const starter = getStarterCatalogInstitutions(countryCode, city);
+  const known = getStarterCatalogCities(countryCode).cities.find((item) =>
+    matchesCatalogCity(item, city),
+  );
+  const names = [...new Set([city, ...(known ? [known.name, ...(known.aliases || [])] : [])])];
+  const local = fetchCatalog === fetchOpenAlex ? await educationSnapshot(countryCode) : null;
+  const snapshot = local && snapshotRows(local, names);
+  const live: CatalogInstitution[] = [];
+  let partial = false;
+  const include = (records: OpenAlexInstitution[], expectedCity: string) => {
+    for (const row of records) {
+      const record = normalizeCatalogInstitution(row, countryCode, expectedCity);
+      if (record) live.push(record);
+      else partial = true;
+    }
+  };
+  if (snapshot) {
+    partial = snapshot.partial;
+    // The snapshot is indexed by canonical city and GeoNames aliases.
+    include(snapshot.rows, "");
+  } else {
+    if (countryCode === "XK") throw new Error("Local catalogue unavailable");
+    const cached = fetchCatalog === fetchOpenAlex ? cityCache.get(countryCode) : undefined;
+    const catalogue =
+      cached && cached.until > Date.now() ? await cached.value.catch(() => undefined) : undefined;
+    const matched = catalogue?.cities.find((item) => matchesCatalogCity(item, city));
+    const filters = matched?.providerNames?.length ? matched.providerNames : names;
+    for (const name of filters) {
+      try {
+        const page = await readEducationPages(countryCode, name, fetchCatalog);
+        partial ||= page.partial;
+        include(page.rows, name);
+      } catch (error) {
+        if (!live.length && !starter.length) throw error;
+        partial = true;
+        break;
+      }
+    }
+    if (matched && live.length < matched.institutionCount) partial = true;
+    if (starter.length && !live.length) partial = true;
+  }
+  const institutions = mergeCatalogInstitutions(live, starter).sort(
+    (a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id),
+  );
+  return { institutions, total: institutions.length, partial };
 }

@@ -39,10 +39,7 @@ export function useStudyDestination() {
     destination,
     countryName: destination?.label ?? europe.all,
     guideUrl: destination ? library + "?country=" + destination.code : library,
-    portalUrl:
-      destination && destination.code !== "XK"
-        ? "/portal?country=" + destination.code + "#kesfet"
-        : "/portal",
+    portalUrl: destination ? "/portal?country=" + destination.code + "#kesfet" : "/portal",
     topicUrl: (topic: EuropeGuideTopic) =>
       destination
         ? europeBlogPath(blogLanguage, destination.slug + "-" + topic)

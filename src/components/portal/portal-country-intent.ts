@@ -19,6 +19,8 @@ export function portalCountryGroups(countries: { code: string; name: string }[])
 
 /** Europe's overview is a camera position, never a marker or an inferred location. */
 export function portalCamera(focus: PortalMapFocus, width: number): PortalMapTarget {
+  if (focus.countryCode === "XK" && focus.level === "country")
+    return { center: [20.9, 42.6], zoom: 6.5, precision: "country" };
   if (focus.level !== "world") return resolvePortalMapFocus(focus);
   return {
     center: [15, 52],
@@ -34,5 +36,7 @@ export function portalCountryIntent(
 ) {
   if (resetKey !== 0 || !/^\/portal\/?$/.test(pathname) || hash !== "#kesfet") return "";
   const values = new URLSearchParams(search).getAll("country");
-  return values.length === 1 && ISO_COUNTRY_CODES.includes(values[0]) ? values[0] : "";
+  return values.length === 1 && (ISO_COUNTRY_CODES.includes(values[0]) || values[0] === "XK")
+    ? values[0]
+    : "";
 }

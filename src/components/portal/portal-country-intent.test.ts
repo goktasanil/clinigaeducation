@@ -13,6 +13,7 @@ describe("public discovery country links", () => {
       expect(intent(`/portal?country=${code}#kesfet`)).toBe(code);
     }
     expect(intent("/portal/?country=DE#kesfet")).toBe("DE");
+    expect(intent("/portal/?country=XK#kesfet")).toBe("XK");
   });
 
   it("leaves the visitor in control after clearing the selection", () => {
@@ -25,7 +26,6 @@ describe("public discovery country links", () => {
     "/portal?country=IT#community",
     "/portal/workspace?country=IT#kesfet",
     "/quiz?country=IT#kesfet",
-    "/portal?country=XK#kesfet",
     "/portal?country=ZZ#kesfet",
     "/portal?country=DE&country=FR#kesfet",
     "/portal?country=DE%20#kesfet",

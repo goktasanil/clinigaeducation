@@ -1,7 +1,8 @@
-import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
+import { loadInstitutionPrograms } from "@/lib/institution-programs-browser";
+import { advertiserCopy } from "./advertiser-copy";
 import {
   ArrowUpRight,
   BookOpenCheck,
@@ -9,10 +10,8 @@ import {
   ChevronDown,
   Compass,
   Building2,
-  ChevronLeft,
   ChevronRight,
   ExternalLink,
-  Loader2,
   MapPin,
   Search,
 } from "lucide-react";
@@ -31,13 +30,9 @@ import { europeCopy } from "@/components/presentation/europe-copy";
 import { europeBlogPath, isEuropeBlogLocale } from "@/lib/europe-blog";
 import "./discovery-studio.css";
 import { getVerifiedPrograms } from "@/data/verified-education-catalog";
-import { supabase } from "@/integrations/supabase/client";
-import { searchGlobalCities, searchGlobalInstitutions } from "@/lib/global-catalog.functions";
 import {
   type CatalogInstitution,
-  type CatalogProgram,
   mergeVerifiedCatalogPrograms,
-  type GlobalCitySearchResult,
   sameCatalogText,
   getStarterCatalogCities,
   getStarterCatalogInstitutions,
@@ -45,7 +40,7 @@ import {
   mergeCatalogCities,
   mergeCatalogInstitutions,
   searchGlobalCitiesClient,
-  searchGlobalInstitutionsClient,
+  searchAllCityInstitutions,
 } from "@/lib/global-catalog-browser";
 
 export {
@@ -71,18 +66,7 @@ type DiscoveryProps = {
   resetKey?: number;
 };
 
-type InstitutionProgram = CatalogProgram;
-
-type ProgramQuery = PromiseLike<{
-  data: InstitutionProgram[] | null;
-  error: Error | null;
-}> & {
-  select: (columns: string) => ProgramQuery;
-  in: (column: string, values: string[]) => ProgramQuery;
-  eq: (column: string, value: unknown) => ProgramQuery;
-  order: (column: string, options: { ascending: boolean }) => ProgramQuery;
-  limit: (count: number) => ProgramQuery;
-};
+const OTHER = "__other__";
 
 const isStaticHost = import.meta.env.VITE_STATIC_HOST === "true";
 
@@ -102,24 +86,27 @@ export function PortalDiscovery({
   const labels = discoveryLabels(locale);
   const guideCopy = europeCopy(locale);
   const library = europeBlogPath(isEuropeBlogLocale(locale) ? locale : "en");
-  const getCities = useServerFn(searchGlobalCities);
-  const getInstitutions = useServerFn(searchGlobalInstitutions);
+  const other = advertiserCopy(locale).categories.at(-1)!;
   const [countryCode, setCountryCode] = useState("");
-  const [citySearch, setCitySearch] = useState("");
-  const [selectedCity, setSelectedCity] = useState("");
-  const [institutionSearch, setInstitutionSearch] = useState("");
+  const [cityChoice, setCityChoice] = useState("");
+  const [customCity, setCustomCity] = useState("");
+  const [manualInstitution, setManualInstitution] = useState(false);
+  const [customInstitution, setCustomInstitution] = useState("");
   const [selectedInstitution, setSelectedInstitution] = useState<CatalogInstitution | null>(null);
   const [selectedProgramId, setSelectedProgramId] = useState("");
-  const [institutionPage, setInstitutionPage] = useState(1);
-  const deferredInstitutionSearch = useDeferredValue(institutionSearch.trim());
+  const [customProgram, setCustomProgram] = useState("");
+  const selectedCity = cityChoice === OTHER ? customCity.trim() : cityChoice;
+  const institutionName = manualInstitution
+    ? customInstitution.trim()
+    : (selectedInstitution?.name ?? "");
   const lastReportedSelection = useRef("");
   const starterCities = useMemo(() => getStarterCatalogCities(countryCode), [countryCode]);
   const starterInstitutions = useMemo(
     () =>
-      institutionPage === 1
-        ? getStarterCatalogInstitutions(countryCode, selectedCity, deferredInstitutionSearch)
+      cityChoice && cityChoice !== OTHER
+        ? getStarterCatalogInstitutions(countryCode, cityChoice, "")
         : [],
-    [countryCode, selectedCity, deferredInstitutionSearch, institutionPage],
+    [countryCode, cityChoice],
   );
   const starterPrograms = useMemo(
     () => (selectedInstitution ? getVerifiedPrograms(selectedInstitution) : []),
@@ -130,89 +117,69 @@ export function PortalDiscovery({
     // Apply a validated entry link only after hydration. A normal visit and a manual
     // reset keep the country blank and do not request a city catalogue.
     setCountryCode(portalCountryIntent(window.location, resetKey));
-    setCitySearch("");
-    setSelectedCity("");
-    setInstitutionSearch("");
+    setCityChoice("");
+    setCustomCity("");
+    setManualInstitution(false);
+    setCustomInstitution("");
     setSelectedInstitution(null);
+    setCustomProgram("");
     setSelectedProgramId("");
-    setInstitutionPage(1);
   }, [resetKey]);
 
   const citiesQuery = useQuery({
     queryKey: ["global-geographic-cities", countryCode],
-    queryFn: async (): Promise<GlobalCitySearchResult> =>
-      isStaticHost
-        ? searchGlobalCitiesClient({ countryCode })
-        : getCities({ data: { countryCode, query: "" } }),
+    queryFn: () => searchGlobalCitiesClient({ countryCode }),
     enabled: countryCode.length === 2,
     retry: 1,
     refetchOnWindowFocus: false,
     staleTime: 10 * 60_000,
   });
-
   const institutionsQuery = useQuery({
-    queryKey: [
-      "global-geographic-institutions",
-      countryCode,
-      selectedCity,
-      deferredInstitutionSearch,
-      institutionPage,
-    ],
-    queryFn: () => {
-      const data = {
-        countryCode,
-        city: selectedCity,
-        query: deferredInstitutionSearch,
-        page: institutionPage,
-      };
-      return isStaticHost ? searchGlobalInstitutionsClient(data) : getInstitutions({ data });
-    },
-    enabled: Boolean(countryCode && selectedCity),
+    queryKey: ["all-city-institutions", countryCode, cityChoice],
+    queryFn: () => searchAllCityInstitutions({ countryCode, city: cityChoice }),
+    enabled: Boolean(countryCode && cityChoice && cityChoice !== OTHER),
+    refetchOnWindowFocus: false,
+    retry: 1,
+    staleTime: 600_000,
+  });
+  const programsQuery = useQuery({
+    queryKey: ["full-institution-programs", countryCode, selectedInstitution?.id],
+    queryFn: () =>
+      selectedInstitution
+        ? loadInstitutionPrograms(selectedInstitution, countryCode)
+        : Promise.resolve([]),
+    enabled: Boolean(selectedInstitution),
     retry: 1,
     refetchOnWindowFocus: false,
-    staleTime: 10 * 60_000,
+    staleTime: 600_000,
   });
-
-  const programsQuery = useQuery({
-    queryKey: ["institution-verified-programs", selectedInstitution?.id, countryCode],
-    queryFn: async (): Promise<InstitutionProgram[]> => {
-      if (!selectedInstitution) return [];
-      if (selectedInstitution.source === "official") return starterPrograms;
-      const db = supabase as unknown as { from: (table: string) => ProgramQuery };
-      // Accept the two canonical representations of this same OpenAlex ID;
-      // never substitute research topics or another institution's departments.
-      const id = selectedInstitution.id;
-      const shortId = id.split("/").pop() || id;
-      const { data, error } = await db
-        .from("institution_programs")
-        .select("id, program_name, degree_level, language, official_url, source_checked_at")
-        .in("institution_external_id", [id, shortId])
-        .eq("verified", true)
-        .eq("country_code", countryCode)
-        .order("program_name", { ascending: true })
-        .limit(1000);
-      if (error && !starterPrograms.length) throw error;
-      return mergeVerifiedCatalogPrograms(starterPrograms, data || []);
-    },
-    enabled: Boolean(selectedInstitution),
-    retry: false,
-    staleTime: 10 * 60_000,
-  });
-
   const cityOptions = useMemo(
-    () => mergeCatalogCities(citiesQuery.data, starterCities).cities,
-    [citiesQuery.data, starterCities],
+    () =>
+      mergeCatalogCities(citiesQuery.data, starterCities).cities.sort((a, b) =>
+        a.name.localeCompare(b.name, locale),
+      ),
+    [citiesQuery.data, starterCities, locale],
   );
   const institutionOptions = useMemo(
-    () => mergeCatalogInstitutions(institutionsQuery.data?.institutions || [], starterInstitutions),
-    [institutionsQuery.data?.institutions, starterInstitutions],
+    () =>
+      mergeCatalogInstitutions(
+        institutionsQuery.data?.institutions || [],
+        starterInstitutions,
+      ).sort((a, b) => a.name.localeCompare(b.name, locale)),
+    [institutionsQuery.data?.institutions, starterInstitutions, locale],
   );
   const programs = useMemo(
     () => mergeVerifiedCatalogPrograms(starterPrograms, programsQuery.data || []),
     [starterPrograms, programsQuery.data],
   );
   const selectedProgram = programs.find((program) => program.id === selectedProgramId) || null;
-  const cityRecord = cityOptions.find((city) => matchesCatalogCity(city, selectedCity));
+  const programName =
+    selectedProgramId === OTHER ? customProgram.trim() : (selectedProgram?.program_name ?? "");
+  const cityRecord =
+    cityChoice === OTHER
+      ? undefined
+      : (cityOptions.find((city) => city.name === selectedCity) ??
+        cityOptions.find((city) => matchesCatalogCity(city, selectedCity)));
   // A representative institution point provides a real, approximate city view.
   // It is not presented as a geocoded department, campus entrance or city centre.
   const cityPoint = institutionOptions.find(
@@ -226,8 +193,8 @@ export function PortalDiscovery({
       countryCode,
       city: selectedCity,
       institutionId: selectedInstitution?.id || "",
-      institutionName: selectedInstitution?.name || "",
-      programName: selectedProgram?.program_name || "",
+      institutionName,
+      programName,
       latitude:
         selectedInstitution?.latitude ?? cityRecord?.latitude ?? cityPoint?.latitude ?? null,
       longitude:
@@ -246,7 +213,15 @@ export function PortalDiscovery({
             ? "country"
             : "world",
     }),
-    [countryCode, selectedCity, selectedInstitution, selectedProgram, cityRecord, cityPoint],
+    [
+      countryCode,
+      selectedCity,
+      selectedInstitution,
+      institutionName,
+      programName,
+      cityRecord,
+      cityPoint,
+    ],
   );
 
   useEffect(() => {
@@ -257,57 +232,39 @@ export function PortalDiscovery({
     }
   }, [onSelectionChange, selection]);
 
-  const clearInstitution = () => {
-    setInstitutionSearch("");
-    setSelectedInstitution(null);
+  const chooseInstitution = (id: string) => {
+    setManualInstitution(id === OTHER);
+    setCustomInstitution("");
+    setSelectedInstitution(institutionOptions.find((v) => v.id === id) ?? null);
     setSelectedProgramId("");
-    setInstitutionPage(1);
+    setCustomProgram("");
   };
-
+  const chooseCity = (value: string) => {
+    setCityChoice(value);
+    setCustomCity("");
+    chooseInstitution("");
+  };
   const chooseCountry = (value: string) => {
     setCountryCode(value);
-    setCitySearch("");
-    setSelectedCity("");
-    clearInstitution();
+    chooseCity("");
   };
-
-  const chooseCity = (value: string) => {
-    setCitySearch(value);
-    const match = cityOptions.find((city) => matchesCatalogCity(city, value.trim()));
-    const nextCity = match?.name || "";
-    if (nextCity !== selectedCity) {
-      setSelectedCity(nextCity);
-      clearInstitution();
-    }
-  };
-
-  const chooseInstitution = (value: string) => {
-    setInstitutionSearch(value);
-    const match = institutionOptions.find((institution) =>
-      sameCatalogText(institution.name, value.trim()),
-    );
-    if (match?.id !== selectedInstitution?.id) {
-      setSelectedInstitution(match || null);
-      setSelectedProgramId("");
-    }
-    setInstitutionPage(1);
-  };
-
-  const selectionQuery = selectedInstitution
+  const selectionQuery = institutionName
     ? "?" +
       new URLSearchParams({
         country: countryCode,
-        institution: selectedInstitution.id,
-        institutionName: selectedInstitution.name,
+        ...(selectedInstitution ? { institution: selectedInstitution.id } : {}),
+        institutionName,
         city: selectedCity,
-        ...(selectedProgram ? { program: selectedProgram.program_name } : {}),
+        ...(programName ? { program: programName } : {}),
       }).toString()
     : "";
   const panelHref = "/portal/panel" + selectionQuery;
   const workspaceHref = "/portal/workspace" + selectionQuery;
   const inspectHref = isStaticHost ? workspaceHref : panelHref;
-  const countryName = countries.find((country) => country.code === countryCode)?.name || "";
-  const pageCount = Math.max(1, Math.ceil((institutionsQuery.data?.total || 0) / 100));
+  const countryName =
+    countryCode === "XK"
+      ? labels.kosovo
+      : countries.find((country) => country.code === countryCode)?.name || "";
 
   const noCities =
     !!countryCode && citiesQuery.isSuccess && !citiesQuery.isFetching && !cityOptions.length;
@@ -323,7 +280,7 @@ export function PortalDiscovery({
     !!selectedCity &&
     institutionOptions.length > 0 &&
     (institutionsQuery.data?.partial || institutionsQuery.isError);
-  const guideCountry = groups.europe.find(({ code }) => code === countryCode);
+
   const guides = [
     ...groups.europe,
     ...groups.guidesOnly.map(({ code, name }) => ({
@@ -331,9 +288,10 @@ export function PortalDiscovery({
       name: code === "XK" ? labels.kosovo : name,
     })),
   ];
-  const step = selectedInstitution ? 4 : selectedCity ? 3 : countryCode ? 2 : 1;
+  const guideCountry = guides.find(({ code }) => code === countryCode);
+  const step = institutionName ? 4 : selectedCity ? 3 : countryCode ? 2 : 1;
   const stepLabel = (number: number, label: string) => {
-    const complete = number < step || (number === 4 && !!selectedProgramId);
+    const complete = number < step || (number === 4 && !!programName);
     return (
       <span
         className="discovery-label"
@@ -361,7 +319,7 @@ export function PortalDiscovery({
           >
             <option value="">{d("countryPlaceholder")}</option>
             <optgroup label={labels.europe}>
-              {groups.europe.map(({ code, name }) => (
+              {guides.map(({ code, name }) => (
                 <option key={code} value={code}>
                   {name}
                 </option>
@@ -379,88 +337,103 @@ export function PortalDiscovery({
 
         <label htmlFor="portal-city">
           {stepLabel(2, d("city"))}
-          <span className="relative block">
-            <input
-              id="portal-city"
-              list="portal-city-options"
-              value={citySearch}
-              onChange={(event) => chooseCity(event.target.value)}
-              onBlur={(event) => chooseCity(event.target.value)}
-              placeholder={
-                !countryCode
-                  ? d("cityBefore")
-                  : citiesQuery.isFetching && !cityOptions.length
-                    ? d("cityLoading")
-                    : d("cityPlaceholder")
-              }
-              disabled={!countryCode || noCities || (!cityOptions.length && citiesQuery.isError)}
-              readOnly={!cityOptions.length && citiesQuery.isFetching}
-              maxLength={100}
-              autoComplete="off"
-              className="discovery-control"
-            />
-            {citiesQuery.isFetching && (
-              <Loader2 className="absolute end-3 top-4 h-4 w-4 animate-spin text-teal" />
-            )}
-            <datalist id="portal-city-options">
-              {cityOptions.map((city) => (
-                <option key={city.name} value={city.name}>
-                  {d("institutionCount", { count: city.institutionCount })}
-                </option>
-              ))}
-            </datalist>
-          </span>
+          <select
+            id="portal-city"
+            className="discovery-control"
+            disabled={!countryCode}
+            aria-busy={citiesQuery.isFetching}
+            value={cityChoice}
+            onChange={(e) => chooseCity(e.target.value)}
+          >
+            <option value="">
+              {!countryCode
+                ? d("cityBefore")
+                : citiesQuery.isFetching
+                  ? d("cityLoading")
+                  : d("city")}
+            </option>
+            {cityOptions.map((city) => (
+              <option key={city.name} value={city.name}>
+                {city.name}
+                {city.institutionCount
+                  ? " · " + d("institutionCount", { count: city.institutionCount })
+                  : ""}
+              </option>
+            ))}
+            <option value={OTHER}>{other}</option>
+          </select>
         </label>
-
+        {cityChoice === OTHER && (
+          <label>
+            {d("city")} · {other}
+            <input
+              type="text"
+              className="discovery-control"
+              maxLength={100}
+              value={customCity}
+              onChange={(e) => {
+                setCustomCity(e.target.value);
+                chooseInstitution("");
+              }}
+            />
+          </label>
+        )}
         <label htmlFor="portal-institution">
           {stepLabel(3, d("institution"))}
-          <span className="relative block">
-            <input
-              id="portal-institution"
-              list="portal-institution-options"
-              value={institutionSearch}
-              onChange={(event) => chooseInstitution(event.target.value)}
-              onBlur={(event) => chooseInstitution(event.target.value)}
-              placeholder={
-                !selectedCity
-                  ? d("institutionBefore")
-                  : institutionsQuery.isFetching
-                    ? d("institutionLoading")
-                    : d("institutionPlaceholder")
-              }
-              disabled={!selectedCity}
-              maxLength={200}
-              autoComplete="off"
-              className="discovery-control"
-            />
-            {institutionsQuery.isFetching && (
-              <Loader2 className="absolute end-3 top-4 h-4 w-4 animate-spin text-teal" />
-            )}
-            <datalist id="portal-institution-options">
-              {institutionOptions.map((institution) => (
-                <option key={institution.id} value={institution.name}>
-                  {institution.city}
-                </option>
-              ))}
-            </datalist>
-          </span>
+          <select
+            className="discovery-control"
+            id="portal-institution"
+            disabled={!selectedCity}
+            aria-busy={institutionsQuery.isFetching}
+            value={manualInstitution ? OTHER : (selectedInstitution?.id ?? "")}
+            onChange={(e) => chooseInstitution(e.target.value)}
+          >
+            <option value="">
+              {!selectedCity
+                ? d("institutionBefore")
+                : institutionsQuery.isFetching
+                  ? d("institutionLoading")
+                  : d("institution")}
+            </option>
+            {institutionOptions.map((item) => (
+              <option key={item.id} value={item.id}>
+                {item.name}
+              </option>
+            ))}
+            <option value={OTHER}>{other}</option>
+          </select>
         </label>
-
+        {manualInstitution && (
+          <label>
+            {d("institution")} · {other}
+            <input
+              type="text"
+              className="discovery-control"
+              maxLength={200}
+              value={customInstitution}
+              onChange={(e) => {
+                setCustomInstitution(e.target.value);
+                setSelectedProgramId("");
+                setCustomProgram("");
+              }}
+            />
+          </label>
+        )}
         <label htmlFor="portal-program">
           {stepLabel(4, d("program"))}
           <select
             id="portal-program"
             value={selectedProgramId}
-            onChange={(event) => setSelectedProgramId(event.target.value)}
-            disabled={
-              !selectedInstitution ||
-              (programsQuery.isFetching && !programs.length) ||
-              !programs.length
-            }
+            onChange={(event) => {
+              setSelectedProgramId(event.target.value);
+              setCustomProgram("");
+            }}
+            disabled={!institutionName}
+            aria-busy={programsQuery.isFetching}
             className="discovery-control"
           >
             <option value="">
-              {!selectedInstitution
+              {!institutionName
                 ? d("programBefore")
                 : programsQuery.isFetching && !programs.length
                   ? d("programLoading")
@@ -475,11 +448,24 @@ export function PortalDiscovery({
                 {program.language ? " · " + program.language : ""}
               </option>
             ))}
+            <option value={OTHER}>{other}</option>
           </select>
         </label>
+        {selectedProgramId === OTHER && (
+          <label>
+            {d("program")} · {other}
+            <input
+              className="discovery-control"
+              maxLength={180}
+              value={customProgram}
+              onChange={(e) => setCustomProgram(e.target.value)}
+            />
+          </label>
+        )}
       </fieldset>
+      <p className="mt-3 text-sm text-muted-foreground">{labels.hint}</p>
 
-      {starterCities.cities.length > 0 && !selectedCity && (
+      {starterCities.cities.length > 0 && !cityChoice && (
         <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label={d("city")}>
           <span className="me-1 text-xs font-medium text-muted-foreground">{d("city")}:</span>
           {starterCities.cities.map((city) => (
@@ -506,7 +492,7 @@ export function PortalDiscovery({
                 : countryCode
                   ? d("citySuggestions", { count: cityOptions.length })
                   : d("description")}
-          {selectedCity && (
+          {selectedCity && cityChoice !== OTHER && (
             <span className="ms-2">
               {institutionsQuery.isError && !institutionOptions.length
                 ? d("institutionError")
@@ -522,7 +508,7 @@ export function PortalDiscovery({
                       })}
             </span>
           )}
-          {(partialCities || partialInstitutions) && (
+          {(partialCities || partialInstitutions || programsQuery.isError) && (
             <span className="mt-1 block font-medium">{labels.partial}</span>
           )}
           {guideCountry &&
@@ -535,7 +521,7 @@ export function PortalDiscovery({
               </a>
             )}
         </p>
-        {selectedInstitution && (
+        {institutionName && (
           <Button asChild className="rounded-xl bg-navy text-white hover:bg-navy/90">
             <a href={inspectHref}>
               <Search className="me-2 h-4 w-4" />
@@ -545,6 +531,22 @@ export function PortalDiscovery({
         )}
       </div>
 
+      {selectedInstitution && programs.length > 0 && (
+        <p className="mt-4 font-medium text-sm text-navy">
+          <bdi>{selectedInstitution.name}</bdi> · {d("program")} ({programs.length})
+        </p>
+      )}
+      {selectedInstitution?.homepageUrl && programs.length > 0 && (
+        <a
+          className="mt-2 me-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-teal underline underline-offset-4"
+          href={selectedInstitution.homepageUrl}
+          target="_blank"
+          rel="noopener noreferrer nofollow"
+        >
+          {d("officialSite")}
+          <ExternalLink size={15} aria-hidden="true" />
+        </a>
+      )}
       {selectedProgram?.official_url && (
         <a
           href={selectedProgram.official_url}
@@ -575,7 +577,7 @@ export function PortalDiscovery({
                   rel="noopener noreferrer nofollow"
                   className="inline-flex min-h-11 items-center gap-2 font-semibold text-teal underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
                 >
-                  {catalogCopy.officialCatalog}
+                  {d("officialSite")}
                   <ExternalLink className="h-4 w-4" />
                 </a>
               )}
@@ -590,102 +592,76 @@ export function PortalDiscovery({
           </div>
         )}
 
-      {selectedCity && institutionOptions.length > 0 && !selectedInstitution && (
-        <div className="mt-5 border-t border-slate-100 pt-5">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-sm">
-            <p className="font-semibold text-navy">
-              {countryName} · {selectedCity}
-            </p>
-            <span className="text-muted-foreground">
-              {d("institutionsShown", { count: institutionOptions.length })}
-            </span>
-          </div>
-          <div
-            className={
-              "grid max-h-[420px] gap-3 overflow-y-auto pe-1 " +
-              (viewMode === "list" ? "grid-cols-1" : "md:grid-cols-2")
-            }
-          >
-            {institutionOptions.map((institution) => (
-              <article key={institution.id} className="discovery-result">
-                <span className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-xl border bg-white text-teal">
-                  {institution.logoUrl ? (
-                    <img
-                      src={institution.logoUrl}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-contain p-1"
-                    />
-                  ) : (
-                    <Building2 className="h-5 w-5" />
-                  )}
-                </span>
-                <div className="min-w-0 flex-1">
-                  <h3 className="font-semibold leading-snug text-navy">{institution.name}</h3>
-                  <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
-                    <MapPin className="h-3.5 w-3.5 shrink-0" />
-                    {[institution.city, institution.region, institution.country]
-                      .filter(Boolean)
-                      .join(", ")}
-                  </p>
-                  <div className="mt-2 flex flex-wrap gap-x-4">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setInstitutionSearch(institution.name);
-                        setSelectedInstitution(institution);
-                        setSelectedProgramId("");
-                      }}
-                      className="min-h-10 text-sm font-semibold text-teal underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
-                    >
-                      {d("selectInstitution")}
-                    </button>
-                    {institution.homepageUrl && (
-                      <a
-                        href={institution.homepageUrl}
-                        target="_blank"
-                        rel="noopener noreferrer nofollow"
-                        className="inline-flex min-h-10 items-center gap-1 text-xs text-muted-foreground hover:text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
-                      >
-                        {d("officialSite")}
-                        <ExternalLink className="h-3 w-3" />
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-          {pageCount > 1 && (
-            <nav className="mt-4 flex items-center justify-end gap-3" aria-label={d("institution")}>
-              <Button
-                variant="outline"
-                size="sm"
-                disabled={institutionPage <= 1 || institutionsQuery.isFetching}
-                onClick={() => setInstitutionPage((page) => Math.max(1, page - 1))}
-              >
-                <ChevronLeft className="h-4 w-4 rtl:rotate-180" />
-                {d("previous")}
-              </Button>
-              <span className="text-xs tabular-nums text-muted-foreground">
-                {institutionPage} / {pageCount}
+      {selectedCity &&
+        institutionOptions.length > 0 &&
+        !selectedInstitution &&
+        !manualInstitution && (
+          <div className="mt-5 border-t border-slate-100 pt-5">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-sm">
+              <p className="font-semibold text-navy">
+                {countryName} · {selectedCity}
+              </p>
+              <span className="text-muted-foreground">
+                {d("institutionsShown", { count: institutionOptions.length })}
               </span>
-              <Button
-                variant="outline"
-                size="sm"
-                disabled={institutionPage >= pageCount || institutionsQuery.isFetching}
-                onClick={() => setInstitutionPage((page) => page + 1)}
-              >
-                {d("next")}
-                <ChevronRight className="h-4 w-4 rtl:rotate-180" />
-              </Button>
-            </nav>
-          )}
-        </div>
-      )}
+            </div>
+            <div
+              className={
+                "grid max-h-[420px] gap-3 overflow-y-auto pe-1 " +
+                (viewMode === "list" ? "grid-cols-1" : "md:grid-cols-2")
+              }
+            >
+              {institutionOptions.map((institution) => (
+                <article key={institution.id} className="discovery-result">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-xl border bg-white text-teal">
+                    {institution.logoUrl ? (
+                      <img
+                        src={institution.logoUrl}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-contain p-1"
+                      />
+                    ) : (
+                      <Building2 className="h-5 w-5" />
+                    )}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <h3 className="font-semibold leading-snug text-navy">{institution.name}</h3>
+                    <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
+                      <MapPin className="h-3.5 w-3.5 shrink-0" />
+                      {[institution.city, institution.region, institution.country]
+                        .filter(Boolean)
+                        .join(", ")}
+                    </p>
+                    <div className="mt-2 flex flex-wrap gap-x-4">
+                      <button
+                        type="button"
+                        onClick={() => chooseInstitution(institution.id)}
+                        className="min-h-10 text-sm font-semibold text-teal underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+                      >
+                        {d("selectInstitution")}
+                      </button>
+                      {institution.homepageUrl && (
+                        <a
+                          href={institution.homepageUrl}
+                          target="_blank"
+                          rel="noopener noreferrer nofollow"
+                          className="inline-flex min-h-10 items-center gap-1 text-xs text-muted-foreground hover:text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+                        >
+                          {d("officialSite")}
+                          <ExternalLink className="h-3 w-3" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
 
-      {(citiesQuery.isError || institutionsQuery.isError) && (
+      {(citiesQuery.isError || institutionsQuery.isError || programsQuery.isError) && (
         <Button
           type="button"
           variant="outline"
@@ -693,7 +669,8 @@ export function PortalDiscovery({
           className="mt-3"
           onClick={() => {
             if (citiesQuery.isError) void citiesQuery.refetch();
-            else void institutionsQuery.refetch();
+            else if (institutionsQuery.isError) void institutionsQuery.refetch();
+            else void programsQuery.refetch();
           }}
         >
           {d("retry")}
@@ -723,6 +700,38 @@ export function PortalDiscovery({
         </a>
       </div>
       <p className="mt-5 text-xs leading-relaxed text-muted-foreground">{d("coverageNote")}</p>
+      <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+        <a
+          className="underline"
+          href="https://openalex.org/"
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          OpenAlex
+        </a>{" "}
+        ·{" "}
+        <a
+          className="underline"
+          href="https://www.geonames.org/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GeoNames
+        </a>{" "}
+        (
+        <a
+          className="underline"
+          href="https://creativecommons.org/licenses/by/4.0/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          CC BY 4.0
+        </a>
+        ) ·{" "}
+        <a href="/catalog/europe/SOURCES.txt" className="underline">
+          SOURCES.txt
+        </a>
+      </p>
       <p className="mt-3 flex items-start gap-2 border-t border-slate-100 pt-4 text-xs leading-relaxed text-muted-foreground">
         <BookOpenCheck className="mt-0.5 h-4 w-4 shrink-0 text-teal" />
         {d("dataNote")}
