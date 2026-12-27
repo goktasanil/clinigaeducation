@@ -18,7 +18,7 @@ import {
 import { europeCopy } from "@/components/presentation/europe-copy";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { SITE } from "@/data/site";
-import educationLogo from "@/assets/cliniga-education-logo.png";
+import educationLogo from "@/assets/education-wordmark.webp";
 import { europeBlogPath, isEuropeBlogLocale } from "@/lib/europe-blog";
 
 const journalEntry = (value: string) => {

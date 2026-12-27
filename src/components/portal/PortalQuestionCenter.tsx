@@ -13,7 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { usePortalInsightsCopy } from "@/components/portal/portal-insights-copy";
 import { europeBlogPath, isEuropeBlogLocale } from "@/lib/europe-blog";
-import { wixArchivePath } from "@/lib/wix-archive";
+import { wixArchivePath } from "@/lib/archive-path";
 import {
   CHAT_ANALYSIS_SUMMARY,
   TOP_QUESTION_INTENTS,

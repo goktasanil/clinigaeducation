@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { loadInstitutionPrograms } from "@/lib/institution-programs-browser";
 import {
   lookupProgrammeFile,
+  useProgrammeIndex,
   programmeCredits,
   programmeNotice,
   useProgrammeDirectory,
@@ -102,6 +103,7 @@ export function PortalDiscovery({
   const [selectedProgramId, setSelectedProgramId] = useState("");
   const [customProgram, setCustomProgram] = useState("");
   const selectedCity = cityChoice === OTHER ? customCity.trim() : cityChoice;
+  const catalogueIndex = useProgrammeIndex(!!selectedCity);
   const institutionName = manualInstitution
     ? customInstitution.trim()
     : (selectedInstitution?.name ?? "");
@@ -411,7 +413,9 @@ export function PortalDiscovery({
             {institutionOptions.map((item) => (
               <option key={item.id} value={item.id}>
                 {item.name}
-                {lookupProgrammeFile(item.id, countryCode) ? " · " + d("program") + " ✓" : ""}
+                {lookupProgrammeFile(item.id, countryCode, catalogueIndex.data)
+                  ? " · " + d("program") + " ✓"
+                  : ""}
               </option>
             ))}
             <option value={OTHER}>{other}</option>

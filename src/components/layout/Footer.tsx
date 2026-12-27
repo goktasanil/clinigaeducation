@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone, ShieldCheck } from "lucide-react";
 
 import { SITE, buildWhatsAppLink } from "@/data/site";
-import educationLogo from "@/assets/cliniga-education-logo.png";
+import educationLogo from "@/assets/education-wordmark.webp";
 import { europeBlogPath, isEuropeBlogLocale } from "@/lib/europe-blog";
 import { openConsentSettings } from "@/lib/consent";
 import { LEGAL_PROVIDER } from "@/data/legal";

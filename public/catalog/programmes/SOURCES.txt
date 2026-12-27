@@ -78,3 +78,88 @@ University of Montenegro (ucg.ac.me)
 Mediterranean University (unimediteran.net)
 International University of Monaco (monaco.edu)
 University of the Republic of San Marino (unirsm.sm)
+
+France — 6,582 selected programme records, 81 institutions, 58 catalogue cities.
+Source for both extracts: Ministère de l'Enseignement supérieur, de la Recherche et de l'Espace (MESRE), France. Retrieved 27 December 2026. Licence Ouverte / Open Licence 2.0 (Etalab) applies to both public datasets, permitting adaptation and reuse including commercial reuse with attribution and the date of the most recent update.
+https://www.etalab.gouv.fr/licence-ouverte-open-licence/
+
+MonMaster 2024, 2025 & 2026 – vœux de poursuite d'études et de réorientation en master et réponses des établissements. MESRE, Service de l'information et des études statistiques (SIES), Département des études statistiques sur l'enseignement supérieur. Ministry update 24 November 2026. 4,256 records at 76 institutions from the 2026 session. Row links open the official registry filtered by session and unique training identifier (ifc). Includes named master's tracks offered in the 2026 admissions campaign. This does not establish current vacancies or eligibility.
+https://www.data.gouv.fr/datasets/monmaster-2024-2025-2026-voeux-de-poursuite-detudes-et-de-reorientation-en-master-et-reponses-des-etablissements
+https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-mon_master/exports/csv?where=session%3D%272026%27&limit=-1
+
+Cartographie des formations Parcoursup. Ministry update 19 December 2026. Registry extraction date 27 December 2026. 2,326 records at 67 institutions from the 2027 map. The ministry will supplement this 2027 catalogue until mid-January. Row links are the ministry's actual programme fiches, which may change with subsequent admission cycles. Includes Licence, Double licence, Licence Portail Santé, Licence professionnelle, BUT and DEUST.
+https://www.data.gouv.fr/datasets/cartographie-des-formations-parcoursup
+https://data.enseignementsup-recherche.gouv.fr/api/explore/v2.1/catalog/datasets/fr-esr-cartographie_formations_parcoursup/exports/csv?where=annee%3D%272027%27&limit=-1
+
+Partial selection, independently prepared. Institutions matched to the French OpenAlex catalogue using unique normalized official names or aliases, with eight reviewed name variants supported by corresponding French ministry Paysage identifiers and matching official website domains in Parcoursup. Parcoursup also requires the institution domain or a verified UAI plus the new Université Paris Cité domain. For constituent units, an institutional Paysage identifier and domain must agree. Ambiguous duplicate institutions omitted.
+All reported MonMaster teaching places must match the catalogue city. Parcoursup uses the teaching commune. Normalization includes accents, punctuation, postal CEDEX suffixes, Paris/Lyon/Marseille districts and Dunkerque/Dunkirk. Courses identified as entirely remote and titles suggesting a conflicting teaching location were excluded. These metadata do not establish locations of every internship, exchange or semester.
+Programme names come from the master mention and parcours, or Parcoursup nm split at the degree label. Spacing, capitalization and redundant prefixes were normalized. Where combined names exceed the display limit, a sufficiently descriptive named track may stand alone. Duplicate names at the same institution and level retain one registry link. No admissions counts, personal data, or assumptions about teaching language included.
+
+The Netherlands • higher education programme directory
+
+Source: Dienst Uitvoering Onderwijs (DUO), Registratie Instellingen en
+Opleidingen (RIO), Dutch Ministry of Education, Culture and Science.
+Resource metadata last modified 25 December 2026. Extracted 27 December 2026.
+
+Overzicht Erkenningen ho (HO_Erkenningen_RIO)
+https://onderwijsdata.duo.nl/datasets/overzicht-erkenningen-ho
+Resource 28a4d89b-c223-4dbc-8deb-9d02a533f215
+
+HO Opleidingsoverzicht
+https://onderwijsdata.duo.nl/datasets/ho_opleidingsoverzicht
+Resource ffffa7ad-e6a2-4ba7-9fc2-a09df4128555
+
+Both DUO catalogues specify Creative Commons Attribution (CC BY).
+The publisher's licence reference is http://www.opendefinition.org/licenses/cc-by
+The metadata does not specify a version. These data are adapted by filtering
+and matching institution names and programme records. DUO does not endorse
+this directory. Other links are programme references to university websites.
+Identification of institutions uses OpenAlex IDs, CC0, https://openalex.org/.
+
+The extract contains 2,289 unique institution, degree and title combinations
+across 54 providers, including 1,051 bachelor's, 1,067 master's and 171
+associate degrees. The source list includes 6,746 active recognition records.
+Only degree-bearing OPLEIDING records were retained. The selection excludes
+expired registrations, passed enrolment end dates, recorded closures,
+withdrawals and phase-outs. Institution names or their established aliases
+and the registered city must match the Dutch catalogue. Local city names
+and equivalent designations, including Dutch province suffixes, were used.
+The international title was selected when present, otherwise the Dutch title.
+No year of entry, language of instruction, specific campus address, admission
+or availability is inferred. This is a partial directory of registered
+qualifications. Check the institution for current application details.
+
+Of the 2,289 entries, 166 use HTTPS programme pages from the DUO offerings
+file or the Utrecht University master's list at
+https://www.uu.nl/en/masters/masters-programmes
+The live HTML title for these links matched the programme's Dutch or
+international name. The remaining 2,123 link to DUO's official DataStore
+API. These are machine-readable JSON records filtered by VESTIGINGSCODE,
+ERKENDEOPLEIDINGSCODE and STATUS=ACTUEEL. Individual records may change
+or disappear as the registry is updated. Source data and a sample of
+live filters were checked without issuing a separate API request for
+each qualification.
+
+Italian degree catalogue subset • checked 2026-12-27
+Programmes are grouped by OpenAlex institution ID. Each entry contains title, award type, language if known, source, URL, reference year and a reserved field. The source year is not a claim that applications are currently open. Text is UTF-8. Programme names and award types remain in the official source language. Rows are filtered, linked to the institution, and reformatted to JSON. No admissions, pricing, research fields or inferred degree choices.
+
+I93860229 • Politecnico di Milano • Milan, Italy • 2025/26
+Attribution: Politecnico di Milano, Offerta Corsi di Laurea, CC BY 4.0. Selected campus subset with institutional IDs and direct links added.
+https://creativecommons.org/licenses/by/4.0/
+https://www.opendata.polimi.it/dataset/course_offering/
+https://www.opendata.polimi.it/distribution/course_offering/json/course_offering.json
+Official licence metadata: https://www.opendata.polimi.it/opendata_polimi.ttl
+Official location and current title cross-check:
+https://www.polimi.it/formazione/corsi-di-laurea
+https://www.polimi.it/formazione/corsi-di-laurea-magistrale
+Titles and award types from the 2025 offering (latest in this data file) with Offerta Fine AA null, also listed on the current 2026/27 catalogue pages at Milano campuses. Compared using case, punctuation and spacing normalization, including Italian or English components of paired-language labels. Skipped unmatched titles. No standalone programmes from other campuses. The 2025/26 date records the open source edition. The Bioinformatics for Computational Genomics URL has an atypical aeronautical-engineering slug ending -1 on the official site. Its response title confirms the actual Bioinformatics programme.
+
+I83816512 • University of Genoa • Genoa, Italy • 2026/27
+Attribution: Università degli Studi di Genova, Corsi di laurea. Selected Genoa subset with institution IDs, source years and filtered records, shared under CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+https://unige.it/unige/copyright-and-credits
+https://corsi.unige.it/corsidilaurea
+The source notice covers unige.it web content except where otherwise specified. Preserve attribution and ShareAlike for this subset in downstream use.
+
+Validation and limitations
+The city, official institutional host and ID were checked against /catalog/europe/IT.json. Each retained direct URL returned HTTP 200 at its original address and its page title was checked against the course heading. The Genoa programme file pd0422f4402a7.json is distributed under CC BY-SA 4.0. This selection is a subset of the Italian degree catalogues.

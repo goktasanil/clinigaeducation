@@ -1,14 +1,17 @@
-import { useCallback, useState } from "react";
+import { lazy, Suspense, useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Globe2, List, RotateCcw } from "lucide-react";
 
 import type { LanguageCode } from "@/i18n";
-import { PortalGlobeMap } from "@/components/portal/PortalGlobeMap";
 import {
   PortalDiscovery,
   type PortalDiscoverySelection,
 } from "@/components/portal/PortalDiscovery";
 import { PortalMarketplaceHub } from "@/components/portal/PortalMarketplaceHub";
+
+const PortalGlobeMap = lazy(() =>
+  import("./PortalGlobeMap").then(({ PortalGlobeMap }) => ({ default: PortalGlobeMap })),
+);
 
 type ExplorerCopy = {
   heading: string;
@@ -143,6 +146,9 @@ export function PortalWorldExplorer() {
     setSelection(WORLD_SELECTION);
   };
 
+  const mapSize = compactMap
+    ? "h-[40svh] min-h-[275px] max-h-[500px]"
+    : "h-[59svh] min-h-[360px] md:h-[67svh]";
   const changeView = (map: boolean) => {
     setShowMap(map);
     requestAnimationFrame(() => {
@@ -167,15 +173,9 @@ export function PortalWorldExplorer() {
                 : "scroll-mt-[76px]"
             }
           >
-            <PortalGlobeMap
-              focus={selection}
-              locale={locale}
-              className={
-                compactMap
-                  ? "h-[40svh] min-h-[275px] max-h-[500px]"
-                  : "h-[59svh] min-h-[360px] md:h-[67svh]"
-              }
-            />
+            <Suspense fallback={<div className={mapSize} role="status" aria-label={copy.map} />}>
+              <PortalGlobeMap focus={selection} locale={locale} className={mapSize} />
+            </Suspense>
           </div>
         )}
 

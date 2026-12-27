@@ -18,33 +18,64 @@ export function CampusScene({ kind, selection }: Props) {
     const box = holder.current;
     if (!box || !("IntersectionObserver" in window)) return;
     let disposed = false;
-    let started = false;
+    let nearby = false;
+    let cancel: (() => void) | undefined;
+    const start = () => {
+      cancel = undefined;
+      if (disposed || !nearby) return;
+      observer.disconnect();
+      const canvas = document.createElement("canvas");
+      const context = canvas.getContext("webgl2", {
+        alpha: true,
+        antialias: true,
+        powerPreference: "low-power",
+      });
+      if (!context) return;
+      const release = () => context.getExtension("WEBGL_lose_context")?.loseContext();
+      void Promise.all([
+        import("./campus-stage"),
+        kind === "portal"
+          ? import("./campus-portal").then((m) => m.createPortal)
+          : kind === "globe"
+            ? import("./campus-globe").then((m) => m.createGlobe)
+            : import("./campus-folio").then((m) => m.createFolio),
+      ])
+        .then(([{ mountCampus }, create]) => {
+          if (disposed) {
+            release();
+            return;
+          }
+          stage.current = mountCampus(box, canvas, context, kind, create, () => settings.current);
+        })
+        .catch(() => {
+          // The in-document illustration and every link also work without a GPU.
+          release();
+          if (!disposed) box.removeAttribute("data-live");
+        });
+    };
+    const schedule = () => {
+      if (!nearby || disposed || cancel || document.readyState !== "complete") return;
+      if (typeof window.requestIdleCallback === "function") {
+        const id = window.requestIdleCallback(start, { timeout: 650 });
+        cancel = () => window.cancelIdleCallback(id);
+      } else {
+        const id = window.setTimeout(start, 30);
+        cancel = () => window.clearTimeout(id);
+      }
+    };
+    window.addEventListener("load", schedule, { once: true });
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting || started) return;
-        started = true;
-        observer.disconnect();
-        void Promise.all([
-          import("./campus-stage"),
-          kind === "portal"
-            ? import("./campus-portal").then((m) => m.createPortal)
-            : kind === "globe"
-              ? import("./campus-globe").then((m) => m.createGlobe)
-              : import("./campus-folio").then((m) => m.createFolio),
-        ])
-          .then(([{ mountCampus }, create]) => {
-            if (!disposed) stage.current = mountCampus(box, kind, create, () => settings.current);
-          })
-          .catch(() => {
-            // The in-document illustration and every link also work without a GPU.
-            box.removeAttribute("data-live");
-          });
+        nearby = entry.isIntersecting;
+        schedule();
       },
       { rootMargin: "260px" },
     );
     observer.observe(box);
     return () => {
       disposed = true;
+      window.removeEventListener("load", schedule);
+      cancel?.();
       observer.disconnect();
       stage.current?.dispose();
       stage.current = null;

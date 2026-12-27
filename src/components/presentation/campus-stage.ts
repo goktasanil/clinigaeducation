@@ -40,17 +40,12 @@ function release(root: Group) {
 
 export function mountCampus(
   box: HTMLDivElement,
+  canvas: HTMLCanvasElement,
+  context: WebGL2RenderingContext,
   kind: "globe" | "folio" | "portal",
   create: () => Model,
   settings: () => { paused: boolean; selection: number },
 ): Stage | null {
-  const canvas = document.createElement("canvas");
-  const context = canvas.getContext("webgl2", {
-    alpha: true,
-    antialias: true,
-    powerPreference: "low-power",
-  });
-  if (!context) return null;
   const renderer = new WebGLRenderer({ canvas, context, alpha: true, antialias: true });
   const scene = new Scene();
   const camera = new PerspectiveCamera(40, 1, 0.15, 24);
